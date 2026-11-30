@@ -7,7 +7,8 @@ function localApi() {
     name: 'local-api',
     configureServer(server) {
       server.middlewares.use(async (req, res, next) => {
-        const match = req.url?.match(/^\/api\/([\w-]+)/);
+        // /api/steam?type=... 같은 함수 호출만 받는다 (/api/_lib/*.js 나 ?raw 소스 요청은 그대로 넘김)
+        const match = req.url?.match(/^\/api\/([a-z][\w-]*)(?:\?|$)/);
         if (!match) return next();
         try {
           const mod = await server.ssrLoadModule(`/api/${match[1]}.js`);
