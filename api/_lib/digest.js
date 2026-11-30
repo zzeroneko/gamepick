@@ -83,9 +83,24 @@ function sanitize(raw, articles, notices) {
   };
 }
 
+// 같은 날에는 처음 만든 결과를 다시 쓴다. 볼 때마다 Gemini를 부르면 이슈가 매번 달라진다
+let saved = null;
+
 export async function getDigest() {
   // 키가 없으면 뉴스·공지를 받으러 가지도 않는다
   if (!process.env.GEMINI_API_KEY) throw new Error('no key');
+  const day = new Date().toLocaleDateString('sv', { timeZone: 'Asia/Seoul' });
+  if (saved?.day !== day) {
+    const made = { day, result: makeDigest() };
+    saved = made;
+    made.result.catch(() => {
+      if (saved === made) saved = null;
+    });
+  }
+  return saved.result;
+}
+
+async function makeDigest() {
   // 공지는 인기 게임(featured) 중 Steam에 있는 것만 요약한다
   const steamGames = games.filter((g) => g.steamAppId && g.featured);
   const [articles, notices] = await Promise.all([

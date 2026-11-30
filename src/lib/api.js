@@ -29,13 +29,17 @@ function decodeText(text) {
   return out;
 }
 
-async function request(path) {
-  if (cache.has(path)) return cache.get(path);
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`요청 실패 (${res.status})`);
-  const data = await res.json();
-  cache.set(path, data);
-  return data;
+// 같은 주소는 한 번만 받는다. 받는 중에 또 부르면 같은 요청을 함께 기다린다
+function request(path) {
+  if (!cache.has(path)) {
+    const pending = fetch(path).then((res) => {
+      if (!res.ok) throw new Error(`요청 실패 (${res.status})`);
+      return res.json();
+    });
+    pending.catch(() => cache.delete(path));
+    cache.set(path, pending);
+  }
+  return cache.get(path);
 }
 
 // 실패하면 저장된 데이터로 바꾸고 offline 표시를 붙인다
