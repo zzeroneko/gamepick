@@ -40,7 +40,7 @@ ${notices.map((n) => `${n.id}\t${n.game}\t${n.title}\t${plain(n.contents).slice(
 async function askGemini(prompt) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('no key');
-  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   const res = await fetch(`${GEMINI}/${model}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },

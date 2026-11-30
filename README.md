@@ -40,7 +40,7 @@ API에 연결할 수 없을 때는 `src/data/fallback/`에 저장해 둔 데이�
 
 - 로컬: `.env.example`을 `.env.local`로 복사하고 `GEMINI_API_KEY`를 넣는다 (`.env.local`은 커밋되지 않음)
 - Vercel: Project Settings → Environment Variables에 `GEMINI_API_KEY`를 추가하고 다시 배포한다
-- 모델은 `GEMINI_MODEL`로 바꿀 수 있다 (비워 두면 `gemini-flash-latest`)
+- 모델은 `GEMINI_MODEL`로 바꿀 수 있다 (비워 두면 `gemini-3.8-flash`)
 
 ## 배포 (Vercel)
 
