@@ -525,9 +525,6 @@ main:focus {
   margin: 10px 0 20px;
 }
 
-.hero-summary {
-  margin: 12px 0 20px;
-}
 
 .hero-controls {
   position: absolute;
@@ -852,9 +849,6 @@ main:focus {
   justify-items: start;
 }
 
-.steam-desc {
-  margin: 0;
-}
 
 .shots {
   display: grid;

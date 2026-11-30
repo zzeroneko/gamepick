@@ -5,11 +5,6 @@ export function formatWon(cents) {
   return `${Math.round(cents / 100).toLocaleString('ko-KR')}원`;
 }
 
-export function formatDollar(value) {
-  if (value == null || Number.isNaN(value)) return '';
-  return value === 0 ? '무료' : `$${value.toFixed(2)}`;
-}
-
 export function formatDate(unixSeconds) {
   return new Date(unixSeconds * 1000).toLocaleDateString('ko-KR', {
     year: 'numeric',

@@ -39,4 +39,4 @@ try {
   // .env.local 이 없으면 넘어간다
 }
 if (process.env.GEMINI_API_KEY) await save('digest', getDigest);
-await save('deals', () => getDeals(new URLSearchParams({ pageSize: '60' })));
+await save('deals', () => getDeals(new URLSearchParams({ page: '0' })));

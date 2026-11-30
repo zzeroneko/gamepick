@@ -1,8 +1,11 @@
-import { useState } from 'react';
-import { SteamCard } from '../components/Cards';
+import { useSearchParams } from 'react-router';
+import { GameCard, SectionHead, SteamCard } from '../components/Cards';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
+import Tabs from '../components/Tabs';
 import { fetchFeatured } from '../lib/api';
+import { upcomingGames } from '../lib/games';
 import { useAsync } from '../lib/useAsync';
+import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 
 const TABS = [
@@ -11,22 +14,34 @@ const TABS = [
   { key: 'comingSoon', label: '출시 예정' },
 ];
 
+function SteamList({ featured, tab }) {
+  if (featured.loading) return <Loading rows={8} />;
+  if (featured.error) return <ErrorBox onRetry={featured.reload} />;
+  const items = featured.result.data[tab] ?? [];
+  return (
+    <>
+      {featured.result.offline && <OfflineNote savedAt={featured.result.savedAt} />}
+      {items.length === 0 ? (
+        <Empty>표시할 게임이 없습니다.</Empty>
+      ) : (
+        <div className="grid grid-steam">
+          {items.map((item, i) => (
+            <SteamCard key={item.id} item={item} rank={tab === 'topSellers' ? i + 1 : undefined} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function Releases() {
   usePageTitle('신작·인기');
-  const [tab, setTab] = useState('newReleases');
+  // 탭을 주소(?tab=)에 담아, 게임을 보고 뒤로 와도 같은 탭이 열리게 한다
+  const [params, setParams] = useSearchParams();
+  const tab = TABS.some((t) => t.key === params.get('tab')) ? params.get('tab') : 'newReleases';
+  const setTab = (next) => setParams(next === 'newReleases' ? {} : { tab: next }, { replace: true });
   const featured = useAsync(fetchFeatured, []);
-
-  // 좌우 방향키로 탭을 옮긴다
-  const onKeyDown = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const i = TABS.findIndex((t) => t.key === tab);
-    const next = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length];
-    setTab(next.key);
-    document.getElementById(`tab-${next.key}`)?.focus();
-  };
-
-  const items = featured.result?.data?.[tab] ?? [];
-  const ranked = tab === 'topSellers';
+  const images = useImages();
 
   return (
     <>
@@ -35,42 +50,27 @@ export default function Releases() {
         <p>Steam 한국 상점 기준</p>
       </div>
 
-      <div className="tabs" role="tablist" aria-label="목록 종류">
-        {TABS.map((t) => (
-          <button
-            key={t.key}
-            id={`tab-${t.key}`}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.key}
-            aria-controls="tab-panel"
-            tabIndex={tab === t.key ? 0 : -1}
-            onClick={() => setTab(t.key)}
-            onKeyDown={onKeyDown}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      <div id="tab-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
-        {featured.loading && <Loading rows={8} />}
-        {featured.error && <ErrorBox onRetry={featured.reload} />}
-        {featured.result && (
+      <Tabs tabs={TABS} value={tab} onChange={setTab} label="목록 종류" id="releases">
+        {tab === 'comingSoon' ? (
           <>
-            {featured.result.offline && <OfflineNote savedAt={featured.result.savedAt} />}
-            {items.length === 0 ? (
-              <Empty>표시할 게임이 없습니다.</Empty>
-            ) : (
-              <div className="grid grid-steam">
-                {items.map((item, i) => (
-                  <SteamCard key={item.id} item={item} rank={ranked ? i + 1 : undefined} />
+            {/* GamePick이 고른 기대작을 먼저, 그 아래에 Steam이 보여 주는 출시 예정 목록을 둔다 */}
+            <section className="section">
+              <SectionHead title="기대작" />
+              <div className="grid grid-games">
+                {upcomingGames.map((g) => (
+                  <GameCard key={g.id} game={g} image={images[g.steamAppId]} />
                 ))}
               </div>
-            )}
+            </section>
+            <section className="section">
+              <SectionHead title="Steam 출시 예정" />
+              <SteamList featured={featured} tab={tab} />
+            </section>
           </>
+        ) : (
+          <SteamList featured={featured} tab={tab} />
         )}
-      </div>
+      </Tabs>
     </>
   );
 }

@@ -64,8 +64,7 @@ export default function Layout() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <p>
-            가격·신작·공지는 <a href="https://store.steampowered.com/">Steam</a>, 할인 목록은{' '}
-            <a href="https://www.cheapshark.com/">CheapShark</a>, 게임 뉴스는{' '}
+            가격·할인·신작·공지는 <a href="https://store.steampowered.com/">Steam</a>, 게임 뉴스는{' '}
             <a href="https://www.gamemeca.com/">게임메카</a>에서 가져옵니다. 게임 이미지와 기사의
             저작권은 각 게임사와 언론사에 있습니다.
           </p>

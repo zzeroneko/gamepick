@@ -1,9 +1,8 @@
-// Steam·CheapShark 요청을 모아 둔 곳. 브라우저에서 바로 부르면 CORS에 막혀서 서버에서 대신 받는다.
+// Steam·게임메카 요청을 모아 둔 곳. 브라우저에서 바로 부르면 CORS에 막혀서 서버에서 대신 받는다.
 import { cleanTitle, cut, decodeEntities, isMinorNotice, isOffTopic, squash } from './text.js';
 
 const STEAM_SITE = 'https://store.steampowered.com';
 const STEAM_STORE = `${STEAM_SITE}/api`;
-const CHEAPSHARK = 'https://www.cheapshark.com/api/1.0';
 
 async function getJson(url) {
   const res = await fetch(url, {
@@ -139,7 +138,8 @@ const PHOTO_CAPTION = /▲[^)]*\)/g;
 // 게임메카 기사 주소의 번호 (예: view.php?gid=1712345 → 1712345)
 const articleId = (link) => link.match(/gid=(\d+)/)?.[1] ?? link.match(/(\d{5,})/)?.[1] ?? '';
 
-export async function getGameNews(count = 20) {
+// withBody: Gemini 요약용으로 본문 앞부분(1200자)도 담는다. 화면으로 보내는 응답에는 넣지 않는다.
+export async function getGameNews(count = 20, withBody = false) {
   const res = await fetch(GAME_NEWS_RSS, {
     headers: { 'User-Agent': 'GamePick/1.0' },
     signal: AbortSignal.timeout(8000),
@@ -163,6 +163,7 @@ export async function getGameNews(count = 20) {
       image: tag(tag(item, 'image'), 'url') || photo || '',
       summary: cut(text, 160),
       lead: cut(text, 320),
+      ...(withBody && { body: cut(text, 1200) }),
       source: tag(item, 'source') || '게임메카',
       date: Math.floor(new Date(tag(item, 'pubDate')).getTime() / 1000),
     });
@@ -171,33 +172,56 @@ export async function getGameNews(count = 20) {
   return list;
 }
 
-const SORTS = new Set(['Savings', 'Price', 'Deal Rating', 'Reviews', 'Recent', 'Title']);
+// 할인 목록: Steam 한국 상점 검색(할인 중인 게임만). 원화 가격이고 검색어·정렬·최대 가격·페이지를 받는다.
+const DEAL_SORTS = { relevance: '', price: 'Price_ASC', reviews: 'Reviews_DESC', released: 'Released_DESC' };
+const DEAL_PAGE_SIZE = 30;
+const won = (text = '') => Number(text.replace(/[^\d]/g, '')) || 0;
+const attr = (row, name) => row.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? '';
+const inner = (row, cls) => row.match(new RegExp(`class="${cls}"[^>]*>([^<]*)<`))?.[1]?.trim() ?? '';
+
+// 검색 결과 HTML의 한 줄(<a ...>...</a>)에서 필요한 값만 뽑는다
+function parseDealRow(row) {
+  const appid = attr(row, 'data-ds-appid');
+  if (!/^\d+$/.test(appid)) return null; // 묶음 상품은 뺀다
+  // 가격은 Steam 다른 응답과 같이 원 × 100 단위로 둔다 (formatWon이 100으로 나눔)
+  const salePrice = Number(attr(row, 'data-price-final'));
+  const review = decodeEntities(attr(row, 'data-tooltip-html'));
+  return {
+    id: appid,
+    steamAppID: appid,
+    title: decodeEntities(inner(row, 'title')),
+    salePrice,
+    normalPrice: won(inner(row, 'discount_original_price')) * 100 || salePrice,
+    savings: Number(attr(row, 'data-discount')) || 0,
+    rating: review.split('<br>')[0] || '',
+    ratingPercent: Number(review.match(/(\d+)%/)?.[1]) || 0,
+    released: inner(row, 'search_released responsive_secondrow'),
+    thumb: decodeEntities(attr(row, 'src')),
+  };
+}
 
 export async function getDeals(params) {
-  const query = new URLSearchParams({ pageSize: '30', onSale: '1' });
-  query.set('storeID', /^\d+$/.test(params.get('store') || '') ? params.get('store') : '1');
-  query.set('sortBy', SORTS.has(params.get('sort')) ? params.get('sort') : 'Deal Rating');
-  query.set('pageNumber', String(Math.max(Number(params.get('page')) || 0, 0)));
+  const page = Math.min(Math.max(Number(params.get('page')) || 0, 0), 99);
+  const query = new URLSearchParams({
+    specials: '1',
+    category1: '998', // 게임만 (DLC·사운드트랙 제외)
+    cc: 'kr',
+    l: 'koreana',
+    infinite: '1',
+    count: String(DEAL_PAGE_SIZE),
+    start: String(page * DEAL_PAGE_SIZE),
+  });
+  const sort = DEAL_SORTS[params.get('sort')];
+  if (sort) query.set('sort_by', sort);
   const upper = Number(params.get('upper'));
-  if (upper > 0) query.set('upperPrice', String(upper));
+  if (upper > 0) query.set('maxprice', String(upper));
   const title = (params.get('title') || '').trim().slice(0, 60);
-  if (title) query.set('title', title);
+  if (title) query.set('term', title);
 
-  const { data, headers } = await getJson(`${CHEAPSHARK}/deals?${query}`);
+  const { data } = await getJson(`${STEAM_SITE}/search/results/?${query}`);
+  const rows = String(data?.results_html ?? '').split('<a ').slice(1);
   return {
-    totalPages: Number(headers.get('x-total-page-count')) || 1,
-    deals: (Array.isArray(data) ? data : []).map((d) => ({
-      id: d.dealID,
-      title: d.title,
-      steamAppID: d.steamAppID,
-      salePrice: Number(d.salePrice),
-      normalPrice: Number(d.normalPrice),
-      savings: Math.round(Number(d.savings)),
-      rating: d.steamRatingText,
-      ratingPercent: Number(d.steamRatingPercent),
-      metacritic: Number(d.metacriticScore),
-      thumb: d.thumb,
-      lastChange: d.lastChange,
-    })),
+    totalPages: Math.min(Math.ceil((Number(data?.total_count) || 0) / DEAL_PAGE_SIZE), 100) || 1,
+    deals: rows.map(parseDealRow).filter(Boolean),
   };
 }

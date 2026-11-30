@@ -9,6 +9,7 @@ import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 import NotFound from './NotFound';
 
+// Steam 가격·스크린샷·공지. 출시일·장르·소개는 위의 GamePick 정보와 겹쳐서 넣지 않는다
 function SteamInfo({ appid }) {
   const app = useAsync(() => fetchApp(appid), [appid]);
   const news = useAsync(() => fetchNews([appid], 5), [appid]);
@@ -28,22 +29,7 @@ function SteamInfo({ appid }) {
                   <Price price={app.result.data.price} isFree={app.result.data.isFree} />
                 </dd>
               </div>
-              {app.result.data.releaseDate?.date && (
-                <div>
-                  <dt>Steam 출시</dt>
-                  <dd>{app.result.data.releaseDate.date}</dd>
-                </div>
-              )}
-              {app.result.data.genres.length > 0 && (
-                <div>
-                  <dt>Steam 장르</dt>
-                  <dd>{app.result.data.genres.join(', ')}</dd>
-                </div>
-              )}
             </dl>
-            {app.result.data.shortDescription && (
-              <p className="steam-desc">{app.result.data.shortDescription}</p>
-            )}
             {app.result.data.screenshots.length > 0 && (
               <ul className="shots">
                 {app.result.data.screenshots.map((s, i) => (

@@ -8,23 +8,22 @@ import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 
 const SORTS = [
-  { value: 'Deal Rating', label: '추천순' },
-  { value: 'Savings', label: '할인율 높은 순' },
-  { value: 'Price', label: '가격 낮은 순' },
-  { value: 'Reviews', label: '평가 좋은 순' },
-  { value: 'Recent', label: '최근 등록순' },
+  { value: 'relevance', label: '추천순' },
+  { value: 'reviews', label: '평가 좋은 순' },
+  { value: 'price', label: '가격 낮은 순' },
+  { value: 'released', label: '최근 출시순' },
 ];
 
 const PRICE_LIMITS = [
   { value: '', label: '전체' },
-  { value: '5', label: '$5 이하' },
-  { value: '10', label: '$10 이하' },
-  { value: '20', label: '$20 이하' },
+  { value: '5000', label: '5천 원 이하' },
+  { value: '10000', label: '1만 원 이하' },
+  { value: '20000', label: '2만 원 이하' },
 ];
 
 export default function Deals() {
   usePageTitle('할인');
-  const [sort, setSort] = useState('Deal Rating');
+  const [sort, setSort] = useState('relevance');
   const [upper, setUpper] = useState('');
   const [title, setTitle] = useState('');
   const [keyword, setKeyword] = useState('');
@@ -49,7 +48,7 @@ export default function Deals() {
     <>
       <div className="page-head">
         <h1>할인</h1>
-        <p>지금 Steam에서 할인 중인 게임</p>
+        <p>지금 Steam 한국 상점에서 할인 중인 게임</p>
       </div>
 
       <section className="section">
@@ -122,7 +121,6 @@ export default function Deals() {
             </select>
           </div>
         </form>
-        <p className="hint">전체 할인 가격은 미국 Steam 상점 기준(달러)입니다.</p>
 
         {deals.loading && <Loading rows={5} />}
         {deals.error && <ErrorBox onRetry={deals.reload} />}

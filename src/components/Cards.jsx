@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { LABELS } from '../lib/classify';
-import { cleanNewsText, formatDollar, formatMonth, formatWon, steamHeader, steamStore, timeAgo } from '../lib/format';
+import { cleanNewsText, formatMonth, formatWon, steamHeader, steamStore, timeAgo } from '../lib/format';
 
 export function Price({ price, isFree }) {
   if (isFree) return <span className="price">무료</span>;
@@ -72,20 +72,20 @@ export function DealRow({ deal, highlight }) {
     <li className={`deal-row${highlight ? ' is-picked' : ''}`}>
       <img src={deal.thumb} alt="" loading="lazy" width="120" height="45" />
       <div className="deal-info">
-        <a href={`https://www.cheapshark.com/redirect?dealID=${deal.id}`} target="_blank" rel="noreferrer">
+        <a href={steamStore(deal.steamAppID)} target="_blank" rel="noreferrer">
           {deal.title}
-          <span className="sr-only">(구매 페이지, 새 창)</span>
+          <span className="sr-only">(Steam 상점, 새 창)</span>
         </a>
         {highlight && <span className="tag tag-pick">추천 게임</span>}
         <p className="meta">
           {deal.rating ? `Steam 평가: ${deal.rating} (${deal.ratingPercent}%)` : 'Steam 평가 없음'}
-          {deal.metacritic > 0 && ` · 메타크리틱 ${deal.metacritic}`}
+          {deal.released && ` · ${deal.released} 출시`}
         </p>
       </div>
       <div className="deal-price">
         <span className="discount">-{deal.savings}%</span>
-        <del aria-label={`정가 ${formatDollar(deal.normalPrice)}`}>{formatDollar(deal.normalPrice)}</del>
-        <strong>{formatDollar(deal.salePrice)}</strong>
+        <del aria-label={`정가 ${formatWon(deal.normalPrice)}`}>{formatWon(deal.normalPrice)}</del>
+        <strong>{formatWon(deal.salePrice)}</strong>
       </div>
     </li>
   );

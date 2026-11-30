@@ -108,35 +108,10 @@ export default function Home() {
       <section className="section">
         <SectionHead title="출시 예정 기대작" to="/games?status=upcoming" more="전체 보기" />
         <div className="grid grid-games">
-          {upcomingGames.map((g) => (
+          {upcomingGames.slice(0, 4).map((g) => (
             <GameCard key={g.id} game={g} image={images[g.steamAppId]} />
           ))}
         </div>
-      </section>
-
-      <section className="section">
-        <SectionHead title="최고 판매" to="/releases" />
-        {featured.loading && <Loading rows={4} />}
-        {featured.error && <ErrorBox onRetry={featured.reload} />}
-        {data && (
-          <div className="grid grid-steam">
-            {data.topSellers.slice(0, 8).map((item, i) => (
-              <SteamCard key={item.id} item={item} rank={i + 1} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="section">
-        <SectionHead title="특별 할인" to="/deals" />
-        {featured.loading && <Loading rows={4} />}
-        {data && (
-          <div className="grid grid-steam">
-            {data.specials.slice(0, 8).map((item) => (
-              <SteamCard key={item.id} item={item} />
-            ))}
-          </div>
-        )}
       </section>
 
       <section className="section">
@@ -152,18 +127,19 @@ export default function Home() {
         )}
       </section>
 
+      {/* 최고 판매는 맨 위 배너가, 신작은 신작·인기 메뉴가 보여 주므로 홈에는 할인만 둔다 */}
       <section className="section">
-        <SectionHead title="새로 나온 게임" to="/releases" />
+        <SectionHead title="특별 할인" to="/deals" />
         {featured.loading && <Loading rows={4} />}
+        {featured.error && <ErrorBox onRetry={featured.reload} />}
         {data && (
           <div className="grid grid-steam">
-            {data.newReleases.slice(0, 4).map((item) => (
+            {data.specials.slice(0, 8).map((item) => (
               <SteamCard key={item.id} item={item} />
             ))}
           </div>
         )}
       </section>
-
     </>
   );
 }

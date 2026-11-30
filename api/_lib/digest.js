@@ -26,12 +26,13 @@ function buildPrompt(articles, notices) {
 1. issues: 오늘 게임 뉴스에서 눈에 띄는 이슈 3개를 한 문장씩(40자 안팎) 쓴다.
 2. articles: 기사마다 분류 하나를 고른다. R=신작·출시, U=기존 게임 업데이트·이벤트·협업, S=할인·무료 배포, E=e스포츠·대회, I=업계·순위·수상·정책, X=그 밖(회사 실적, 사회공헌, 굿즈, 하드웨어 등).
 3. hidden: 게임을 즐기는 사람에게 필요 없는 기사 id만 고른다. 회사 실적·주가·투자, 채용·인턴, 사회공헌·기부, 게임과 관계없는 광고·제휴처럼 확실한 것만 넣는다. 게임 안의 업데이트·이벤트·콜라보·의상·굿즈·행사 소식은 절대 넣지 않는다. 애매하면 넣지 않는다.
-4. notices: 공지마다 핵심을 3줄 이내(줄마다 50자 안팎)의 한국어로 요약한다. 영어 공지도 한국어로 쓴다. 본문이 이미 짧거나, 내용이 대부분 이미지·상점 링크라서 글로 요약할 것이 없는 공지는 넣지 않는다.
+4. summaries: 기사마다 본문을 읽고 핵심을 3줄 이내(줄마다 50자 안팎)의 한국어로 요약한다. 제목을 되풀이하지 않는다.
+5. notices: 공지마다 핵심을 3줄 이내(줄마다 50자 안팎)의 한국어로 요약한다. 영어 공지도 한국어로 쓴다. 본문이 이미 짧거나, 내용이 대부분 이미지·상점 링크라서 글로 요약할 것이 없는 공지는 넣지 않는다.
 
-형식: {"issues": ["...", "...", "..."], "articles": {"기사id": "R"}, "hidden": ["기사id"], "notices": {"공지id": ["...", "..."]}}
+형식: {"issues": ["...", "...", "..."], "articles": {"기사id": "R"}, "hidden": ["기사id"], "summaries": {"기사id": ["...", "..."]}, "notices": {"공지id": ["...", "..."]}}
 
 [기사]
-${articles.map((a) => `${a.id}\t${a.title}\t${a.summary}`).join('\n')}
+${articles.map((a) => `${a.id}\t${a.title}\t${a.body ?? a.summary}`).join('\n')}
 
 [공지]
 ${notices.map((n) => `${n.id}\t${n.game}\t${n.title}\t${plain(n.contents).slice(0, 1500)}`).join('\n')}`;
@@ -66,21 +67,32 @@ function sanitize(raw, articles, notices) {
   for (const [id, code] of Object.entries(raw?.articles ?? {})) {
     if (articleIds.has(id) && CATEGORIES.includes(code)) categories[id] = code;
   }
-  const summaries = {};
-  for (const [id, lines] of Object.entries(raw?.notices ?? {})) {
-    const kept = strings(lines, 3);
-    if (noticeIds.has(id) && kept.length) summaries[id] = kept;
-  }
+  // { id: [줄, ...] } 에서 실제로 있는 id와 3줄까지만 남긴다
+  const lineMap = (map, ids) => {
+    const out = {};
+    for (const [id, lines] of Object.entries(map ?? {})) {
+      const kept = strings(lines, 3);
+      if (ids.has(id) && kept.length) out[id] = kept;
+    }
+    return out;
+  };
   const hidden = strings(raw?.hidden, 20).filter((id) => articleIds.has(id));
-  return { issues: strings(raw?.issues, 3), categories, hidden, notices: summaries };
+  return {
+    issues: strings(raw?.issues, 3),
+    categories,
+    hidden,
+    summaries: lineMap(raw?.summaries, articleIds),
+    notices: lineMap(raw?.notices, noticeIds),
+  };
 }
 
 export async function getDigest() {
   // 키가 없으면 뉴스·공지를 받으러 가지도 않는다
   if (!process.env.GEMINI_API_KEY) throw new Error('no key');
-  const steamGames = games.filter((g) => g.steamAppId);
+  // 공지는 홈 인기 게임(featured) 중 Steam에 있는 것만 요약한다. 게임이 늘어도 요청 크기가 커지지 않게.
+  const steamGames = games.filter((g) => g.steamAppId && g.featured);
   const [articles, notices] = await Promise.all([
-    getGameNews(20),
+    getGameNews(20, true),
     getNews(steamGames.map((g) => g.steamAppId).join(','), 4, true),
   ]);
   const named = notices.map((n) => ({ ...n, game: steamGames.find((g) => g.steamAppId === n.appid)?.title ?? '' }));

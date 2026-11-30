@@ -5,6 +5,7 @@ import steamSrc from '../../api/steam.js?raw';
 import trainSrc from '../../scripts/train.mjs?raw';
 import cardsSrc from '../components/Cards.jsx?raw';
 import layoutSrc from '../components/Layout.jsx?raw';
+import tabsSrc from '../components/Tabs.jsx?raw';
 import apiSrc from '../lib/api.js?raw';
 import { LABELS, modelInfo } from '../lib/classify';
 import formatSrc from '../lib/format.js?raw';
@@ -21,7 +22,6 @@ import { CHECKLIST, NA, NO, OK } from './docs/checklist';
 import { DataFlow, UserFlow } from './docs/Flowchart';
 import gamesPageSrc from './Games.jsx?raw';
 import homeSrc from './Home.jsx?raw';
-import releasesSrc from './Releases.jsx?raw';
 
 // 기능별 함수 설명. 코드는 실제 소스 파일에서 잘라 와서 항상 최신이다.
 const FUNCTIONS = [
@@ -35,7 +35,7 @@ const FUNCTIONS = [
         role: '외부 API에 요청을 보내고 JSON을 받는 공통 함수.',
         when: 'getFeatured, getPrices, getApp, getNews, getDeals가 외부 주소를 부를 때마다.',
         how: '8초 안에 답이 없으면 요청을 끊고(AbortSignal.timeout), 상태 코드가 200번대가 아니면 오류를 던진다.',
-        result: '받은 JSON과 응답 헤더를 돌려준다. 할인 API의 전체 페이지 수가 헤더에 있어서 헤더도 함께 넘긴다.',
+        result: '받은 JSON을 돌려준다.',
       },
       {
         name: 'getFeatured()',
@@ -65,6 +65,15 @@ const FUNCTIONS = [
         result: '{ id, title, url, image, summary, lead, source, date } 배열. id는 기사 번호라 /news/기사번호 주소로 상세 페이지를 연다.',
       },
       {
+        name: 'getDeals(params)',
+        file: 'api/_lib/upstream.js',
+        code: snippet(upstreamSrc, 'export async function getDeals'),
+        role: 'Steam 한국 상점에서 할인 중인 게임을 검색한다.',
+        when: '할인 페이지가 /api/deals?sort=&upper=&title=&page= 를 요청할 때.',
+        how: 'Steam 검색(specials=1, cc=kr)에 검색어(term), 정렬(sort_by), 최대 가격(maxprice), 시작 위치(start)를 넣어 부른다. 답이 HTML 조각이라 parseDealRow가 줄마다 appid·제목·가격·할인율·평가를 뽑는다.',
+        result: '{ totalPages, deals: [{ id, title, salePrice, normalPrice, savings, rating, released, thumb }] }. 가격은 원화(× 100).',
+      },
+      {
         name: 'decodeEntities(text)',
         file: 'api/_lib/text.js',
         code: snippet(textSrc, 'export function decodeEntities'),
@@ -79,8 +88,8 @@ const FUNCTIONS = [
         code: snippet(digestSrc, 'export async function getDigest'),
         role: 'Gemini에게 오늘의 게임 뉴스와 추천 게임 공지를 읽혀 이슈 3줄, 기사 분류, 걸러도 되는 기사, 공지 요약을 받는다.',
         when: '/api/digest 가 불릴 때. 응답을 CDN이 하루(s-maxage=86400) 저장하므로 Gemini는 하루 1번 정도만 불린다.',
-        how: '뉴스 20개와 게임마다 최근 공지 4개를 받아 한 번의 요청(프롬프트)으로 묶는다. JSON으로만 답하게 하고, 받은 결과에서 실제로 있는 기사·공지 id와 정해진 분류 기호만 남긴다(sanitize). 거르기는 실적·채용 같은 확실한 것만 하도록 지시한다. 글자가 300자보다 적은 공지(대부분 이미지인 공지 포함)는 요약할 필요가 없어 보내지 않는다. API 키(GEMINI_API_KEY)는 Vercel 환경 변수에만 둔다.',
-        result: '{ date, issues, categories, hidden, notices }. 키가 없거나 실패하면 503을 돌려주고, 화면은 요약 없이 학습한 모델의 분류만 쓴다.',
+        how: '뉴스 20개(본문 앞 1200자)와 홈 인기 게임의 최근 Steam 공지 4개씩을 받아 한 번의 요청(프롬프트)으로 묶는다. JSON으로만 답하게 하고, 받은 결과에서 실제로 있는 기사·공지 id와 정해진 분류 기호만 남긴다(sanitize). 거르기는 실적·채용 같은 확실한 것만 하도록 지시한다. 글자가 300자보다 적은 공지(대부분 이미지인 공지 포함)는 요약할 필요가 없어 보내지 않는다. API 키(GEMINI_API_KEY)는 Vercel 환경 변수에만 둔다.',
+        result: '{ date, issues, categories, hidden, summaries(기사 3줄 요약), notices(공지 3줄 요약) }. 키가 없거나 실패하면 503을 돌려주고, 화면은 요약 없이 학습한 모델의 분류만 쓴다.',
       },
       {
         name: 'GET(request)',
@@ -188,10 +197,10 @@ const FUNCTIONS = [
         result: 'title이 바뀌면 useAsync가 /api/deals를 다시 불러 목록이 바뀐다.',
       },
       {
-        name: 'onKeyDown(e)',
-        file: 'src/pages/Releases.jsx',
-        code: snippet(releasesSrc, 'const onKeyDown ='),
-        role: '신작·인기 탭을 키보드 좌우 방향키로 옮긴다.',
+        name: 'Tabs의 onKeyDown(e)',
+        file: 'src/components/Tabs.jsx',
+        code: snippet(tabsSrc, 'const onKeyDown ='),
+        role: '소식·신작·인기 페이지가 함께 쓰는 탭을 키보드 좌우 방향키로 옮긴다.',
         when: '탭 버튼에 초점이 있을 때 키를 누르면.',
         how: '오른쪽이면 다음, 왼쪽이면 이전 탭을 고르고(끝에서는 반대쪽 끝으로) 그 탭에 초점을 옮긴다.',
         result: '선택한 탭의 목록이 보이고, 화면 낭독기는 aria-selected로 선택 상태를 읽는다.',

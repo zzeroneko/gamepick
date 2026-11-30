@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ArticleCard, NewsCard } from '../components/Cards';
 import { IssueBox } from '../components/Digest';
+import Tabs from '../components/Tabs';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchDigest, fetchGameNews, fetchNews } from '../lib/api';
 import { LABELS, modelInfo } from '../lib/classify';
-import { gameByAppId, steamGames, steamIds } from '../lib/games';
+import { gameByAppId, steamGames } from '../lib/games';
 import { withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { useStoredState } from '../lib/useStoredState';
@@ -88,10 +89,12 @@ function GameNews() {
   );
 }
 
-// 공지를 받을 게임은 사용자가 고르고 브라우저에 저장한다 (처음에는 전부)
+// 공지를 받을 게임은 사용자가 고르고 브라우저에 저장한다 (처음에는 홈 인기 게임만)
+const DEFAULT_NOTICE_IDS = steamGames.filter((g) => g.featured).map((g) => g.steamAppId);
+
 function Announcements() {
-  const [picked, setPicked] = useStoredState('gamepick:notice-games', steamIds);
-  const ids = steamIds.filter((id) => picked.includes(id));
+  const [picked, setPicked] = useStoredState('gamepick:notice-games-v2', DEFAULT_NOTICE_IDS);
+  const ids = steamGames.map((g) => g.steamAppId).filter((id) => picked.includes(id));
   const key = ids.join(',');
   const news = useAsync(() => (ids.length ? fetchNews(ids, 4) : Promise.resolve(null)), [key]);
   const items = news.result?.data ?? [];
@@ -155,14 +158,6 @@ export default function News() {
   const tab = params.get('tab') === 'notice' ? 'notice' : 'news';
   const setTab = (next) => setParams(next === 'news' ? {} : { tab: next }, { replace: true });
 
-  // 좌우 방향키로 탭을 옮긴다
-  const onKeyDown = (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    const next = tab === 'news' ? 'notice' : 'news';
-    setTab(next);
-    document.getElementById(`news-tab-${next}`)?.focus();
-  };
-
   return (
     <>
       <div className="page-head">
@@ -170,27 +165,9 @@ export default function News() {
         <p>국내 게임 뉴스와 추천 게임의 공식 공지</p>
       </div>
 
-      <div className="tabs" role="tablist" aria-label="소식 종류">
-        {TABS.map((t) => (
-          <button
-            key={t.key}
-            id={`news-tab-${t.key}`}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.key}
-            aria-controls="news-panel"
-            tabIndex={tab === t.key ? 0 : -1}
-            onClick={() => setTab(t.key)}
-            onKeyDown={onKeyDown}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-
-      <div id="news-panel" role="tabpanel" aria-labelledby={`news-tab-${tab}`}>
+      <Tabs tabs={TABS} value={tab} onChange={setTab} label="소식 종류" id="news">
         {tab === 'news' ? <GameNews /> : <Announcements />}
-      </div>
+      </Tabs>
     </>
   );
 }

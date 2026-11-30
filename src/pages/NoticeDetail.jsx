@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
-import { NoticeSummary } from '../components/Digest';
+import { SummaryBox } from '../components/Digest';
 import { fetchApp, fetchDigest, fetchNews } from '../lib/api';
 import { formatDate } from '../lib/format';
 import { gameByAppId } from '../lib/games';
@@ -98,7 +98,7 @@ export default function NoticeDetail() {
         </a>
       </header>
 
-      {needsSummary && <NoticeSummary lines={digest.result?.notices?.[item.id]} />}
+      {needsSummary && <SummaryBox lines={digest.result?.notices?.[item.id]} />}
 
       <section className="article-body" lang={item.korean === false ? 'en' : undefined}>
         {blocks.map((block, i) => (

@@ -111,7 +111,7 @@ export async function fetchDeals(options) {
     const title = (options.title || '').toLowerCase();
     const upper = Number(options.upper) || Number.POSITIVE_INFINITY;
     const deals = saved.data.deals.filter(
-      (d) => d.title.toLowerCase().includes(title) && d.salePrice <= upper,
+      (d) => d.title.toLowerCase().includes(title) && d.salePrice / 100 <= upper,
     );
     return { data: { deals, totalPages: 1 }, offline: true, savedAt: saved.savedAt };
   }

@@ -1,6 +1,6 @@
 import { getDeals } from './_lib/upstream.js';
 
-// /api/deals?store=1&sort=Savings&upper=10&title=&page=0
+// /api/deals?sort=price&upper=10000&title=&page=0 (Steam 한국 상점 할인 검색)
 export async function GET(request) {
   const params = new URL(request.url).searchParams;
   try {

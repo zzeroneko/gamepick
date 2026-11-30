@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router';
 import { ArticleCard } from '../components/Cards';
+import { SummaryBox } from '../components/Digest';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchDigest, fetchGameNews } from '../lib/api';
 import { LABELS } from '../lib/classify';
@@ -32,6 +33,7 @@ export default function ArticleDetail() {
   }
 
   const games = relatedGames(item.title);
+  const aiSummary = digest.result?.summaries?.[item.id];
   const more = list.filter((a) => a.id !== id && !a.hidden);
   const sameKind = more.filter((a) => a.category === item.category);
   const others = (sameKind.length >= 3 ? sameKind : more).slice(0, 4);
@@ -58,10 +60,15 @@ export default function ArticleDetail() {
         <img className="article-hero" src={item.image} alt="" referrerPolicy="no-referrer" />
       )}
 
-      <section className="article-body" aria-labelledby="summary-title">
-        <h2 id="summary-title">요약</h2>
-        <p>{item.lead || item.summary}</p>
-      </section>
+      {/* Gemini가 오늘 요약한 기사는 3줄 요약을, 그 뒤에 올라온 기사는 기사 첫머리를 보여 준다 */}
+      {aiSummary ? (
+        <SummaryBox lines={aiSummary} source="기사" />
+      ) : (
+        <section className="article-body" aria-labelledby="summary-title">
+          <h2 id="summary-title">요약</h2>
+          <p>{item.lead || item.summary}</p>
+        </section>
+      )}
 
       {/* 기사 전문은 옮기지 않고, 게임메카 모바일 기사 페이지를 그대로 띄운다 (게임메카가 다른 사이트에 띄우는 것을 허용함) */}
       <section className="section" aria-labelledby="source-title">
