@@ -1,0 +1,94 @@
+import { useSearchParams } from 'react-router';
+import { GameCard } from '../components/Cards';
+import { Empty } from '../components/Status';
+import { fetchPrices } from '../lib/api';
+import { allGames, filterGames, genres, platforms, steamIds } from '../lib/games';
+import { useAsync } from '../lib/useAsync';
+import { usePageTitle } from '../lib/usePageTitle';
+
+export default function Games() {
+  usePageTitle('게임');
+  // 필터 값을 주소에 넣어 두면 새로고침하거나 링크를 보내도 그대로 남는다
+  const [params, setParams] = useSearchParams();
+  const filters = {
+    query: params.get('q') ?? '',
+    platform: params.get('platform') ?? '',
+    genre: params.get('genre') ?? '',
+    sort: params.get('sort') ?? 'new',
+  };
+  const prices = useAsync(() => fetchPrices(steamIds), []);
+  const list = filterGames(allGames, filters);
+
+  const update = (key, value) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true });
+  };
+
+  return (
+    <>
+      <div className="page-head">
+        <h1>게임</h1>
+        <p>GamePick이 고른 게임 {allGames.length}개</p>
+      </div>
+
+      <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
+        <div className="field">
+          <label htmlFor="game-q">검색</label>
+          <input
+            id="game-q"
+            type="search"
+            value={filters.query}
+            onChange={(e) => update('q', e.target.value)}
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="game-genre">장르</label>
+          <select id="game-genre" value={filters.genre} onChange={(e) => update('genre', e.target.value)}>
+            <option value="">전체</option>
+            {genres.map((g) => (
+              <option key={g}>{g}</option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="game-sort">정렬</label>
+          <select id="game-sort" value={filters.sort} onChange={(e) => update('sort', e.target.value)}>
+            <option value="new">최근 출시순</option>
+            <option value="old">오래된 순</option>
+            <option value="name">이름순</option>
+          </select>
+        </div>
+        <fieldset className="chips">
+          <legend>플랫폼</legend>
+          {['', ...platforms].map((p) => (
+            <label key={p || 'all'} className="chip">
+              <input
+                type="radio"
+                name="platform"
+                value={p}
+                checked={filters.platform === p}
+                onChange={() => update('platform', p)}
+              />
+              <span>{p || '전체'}</span>
+            </label>
+          ))}
+        </fieldset>
+      </form>
+
+      <p className="result-count" aria-live="polite">
+        {list.length}개 게임
+      </p>
+      {list.length === 0 ? (
+        <Empty>조건에 맞는 게임이 없습니다.</Empty>
+      ) : (
+        <div className="grid grid-games">
+          {list.map((g) => (
+            <GameCard key={g.id} game={g} price={prices.result?.data?.[g.steamAppId]} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
