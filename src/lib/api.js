@@ -19,6 +19,18 @@ const fallbacks = {
 
 const cache = new Map();
 
+// &amp;#039; 처럼 두 번 감싼 것까지 푼다
+function decodeText(text) {
+  const box = document.createElement('textarea');
+  let out = text;
+  for (let i = 0; i < 3; i++) {
+    box.innerHTML = out;
+    if (box.value === out) break;
+    out = box.value;
+  }
+  return out;
+}
+
 async function request(path) {
   if (cache.has(path)) return cache.get(path);
   const res = await fetch(path);
@@ -47,7 +59,18 @@ export const fetchPrices = (appids) =>
 export const fetchImages = (appids) =>
   withFallback(`/api/steam?type=images&appids=${appids.join(',')}`, 'images');
 
-export const fetchGameNews = () => withFallback('/api/news', 'gamenews');
+// 예전에 저장한 데이터는 id가 기사 주소이고 제목의 &amp; 등이 풀리지 않았다. 지금 형식으로 맞춘다.
+const toArticle = (item) => ({
+  ...item,
+  id: /^\d+$/.test(item.id) ? item.id : (String(item.url).match(/gid=(\d+)/)?.[1] ?? String(item.id)),
+  title: decodeText(item.title),
+  summary: decodeText(item.summary ?? ''),
+});
+
+export async function fetchGameNews() {
+  const result = await withFallback('/api/news', 'gamenews');
+  return { ...result, data: result.data.map(toArticle) };
+}
 
 // 매출·무료 순위를 함께 받는다. 저장본은 두 순위를 한 파일에 담았다.
 export async function fetchMobile() {
