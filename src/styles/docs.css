@@ -1,0 +1,345 @@
+.docs h3 {
+  margin: var(--s8) 0 var(--s2);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.docs .section > p {
+  max-width: 70ch;
+  color: var(--text-dim);
+}
+
+.docs .section > ul {
+  padding-left: 1.2em;
+}
+
+.toc ol {
+  display: grid;
+  gap: 0 var(--s8);
+  margin: 0;
+  padding: 0 0 0 1.4em;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-family: var(--font-body);
+  font-size: var(--fs-md);
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s6);
+  margin: var(--s3) 0 var(--s4);
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+}
+
+.table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.check-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.check-table th,
+.check-table td {
+  padding: var(--s3) var(--s3) var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.check-table thead th {
+  border-bottom: 2px solid var(--text);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.check-table tbody th {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.check-table .group th {
+  padding-top: var(--s6);
+  border-bottom: 2px solid var(--text);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.check-table .num {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* 결과: 충족은 라임 면, 미충족은 뒤집은 면, 해당 없음은 테두리만 */
+.res {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.res.ok {
+  border-color: var(--on-accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.res.no {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.flowchart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--s2) 0 var(--s4);
+  padding: var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.flowchart text {
+  fill: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.fc-step rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+}
+
+.fc-start rect {
+  fill: var(--text);
+}
+
+.fc-start text {
+  fill: var(--bg);
+  font-weight: 700;
+}
+
+.fc-ask polygon {
+  fill: var(--accent);
+  stroke: var(--on-accent);
+}
+
+.fc-ask text {
+  fill: var(--on-accent);
+  font-weight: 700;
+}
+
+.fc-ext rect {
+  fill: none;
+  stroke: var(--text);
+  stroke-dasharray: 5 4;
+}
+
+.fc-line path {
+  fill: none;
+  stroke: var(--text-dim);
+  stroke-width: 1.5;
+}
+
+.fc-line text {
+  fill: var(--text-dim);
+  font-size: 13px;
+}
+
+.flowchart marker path {
+  fill: var(--text-dim);
+  stroke: none;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.lg {
+  display: inline-block;
+  width: 22px;
+  height: 14px;
+  margin-right: var(--s1);
+  vertical-align: -2px;
+  border-radius: var(--radius);
+}
+
+.lg-start {
+  border-radius: 7px;
+  background: var(--text);
+}
+
+.lg-step {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+
+.lg-ask {
+  width: 14px;
+  border: 1px solid var(--on-accent);
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.lg-ext {
+  border: 1px dashed var(--text);
+}
+
+.fn-group h3 {
+  padding-top: var(--s3);
+  border-top: 2px solid var(--text);
+}
+
+.fn {
+  padding: var(--s6) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.fn h4 {
+  margin-bottom: var(--s3);
+  font-size: var(--fs-md);
+  letter-spacing: 0;
+}
+
+.fn-file {
+  margin-left: var(--s2);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.fn pre {
+  margin: 0 0 var(--s4);
+  padding: var(--s4);
+  overflow-x: auto;
+  border-left: 4px solid var(--accent);
+  background: var(--code-bg);
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+}
+
+.fn code {
+  font-family: 'D2Coding', Consolas, 'SF Mono', monospace;
+}
+
+.fn dl {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: var(--s2) var(--s3);
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.fn dt {
+  color: var(--text-dim);
+  font-weight: 700;
+}
+
+.fn dd {
+  margin: 0;
+}
+
+.model-facts {
+  display: grid;
+  margin: var(--s4) 0;
+  border-top: 2px solid var(--text);
+}
+
+.model-facts div {
+  display: grid;
+  gap: 2px;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.model-facts dt {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.model-facts dd {
+  margin: 0;
+}
+
+/* 좁은 화면에서는 표의 한 줄을 번호·항목·결과와 그 아래 근거로 쌓는다 */
+@media (max-width: 799px) {
+  .check-table,
+  .check-table tbody,
+  .check-table tr,
+  .check-table td,
+  .check-table th {
+    display: block;
+  }
+
+  .check-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .check-table tbody tr:not(.group) {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    align-items: baseline;
+    gap: var(--s1) var(--s2);
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .check-table tbody tr:not(.group) > * {
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .check-table tbody tr:not(.group) > td:last-child {
+    grid-column: 1 / -1;
+    color: var(--text-dim);
+  }
+}
+
+@media (min-width: 800px) {
+  .toc ol {
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+  }
+
+  .model-facts div {
+    grid-template-columns: 120px 1fr;
+    gap: var(--s3);
+  }
+
+  .model-facts dt {
+    font-size: var(--fs-sm);
+  }
+}

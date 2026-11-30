@@ -37,7 +37,7 @@ export default function Games() {
       </div>
 
       <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
-        <div className="field">
+        <div className="field grow">
           <label htmlFor="game-q">검색</label>
           <input
             id="game-q"
@@ -71,7 +71,7 @@ export default function Games() {
             <option value="name">이름순</option>
           </select>
         </div>
-        <fieldset className="chips">
+        <fieldset className="chips chips-scroll">
           <legend>플랫폼</legend>
           {['', ...platforms].map((p) => (
             <label key={p || 'all'} className="chip">
@@ -94,7 +94,7 @@ export default function Games() {
       {list.length === 0 ? (
         <Empty>조건에 맞는 게임이 없습니다.</Empty>
       ) : (
-        <div className="grid grid-games">
+        <div className="grid">
           {list.map((g) => (
             <GameCard
               key={g.id}

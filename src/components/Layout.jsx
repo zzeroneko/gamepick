@@ -1,18 +1,21 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { useTheme } from '../lib/useTheme';
+import Icon from './Icons';
+import SearchBox from './SearchBox';
 
 const MENU = [
-  { to: '/', label: '홈', end: true },
-  { to: '/games', label: '게임' },
-  { to: '/deals', label: '할인' },
-  { to: '/releases', label: '신작·인기' },
-  { to: '/news', label: '소식' },
+  { to: '/', label: '홈', icon: 'home', end: true },
+  { to: '/games', label: '게임', icon: 'games' },
+  { to: '/store', label: '상점', icon: 'store' },
+  { to: '/news', label: '소식', icon: 'news' },
 ];
 
 export default function Layout() {
   const { pathname } = useLocation();
   const mainRef = useRef(null);
   const firstRender = useRef(true);
+  const [theme, toggleTheme] = useTheme();
 
   // 페이지를 옮기면 맨 위로 올리고, 키보드 초점을 본문 처음으로 옮긴다
   useEffect(() => {
@@ -32,28 +35,30 @@ export default function Layout() {
       <header className="site-header">
         <div className="container header-inner">
           <Link to="/" className="logo" aria-label="GamePick 홈">
-            <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-              <rect width="32" height="32" rx="8" fill="currentColor" />
-              <path
-                d="M16 7a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"
-                fill="var(--bg)"
-              />
-            </svg>
-            <span>
-              Game<b>Pick</b>
-            </span>
+            Game<b>Pick</b>
           </Link>
-          <nav aria-label="주 메뉴">
-            <ul className="menu">
+          {/* 좁은 화면에서는 화면 아래에 붙는 탭 막대가 된다 */}
+          <nav aria-label="주 메뉴" className="main-nav">
+            <ul>
               {MENU.map((item) => (
                 <li key={item.to}>
                   <NavLink to={item.to} end={item.end}>
-                    {item.label}
+                    <Icon name={item.icon} />
+                    <span>{item.label}</span>
                   </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
+          <SearchBox />
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? '밝은 테마로 바꾸기' : '어두운 테마로 바꾸기'}
+          >
+            <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={20} />
+          </button>
         </div>
       </header>
 
@@ -62,9 +67,9 @@ export default function Layout() {
       </main>
 
       <footer className="site-footer">
-        <div className="container footer-inner">
+        <div className="container">
           <p>
-            가격·할인·신작·공지는 <a href="https://store.steampowered.com/">Steam</a>, 게임 뉴스는{' '}
+            가격·할인·신작·공지는 <a href="https://store.steampowered.com/?l=koreana">Steam</a>, 게임 뉴스는{' '}
             <a href="https://www.gamemeca.com/">게임메카</a>에서 가져옵니다. 게임 이미지와 기사의
             저작권은 각 게임사와 언론사에 있습니다.
           </p>

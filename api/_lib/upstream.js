@@ -77,7 +77,7 @@ export async function getApp(appid) {
 // 핫픽스·점검 연장 같은 짧은 알림은 빼므로, 조금 넉넉하게 받아서 count개만 남긴다.
 // 목록에는 본문 앞부분만 보내고, 공지 상세(full)일 때만 본문 전체를 보낸다.
 export async function getNews(appids, count = 5, full = false) {
-  const ids = toIds(appids).slice(0, 12);
+  const ids = toIds(appids).slice(0, 20);
   const size = Math.min(Math.max(Number(count) || 5, 1), 10);
   const results = await Promise.allSettled(
     ids.map((id) =>

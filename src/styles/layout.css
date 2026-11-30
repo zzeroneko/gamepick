@@ -1,0 +1,251 @@
+.skip-link {
+  position: absolute;
+  left: var(--s4);
+  top: -80px;
+  z-index: 100;
+  padding: var(--s3) var(--s4);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: var(--s2);
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 2px solid var(--text);
+  background: var(--bg);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  height: var(--header-h);
+}
+
+.logo {
+  flex: none;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.logo b {
+  margin-left: 3px;
+  padding: 0 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* 주 메뉴: 좁은 화면에서는 아래 탭 막대 */
+.main-nav {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 20;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 2px solid var(--text);
+  background: var(--bg);
+}
+
+.main-nav ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-nav a {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  height: var(--tabbar-h);
+  border-top: 4px solid transparent;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.main-nav a[aria-current='page'] {
+  border-top-color: var(--accent);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.main-nav a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* 게임 찾기 */
+.search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  height: var(--tap);
+  padding: 0 var(--s3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.search:focus-within {
+  border-color: var(--text);
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.search svg {
+  flex: none;
+  color: var(--text-dim);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+}
+
+.search input::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
+}
+
+.search-list {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: var(--gutter);
+  left: var(--gutter);
+  z-index: 30;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--text);
+  background: var(--bg);
+  list-style: none;
+}
+
+.search-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  min-height: 48px;
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-list li:last-child {
+  border-bottom: 0;
+}
+
+.search-list small {
+  flex: none;
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 400;
+}
+
+.search-list li[aria-selected='true'],
+.search-list li:not(.search-empty):hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.search-list li[aria-selected='true'] small,
+.search-list li:not(.search-empty):hover small {
+  color: var(--on-accent);
+}
+
+.search-list .search-empty {
+  color: var(--text-dim);
+  font-weight: 400;
+  cursor: default;
+}
+
+#main {
+  min-height: 70vh;
+  padding-top: var(--s6);
+  padding-bottom: var(--s12);
+  outline: 0;
+}
+
+.site-footer {
+  padding: var(--s6) 0 calc(var(--tabbar-h) + env(safe-area-inset-bottom) + var(--s6));
+  border-top: 2px solid var(--text);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.site-footer p + p {
+  margin-top: var(--s2);
+}
+
+@media (min-width: 800px) {
+  .header-inner {
+    gap: var(--s6);
+  }
+
+  .main-nav {
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+
+  .main-nav ul {
+    display: flex;
+    gap: var(--s6);
+  }
+
+  .main-nav svg {
+    display: none;
+  }
+
+  .main-nav a {
+    height: var(--header-h);
+    padding-top: 4px;
+    border-top: 0;
+    border-bottom: 4px solid transparent;
+    font-size: var(--fs-md);
+  }
+
+  .main-nav a[aria-current='page'] {
+    border-bottom-color: var(--accent);
+  }
+
+  .search {
+    position: relative;
+    flex: 0 1 320px;
+    margin-left: auto;
+  }
+
+  .search-list {
+    right: -1px;
+    left: -1px;
+  }
+
+  #main {
+    padding-top: var(--s8);
+    padding-bottom: var(--s16);
+  }
+
+  .site-footer {
+    padding-bottom: var(--s6);
+  }
+}

@@ -1,0 +1,59 @@
+/* 색: 먹색 바탕과 종이색 글자, 강조는 라임 한 색. 라임은 글자색이 아니라 면으로만 쓴다. */
+:root {
+  --bg: #0d0d0d;
+  --surface: #181818;
+  --line: #2c2c2c;
+  --line-strong: #6b6b6b;
+  --text: #f2efe8;
+  --text-dim: #a8a49b;
+  --accent: #c6f135;
+  --on-accent: #0d0d0d;
+  --code-bg: #050505;
+
+  /* 글꼴: 본문과 한글 제목은 Pretendard, 숫자·영문 제목은 Barlow Condensed */
+  --font-body: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Malgun Gothic', sans-serif;
+  --font-display: 'Barlow Condensed', var(--font-body);
+
+  /* 글자 크기 */
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.125rem;
+  --fs-3xl: 3rem;
+
+  /* 간격: 4px의 배수 */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+  --s16: 64px;
+
+  --radius: 2px;
+  --tap: 44px;
+  --header-h: 60px;
+  --tabbar-h: 60px;
+  --gutter: 16px;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #f3f0e8;
+  --surface: #e8e4d9;
+  --line: #d2cdbf;
+  --line-strong: #7d786c;
+  --text: #121212;
+  --text-dim: #5a564d;
+  --code-bg: #e8e4d9;
+  color-scheme: light;
+}
+
+@media (min-width: 800px) {
+  :root {
+    --gutter: 32px;
+  }
+}

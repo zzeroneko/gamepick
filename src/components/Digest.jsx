@@ -5,12 +5,12 @@ export function IssueBox({ digest }) {
   if (!digest?.issues?.length) return null;
   return (
     <section className="issue-box" aria-labelledby="issue-title">
-      <h2 id="issue-title">오늘의 게임 이슈</h2>
-      <ul>
+      <h2 id="issue-title">오늘의 이슈</h2>
+      <ol>
         {digest.issues.map((line) => (
           <li key={line}>{line}</li>
         ))}
-      </ul>
+      </ol>
       <p className="hint">Gemini가 {formatDate(digest.date)}에 게임 뉴스를 읽고 정리했습니다.</p>
     </section>
   );
@@ -20,7 +20,7 @@ export function IssueBox({ digest }) {
 export function SummaryBox({ lines, source = '공지' }) {
   if (!lines?.length) return null;
   return (
-    <section className="issue-box" aria-labelledby="summary-title">
+    <section className="summary-box" aria-labelledby="summary-title">
       <h2 id="summary-title">요약</h2>
       <ul>
         {lines.map((line) => (
