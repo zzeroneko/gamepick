@@ -4,7 +4,7 @@ import { ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchGameNews } from '../lib/api';
 import { LABELS } from '../lib/classify';
 import { formatDate } from '../lib/format';
-import { isHidden, relatedGames, withCategory } from '../lib/news';
+import { relatedGames, withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 
@@ -31,7 +31,7 @@ export default function ArticleDetail() {
   }
 
   const games = relatedGames(item.title);
-  const more = list.filter((a) => a.id !== id && !isHidden(a));
+  const more = list.filter((a) => a.id !== id);
   const sameKind = more.filter((a) => a.category === item.category);
   const others = (sameKind.length >= 3 ? sameKind : more).slice(0, 4);
 

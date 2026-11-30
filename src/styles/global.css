@@ -1361,35 +1361,6 @@ main:focus {
   border-color: var(--accent);
 }
 
-.filter-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-top: 16px;
-}
-
-.filter-note .hint {
-  margin: 0;
-}
-
-.check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.check input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--accent);
-}
-
-
 @media (max-width: 760px) {
   .article-head h1 {
     font-size: 1.35rem;

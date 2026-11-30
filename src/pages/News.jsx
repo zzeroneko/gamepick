@@ -1,16 +1,15 @@
-import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ArticleCard, NewsCard } from '../components/Cards';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchGameNews, fetchNews } from '../lib/api';
 import { LABELS, modelInfo } from '../lib/classify';
 import { gameByAppId, steamGames, steamIds } from '../lib/games';
-import { isHidden, withCategory } from '../lib/news';
+import { withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { useStoredState } from '../lib/useStoredState';
 import { usePageTitle } from '../lib/usePageTitle';
 
-const KINDS = ['R', 'U', 'S', 'E', 'I'];
+const KINDS = ['R', 'U', 'S', 'E', 'I', 'X'];
 
 function GameNews() {
   const news = useAsync(fetchGameNews, []);
@@ -18,10 +17,8 @@ function GameNews() {
   const [params, setParams] = useSearchParams();
   const kind = KINDS.includes(params.get('kind')) ? params.get('kind') : '';
   const setKind = (k) => setParams(k ? { kind: k } : {}, { replace: true });
-  const [showAll, setShowAll] = useState(false);
   const list = withCategory(news.result?.data ?? []);
-  const hidden = list.filter(isHidden).length;
-  const items = list.filter((a) => (showAll || !isHidden(a)) && (!kind || a.category === kind));
+  const items = list.filter((a) => !kind || a.category === kind);
 
   return (
     <>
@@ -52,18 +49,9 @@ function GameNews() {
               ))}
             </div>
           )}
-          <div className="filter-note">
-            <p className="hint">
-              분류는 GamePick이 기사 제목 {modelInfo.samples}개로 직접 학습시킨 모델이 정합니다. 게임과
-              거리가 먼 기사({hidden}개)는 숨겼습니다. 기사 출처: 게임메카
-            </p>
-            {hidden > 0 && (
-              <label className="check">
-                <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} />
-                숨긴 기사도 보기
-              </label>
-            )}
-          </div>
+          <p className="hint">
+            분류는 GamePick이 기사 제목 {modelInfo.samples}개로 직접 학습시킨 모델이 정합니다. 기사 출처: 게임메카
+          </p>
         </>
       )}
     </>

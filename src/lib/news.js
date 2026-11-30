@@ -1,10 +1,8 @@
 import { classify } from './classify';
 import { allGames } from './games';
 
-// 기사마다 분류를 붙인다. 분류 X(기타)는 게임 소식과 거리가 멀어 기본으로 숨긴다.
+// 기사마다 분류를 붙인다
 export const withCategory = (items) => items.map((item) => ({ ...item, category: classify(item.title) }));
-
-export const isHidden = (item) => item.category === 'X';
 
 // 게임마다 제목에서 찾을 이름: 한국어·영어 제목과 줄임말(games.json 의 aliases)
 const names = allGames.map((g) => ({

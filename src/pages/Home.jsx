@@ -7,7 +7,7 @@ import { allGames } from '../lib/games';
 
 // 홈 위쪽에 보여 줄 게임 (games.json 의 featured)
 const popular = allGames.filter((g) => g.featured);
-import { isHidden, withCategory } from '../lib/news';
+import { withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
@@ -83,7 +83,7 @@ export default function Home() {
   const featured = useAsync(fetchFeatured, []);
   const news = useAsync(fetchGameNews, []);
   const images = useImages();
-  const articles = withCategory(news.result?.data ?? []).filter((a) => !isHidden(a));
+  const articles = withCategory(news.result?.data ?? []);
 
   const data = featured.result?.data;
   const offline = featured.result?.offline || news.result?.offline;
