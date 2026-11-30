@@ -140,7 +140,7 @@
     "genre": "MMORPG",
     "steamAppId": null,
     "site": "https://worldofwarcraft.blizzard.com/ko-kr/",
-    "pricing": "월정액 (확장팩 별도)",
+    "pricing": "월정액 1개월 US$14.99 (12개월 결제 시 월 US$12.99), 확장팩 별도",
     "summary": "아제로스를 무대로 한 MMORPG. 확장팩마다 새 대륙과 이야기가 열린다.",
     "featured": true,
     "image": "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/bltb5a24e5ab1e2cfb0/6a88e3589b942efdb6f74110/wow-thumbnail-homepage.jpg"
@@ -161,7 +161,7 @@
     "genre": "오픈월드 액션",
     "steamAppId": null,
     "site": "https://www.rockstargames.com/ko/VI",
-    "pricing": "유료 패키지",
+    "pricing": "스탠다드 89,800원, 얼티밋 112,800원 (PlayStation Store)",
     "summary": "가상의 마이애미 '바이스 시티'를 무대로 한 GTA 시리즈 신작. PC판은 아직 발표되지 않았다.",
     "featured": true,
     "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/39akk424a9oo53/e470e29da13848abd31dfd8ea0e95a0eeffd0511.jpg?im=Resize=640"
