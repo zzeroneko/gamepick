@@ -24,6 +24,7 @@ function GameNews() {
 
   return (
     <>
+      <h2 className="sr-only">게임 뉴스 목록</h2>
       <fieldset className="chips chips-scroll">
         <legend className="sr-only">뉴스 분류</legend>
         {['', ...KINDS].map((k) => (
@@ -72,6 +73,7 @@ function Announcements() {
 
   return (
     <>
+      <h2 className="sr-only">게임 공지 목록</h2>
       <details className="picker">
         <summary>공지를 받을 게임 {ids.length}개</summary>
         <fieldset className="chips">

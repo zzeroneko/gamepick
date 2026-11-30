@@ -45,6 +45,7 @@ export default function SearchBox() {
     <form
       className="search"
       role="search"
+      aria-label="게임 찾기"
       onSubmit={onSubmit}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);

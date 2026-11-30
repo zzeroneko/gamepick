@@ -198,7 +198,7 @@ function FunctionDocs() {
               <h4>
                 <code>{fn.name}</code> <span className="fn-file">{fn.file}</span>
               </h4>
-              <pre>
+              <pre tabIndex={0}>
                 <code>{fn.code}</code>
               </pre>
               <dl>

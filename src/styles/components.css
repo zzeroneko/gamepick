@@ -3,6 +3,12 @@
   margin-top: var(--s12);
 }
 
+.sr-only + .section,
+[role='tabpanel'] > .section:first-child,
+[role='tabpanel'] > .sr-only + .section {
+  margin-top: 0;
+}
+
 .section-head {
   display: flex;
   align-items: baseline;
