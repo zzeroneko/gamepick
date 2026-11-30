@@ -22,8 +22,9 @@ function GameNews() {
   const digest = useAsync(fetchDigest, []);
   const [showHidden, setShowHidden] = useState(false);
   const list = withCategory(news.result?.data ?? [], digest.result);
-  const hiddenCount = list.filter((a) => a.hidden).length;
-  const items = list.filter((a) => (showHidden || !a.hidden) && (!kind || a.category === kind));
+  // 걸러낸 기사는 분류와 상관없이 목록 아래에 따로 모아 보여 준다
+  const hidden = list.filter((a) => a.hidden);
+  const items = list.filter((a) => !a.hidden && (!kind || a.category === kind));
 
   return (
     <>
@@ -56,10 +57,26 @@ function GameNews() {
               ))}
             </div>
           )}
-          {hiddenCount > 0 && (
-            <button type="button" className="btn" aria-pressed={showHidden} onClick={() => setShowHidden((v) => !v)}>
-              {showHidden ? '걸러낸 기사 다시 숨기기' : `걸러낸 기사 ${hiddenCount}개 보기`}
+          {hidden.length > 0 && (
+            <button
+              type="button"
+              className="btn"
+              aria-expanded={showHidden}
+              aria-controls="hidden-articles"
+              onClick={() => setShowHidden((v) => !v)}
+            >
+              {showHidden ? '걸러낸 기사 다시 숨기기' : `걸러낸 기사 ${hidden.length}개 보기`}
             </button>
+          )}
+          {showHidden && hidden.length > 0 && (
+            <section id="hidden-articles" className="section" aria-labelledby="hidden-title">
+              <h2 id="hidden-title">걸러낸 기사</h2>
+              <div className="article-list">
+                {hidden.map((item) => (
+                  <ArticleCard key={item.id} item={item} category={item.category} />
+                ))}
+              </div>
+            </section>
           )}
           <p className="hint">
             분류와 거르기는 하루 한 번 Gemini가 정하고(실적·채용 같은 기사만 거름), 그 뒤에 올라온 기사는 GamePick이
