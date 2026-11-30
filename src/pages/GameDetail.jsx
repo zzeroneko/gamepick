@@ -72,7 +72,7 @@ export default function GameDetail() {
   const { id } = useParams();
   const game = findGame(id);
   const images = useImages();
-  const [broken, setBroken] = useState(false);
+  const [brokenSrc, setBrokenSrc] = useState(null);
   usePageTitle(game?.title);
   if (!game) return <NotFound />;
   const image = images[game.steamAppId] || game.image;
@@ -85,8 +85,8 @@ export default function GameDetail() {
 
       <header className="detail-head">
         <div className="detail-media">
-          {image && !broken ? (
-            <img src={image} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+          {image && image !== brokenSrc ? (
+            <img src={image} alt="" referrerPolicy="no-referrer" onError={() => setBrokenSrc(image)} />
           ) : (
             <span className="thumb-title" aria-hidden="true">
               {game.titleEn}
