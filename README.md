@@ -32,7 +32,7 @@
 | 게임 뉴스 | [게임메카](https://www.gamemeca.com/) RSS |
 | 게임 이미지 | `games.json`의 `image`. Steam 게임은 가로 920px 헤더 이미지, Steam에 없는 게임은 공식 사이트·상점 이미지 주소를 직접 적음. `image`가 비어 있는 Steam 게임은 `npm run snapshot`이 Steam Store API(`appdetails`)에서 받아 채움 |
 | 전체 할인 목록 | Steam 한국 상점 검색 (`search/results`, 할인 중인 게임) |
-| 추천 게임 목록·소개 | `src/data/games.json` (직접 작성) |
+| 추천 게임 목록·소개·요금·상점 주소 | `src/data/games.json` (직접 작성. 에픽게임즈 상점과 Google Play는 한국 페이지 주소) |
 
 API에 연결할 수 없을 때는 `src/data/fallback/`에 저장해 둔 데이터를 보여 주고 화면에 안내를 띄웁니다.
 

@@ -145,6 +145,18 @@ body:has(.action-bar) .site-footer {
   font-weight: 700;
 }
 
+.info-list .info-wide,
+.info-list .info-stores {
+  grid-column: 1 / -1;
+}
+
+.info-stores dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
 .steam-price {
   margin-bottom: var(--s4);
 }
@@ -389,6 +401,10 @@ body:has(.action-bar) .site-footer {
   .info-list {
     grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     margin-top: var(--s8);
+  }
+
+  .info-list .info-wide {
+    grid-column: span 2;
   }
 
   .shots {

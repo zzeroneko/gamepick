@@ -155,9 +155,22 @@ export default function GameDetail() {
           <dd>{game.platforms.join(', ')}</dd>
         </div>
         {game.pricing && (
-          <div>
+          <div className="info-wide">
             <dt>요금</dt>
             <dd>{game.pricing}</dd>
+          </div>
+        )}
+        {game.stores && (
+          <div className="info-stores">
+            <dt>상점</dt>
+            <dd>
+              {game.stores.map((url) => (
+                <a key={url} className="btn" href={url} target="_blank" rel="noreferrer">
+                  {storeLabel(url)}
+                  <span className="sr-only">(새 창)</span>
+                </a>
+              ))}
+            </dd>
           </div>
         )}
       </dl>
