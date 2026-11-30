@@ -23,6 +23,10 @@ const names = allGames.map((g) => ({
   keys: [g.title, g.titleEn, ...(g.aliases ?? [])].map((key) => toMatcher(key.toLowerCase())),
 }));
 
+// 기사 목록에서 이 게임 이름이 제목에 나오는 기사만 고른다
+export const articlesAbout = (game, items) =>
+  items.filter((item) => relatedGames(item.title).some((g) => g.id === game.id));
+
 // 제목에 이름이 나오는 추천 게임 (예: "원신 6.3 업데이트" → 원신).
 // "명일방주: 엔드필드"처럼 다른 게임 이름을 품은 제목이 걸리면 짧은 쪽(명일방주)은 뺀다.
 export function relatedGames(title) {

@@ -17,6 +17,7 @@
     "genre": "MOBA",
     "steamAppId": null,
     "site": "https://www.leagueoflegends.com/ko-kr/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "다섯 명씩 두 팀이 상대 본진을 부수는 AOS 게임. 국내 PC방 점유율 1위를 오래 지켜 왔다.",
     "featured": true,
     "image": "https://cdn1.epicgames.com/offer/24b9b5e323bc40eea252a10cdd3b2f10/EGS_LeagueofLegends_RiotGames_S1_2560x1440-47eb328eac5ddd63ebd096ded7d0d5ab?resize=1&w=640&h=360&quality=medium"
@@ -37,6 +38,7 @@
     "genre": "스포츠",
     "steamAppId": null,
     "site": "https://fconline.nexon.com/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "실제 선수 카드로 팀을 꾸려 경기하는 온라인 축구 게임.",
     "featured": true
   },
@@ -56,6 +58,7 @@
     "genre": "FPS",
     "steamAppId": null,
     "site": "https://playvalorant.com/ko-kr/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "요원마다 다른 스킬을 쓰는 5대5 전술 FPS.",
     "featured": true,
     "image": "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-3f7a97d6442c4dd8bab8544872738fc0?resize=1&w=640&h=360&quality=medium"
@@ -96,6 +99,7 @@
     "genre": "MMORPG",
     "steamAppId": null,
     "site": "https://maplestory.nexon.com/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "횡스크롤 MMORPG. 20년 넘게 서비스하며 대규모 업데이트를 이어 오고 있다.",
     "featured": true,
     "image": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/216150/header.jpg"
@@ -115,6 +119,7 @@
     "genre": "MMORPG",
     "steamAppId": null,
     "site": "https://lostark.game.onstove.com/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "쿼터뷰 액션 MMORPG. 국내는 스마일게이트의 STOVE에서 서비스한다.",
     "featured": true,
     "image": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1599340/header.jpg"
@@ -135,6 +140,7 @@
     "genre": "MMORPG",
     "steamAppId": null,
     "site": "https://worldofwarcraft.blizzard.com/ko-kr/",
+    "pricing": "월정액 (확장팩 별도)",
     "summary": "아제로스를 무대로 한 MMORPG. 확장팩마다 새 대륙과 이야기가 열린다.",
     "featured": true,
     "image": "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/bltb5a24e5ab1e2cfb0/6a88e3589b942efdb6f74110/wow-thumbnail-homepage.jpg"
@@ -155,6 +161,7 @@
     "genre": "오픈월드 액션",
     "steamAppId": null,
     "site": "https://www.rockstargames.com/ko/VI",
+    "pricing": "유료 패키지",
     "summary": "가상의 마이애미 '바이스 시티'를 무대로 한 GTA 시리즈 신작. PC판은 아직 발표되지 않았다.",
     "featured": true,
     "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/39akk424a9oo53/e470e29da13848abd31dfd8ea0e95a0eeffd0511.jpg?im=Resize=640"
@@ -173,6 +180,7 @@
     "genre": "오픈월드 액션 RPG",
     "steamAppId": null,
     "site": "https://genshin.hoyoverse.com/ko/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "일곱 원소가 흐르는 대륙 티바트를 여행하며 사라진 혈육을 찾는 오픈월드 액션 RPG. 원소 반응을 조합하는 전투가 핵심이다.",
     "featured": true,
     "image": "https://cdn1.epicgames.com/spt-assets/99dc46c68ea14324964a856d18dcac5b/genshin-impact-7eimy.jpg?resize=1&w=640&h=360&quality=medium"
@@ -194,6 +202,7 @@
     "genre": "턴제 RPG",
     "steamAppId": null,
     "site": "https://hsr.hoyoverse.com/ko-kr/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "은하열차를 타고 여러 행성을 오가는 우주 판타지 턴제 RPG. 약점 격파와 행동 순서를 노리는 전투가 특징이다.",
     "featured": true,
     "image": "https://cdn1.epicgames.com/spt-assets/6f3979ff608f42e286c83507a69b27f5/honkai-star-rail-lcif7.jpg?resize=1&w=640&h=360&quality=medium"
@@ -314,6 +323,7 @@
     "genre": "육성 시뮬레이션",
     "steamAppId": null,
     "site": "https://umamusume.kakaogames.com/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "트레이너가 되어 우마무스메를 육성하고 레이스 우승을 노리는 육성 시뮬레이션. Steam판은 글로벌(영어) 버전이다.",
     "featured": true,
     "image": "https://umamusume.kakaogames.com/assets/umamusume-v2.jpg"
@@ -334,6 +344,7 @@
     "genre": "수집형 RPG",
     "steamAppId": null,
     "site": "https://www.trickcal.com/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "동글동글한 2D 캐릭터 '사도'들을 모아 키우는 수집형 RPG. 국내 개발사 에피드게임즈가 만들었고, 2026년 11월 PC 버전이 나왔다.",
     "featured": false,
     "image": "https://www.trickcal.com/og/og_skinskin_renewa.png"
@@ -354,6 +365,7 @@
     "genre": "슈팅 RPG",
     "steamAppId": null,
     "site": "https://nikke-kr.com/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "지상을 빼앗긴 인류를 위해 싸우는 니케 부대를 지휘하는 3인칭 슈팅 RPG. 엄폐와 조준 사격으로 진행한다.",
     "featured": false,
     "image": "https://nikke-kr.com/pc/ossweb-img/og_image.jpg"
@@ -370,6 +382,7 @@
     "genre": "타워 디펜스",
     "steamAppId": null,
     "site": "https://play.google.com/store/apps/details?id=com.YoStarKR.Arknights&hl=ko&gl=KR",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "광석병이 퍼진 세계에서 제약회사 로도스 아일랜드의 박사가 되어 오퍼레이터를 배치하는 전략 타워 디펜스.",
     "featured": false,
     "image": "https://play-lh.googleusercontent.com/qilCsKwbwyza3EuP5UVtASxyG0HAn7s7-nrMBwy5pTvrkwsWObMN4OxFXea8j-gzd2ISy-4vLDIYehBehY2ZUQ=w1052-h592-rw"
@@ -407,6 +420,7 @@
     "genre": "오픈월드 RPG",
     "steamAppId": null,
     "site": "https://azurpromilia.nexon.com/",
+    "pricing": "기본 무료 (게임 안 결제)",
     "summary": "벽람항로 제작사 만쥬게임즈의 오픈월드 RPG. 신비한 생명체 '키보'와 함께 판타지 대륙을 탐험한다. 국내 서비스는 넥슨이 맡았다.",
     "featured": false,
     "image": "https://azurpromilia-web.dn.nexoncdn.co.kr/events/2026/1120_milestone_91D8ED1060E8B2DC/meta.jpg"
@@ -425,6 +439,7 @@
     "genre": "오픈월드 액션 RPG",
     "steamAppId": null,
     "site": "https://store.epicgames.com/ko/p/silver-palace-9c18fb",
+    "pricing": "기본 무료 예정",
     "image": "https://cdn1.epicgames.com/spt-assets/d57a5df9ceed49b8ba36109ae58ba760/silver-palace-1l8fq.jpg?resize=1&w=640&h=360&quality=medium",
     "summary": "탐정이 되어 도시의 사건을 쫓는 무료 오픈월드 액션 RPG. 12월 14일 전 세계 동시 출시 예정이다.",
     "featured": false,

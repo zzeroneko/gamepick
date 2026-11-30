@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { NewsCard, Price } from '../components/Cards';
+import { ArticleCard, NewsCard, Price } from '../components/Cards';
 import { Empty, ErrorBox, Loading } from '../components/Status';
-import { fetchApp, fetchNews } from '../lib/api';
+import { fetchApp, fetchDigest, fetchGameNews, fetchNews } from '../lib/api';
 import { formatMonth, steamHeader, steamStore } from '../lib/format';
 import { findGame } from '../lib/games';
+import { articlesAbout, withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 import NotFound from './NotFound';
@@ -57,6 +58,31 @@ function SteamInfo({ appid }) {
           ))}
       </section>
     </>
+  );
+}
+
+// Steam에 없는 게임은 공지 대신 게임 뉴스에서 이 게임이 나온 기사를 보여 준다
+function RelatedNews({ game }) {
+  const news = useAsync(fetchGameNews, []);
+  const digest = useAsync(fetchDigest, []);
+  const articles = articlesAbout(game, withCategory(news.result?.data ?? [], digest.result));
+
+  return (
+    <section className="section" aria-labelledby="related-news-title">
+      <h2 id="related-news-title">관련 뉴스</h2>
+      {news.loading && <Loading rows={2} variant="rows" />}
+      {news.error && <ErrorBox onRetry={news.reload} />}
+      {news.result &&
+        (articles.length === 0 ? (
+          <Empty>최근 뉴스에 이 게임 소식이 없습니다.</Empty>
+        ) : (
+          <div className="article-list">
+            {articles.map((item) => (
+              <ArticleCard key={item.id} item={item} category={item.category} />
+            ))}
+          </div>
+        ))}
+    </section>
   );
 }
 
@@ -128,13 +154,15 @@ export default function GameDetail() {
           <dt>플랫폼</dt>
           <dd>{game.platforms.join(', ')}</dd>
         </div>
+        {game.pricing && (
+          <div>
+            <dt>요금</dt>
+            <dd>{game.pricing}</dd>
+          </div>
+        )}
       </dl>
 
-      {game.steamAppId ? (
-        <SteamInfo appid={game.steamAppId} />
-      ) : (
-        <p className="notice">Steam에서 팔지 않는 게임입니다.</p>
-      )}
+      {game.steamAppId ? <SteamInfo appid={game.steamAppId} /> : <RelatedNews game={game} />}
     </article>
   );
 }

@@ -185,11 +185,6 @@ body:has(.action-bar) .site-footer {
   background: var(--surface);
 }
 
-.notice {
-  margin-top: var(--s8);
-  color: var(--text-dim);
-}
-
 /* 기사·공지 상세 */
 .article-detail {
   max-width: 760px;
@@ -392,7 +387,7 @@ body:has(.action-bar) .site-footer {
   }
 
   .info-list {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
     margin-top: var(--s8);
   }
 
