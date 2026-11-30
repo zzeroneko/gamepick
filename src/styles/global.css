@@ -1337,22 +1337,6 @@ main:focus {
   color: var(--accent);
 }
 
-.article-photos {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 12px;
-  margin: 16px 0;
-  padding: 0;
-  list-style: none;
-}
-
-.article-photos img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 8px;
-}
-
 .related-games {
   display: flex;
   flex-wrap: wrap;
@@ -1474,4 +1458,13 @@ main:focus {
 
 .article-head .btn {
   margin-top: 16px;
+}
+
+.article-frame {
+  display: block;
+  width: 100%;
+  height: min(1200px, 80vh);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
 }

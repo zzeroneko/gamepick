@@ -54,7 +54,7 @@ export const CHECKLIST = [
     principle: '견고성',
     items: [
       ['4.1.1', '마크업 오류 방지', OK, 'React가 태그를 만들어 열고 닫는 짝이 맞고, id가 겹치지 않으며, 한 요소에 같은 속성을 두 번 쓰지 않는다.'],
-      ['4.2.1', '웹 애플리케이션 접근성 준수', OK, '탭은 tablist·tab·tabpanel과 aria-selected, 불러오는 중은 role="status", 오류는 role="alert", 검색 결과 개수는 aria-live로 알린다. 현재 메뉴에는 aria-current="page"가 붙는다.'],
+      ['4.2.1', '웹 애플리케이션 접근성 준수', OK, '탭은 tablist·tab·tabpanel과 aria-selected, 불러오는 중은 role="status", 오류는 role="alert", 검색 결과 개수는 aria-live로 알린다. 현재 메뉴에는 aria-current="page"가 붙는다. 원문 기사·공지 영상·Steam 상점 칸(iframe)에는 title로 이름을 붙였다.'],
     ],
   },
 ];

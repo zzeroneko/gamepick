@@ -60,8 +60,8 @@ const FUNCTIONS = [
         code: snippet(upstreamSrc, 'export async function getGameNews'),
         role: '국내 게임 뉴스 사이트(게임메카)의 RSS를 읽어 기사 목록으로 바꾼다.',
         when: '홈의 "게임 뉴스"와 소식 페이지의 "게임 뉴스" 탭이 /api/news를 요청할 때.',
-        how: 'RSS(XML) 글에서 정규식으로 item마다 제목, 링크, 썸네일, 날짜를 꺼낸다. 제목의 &amp;#039; 같은 문자는 decodeEntities로 풀고, 실적·채용·굿즈 같은 기사(isOffTopic)는 뺀다. 본문은 태그와 사진 설명(▲ …)을 지운 뒤 문장 끝에서 잘라 카드용 요약(160자)과 상세 페이지용 앞부분(320자)을 만든다.',
-        result: '{ id, title, url, image, photos, summary, lead, source, date } 배열. id는 기사 번호라 /news/기사번호 주소로 상세 페이지를 연다.',
+        how: 'RSS(XML) 글에서 정규식으로 item마다 제목, 링크, 썸네일, 날짜를 꺼낸다. 제목의 &amp;#039; 같은 문자는 decodeEntities로 풀고, 실적·채용·굿즈 같은 기사(isOffTopic)는 뺀다. 본문은 태그와 사진 설명(▲ …)을 지운 뒤 문장 끝에서 잘라 카드용 요약(160자)과 상세 페이지용 요약(320자)을 만든다. 기사 전문은 옮기지 않고 상세 페이지에서 게임메카 기사 페이지를 그대로 띄운다.',
+        result: '{ id, title, url, image, summary, lead, source, date } 배열. id는 기사 번호라 /news/기사번호 주소로 상세 페이지를 연다.',
       },
       {
         name: 'decodeEntities(text)',

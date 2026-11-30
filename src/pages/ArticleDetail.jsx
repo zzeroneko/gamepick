@@ -8,7 +8,7 @@ import { isHidden, relatedGames, withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 
-// 게임 뉴스 한 건. 기사 전문은 옮기지 않고 앞부분 요약과 원문 링크를 보여 준다.
+// 게임 뉴스 한 건. 요약 아래에 게임메카 기사 페이지를 그대로 띄운다.
 export default function ArticleDetail() {
   const { id } = useParams();
   const news = useAsync(fetchGameNews, []);
@@ -34,7 +34,6 @@ export default function ArticleDetail() {
   const more = list.filter((a) => a.id !== id && !isHidden(a));
   const sameKind = more.filter((a) => a.category === item.category);
   const others = (sameKind.length >= 3 ? sameKind : more).slice(0, 4);
-  const photos = item.photos?.filter((src) => src !== item.image) ?? [];
 
   return (
     <article className="detail article-detail">
@@ -61,16 +60,19 @@ export default function ArticleDetail() {
       <section className="article-body" aria-labelledby="summary-title">
         <h2 id="summary-title">요약</h2>
         <p>{item.lead || item.summary}</p>
-        {photos.length > 0 && (
-          <ul className="article-photos">
-            {photos.map((src) => (
-              <li key={src}>
-                <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" />
-              </li>
-            ))}
-          </ul>
-        )}
-        <p className="hint">기사 앞부분만 옮겼습니다. 전체 기사는 원문에서 읽어 주세요.</p>
+      </section>
+
+      {/* 기사 전문은 옮기지 않고, 게임메카 모바일 기사 페이지를 그대로 띄운다 (게임메카가 다른 사이트에 띄우는 것을 허용함) */}
+      <section className="section" aria-labelledby="source-title">
+        <h2 id="source-title">원문 기사</h2>
+        <iframe
+          className="article-frame"
+          src={`https://m.gamemeca.com/view.php?gid=${item.id}`}
+          title={`${item.source} 원문 기사: ${item.title}`}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+        />
+        <p className="hint">{item.source} 기사 페이지를 그대로 보여 줍니다. 잘 보이지 않으면 위의 "원문 기사 보기"를 눌러 주세요.</p>
       </section>
 
       {games.length > 0 && (

@@ -155,13 +155,12 @@ export async function getGameNews(count = 20) {
     if (!id || !title || isOffTopic(title)) continue;
     const html = decodeEntities(tag(item, 'description'));
     const text = squash(decodeEntities(html.replace(/<[^>]+>/g, ' ')).replace(PHOTO_CAPTION, ''));
-    const photos = [...html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]);
+    const photo = html.match(/<img[^>]+src=["']([^"']+)["']/i)?.[1];
     list.push({
       id,
       title,
       url: link,
-      image: tag(tag(item, 'image'), 'url') || photos[0] || '',
-      photos: [...new Set(photos)].slice(0, 3),
+      image: tag(tag(item, 'image'), 'url') || photo || '',
       summary: cut(text, 160),
       lead: cut(text, 320),
       source: tag(item, 'source') || '게임메카',
