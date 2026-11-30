@@ -1,0 +1,75 @@
+import fallbackDeals from '../data/fallback/deals.json';
+import fallbackFeatured from '../data/fallback/featured.json';
+import fallbackNews from '../data/fallback/news.json';
+import fallbackPrices from '../data/fallback/prices.json';
+
+// 인터넷이나 API가 안 될 때 보여 줄, 미리 받아 둔 데이터 (npm run snapshot)
+const fallbacks = {
+  featured: fallbackFeatured,
+  prices: fallbackPrices,
+  news: fallbackNews,
+  deals: fallbackDeals,
+};
+
+const cache = new Map();
+
+async function request(path) {
+  if (cache.has(path)) return cache.get(path);
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(`요청 실패 (${res.status})`);
+  const data = await res.json();
+  cache.set(path, data);
+  return data;
+}
+
+// 실패하면 저장된 데이터로 바꾸고 offline 표시를 붙인다
+async function withFallback(path, key) {
+  try {
+    return { data: await request(path), offline: false };
+  } catch (err) {
+    const saved = fallbacks[key];
+    if (saved?.data) return { data: saved.data, offline: true, savedAt: saved.savedAt };
+    throw err;
+  }
+}
+
+export const fetchFeatured = () => withFallback('/api/steam?type=featured', 'featured');
+
+export const fetchPrices = (appids) =>
+  withFallback(`/api/steam?type=prices&appids=${appids.join(',')}`, 'prices');
+
+export async function fetchNews(appids, count = 5) {
+  const result = await withFallback(
+    `/api/steam?type=news&appids=${appids.join(',')}&count=${count}`,
+    'news',
+  );
+  if (result.offline) {
+    const wanted = new Set(appids);
+    result.data = result.data.filter((item) => wanted.has(item.appid));
+  }
+  return result;
+}
+
+export async function fetchApp(appid) {
+  return { data: await request(`/api/steam?type=app&appid=${appid}`), offline: false };
+}
+
+export async function fetchDeals(options) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(options)) {
+    if (value !== '' && value != null) query.set(key, value);
+  }
+  try {
+    return { data: await request(`/api/deals?${query}`), offline: false };
+  } catch (err) {
+    // 저장된 할인 목록은 한 벌뿐이라 검색어·가격은 화면에서 거른다
+    const saved = fallbacks.deals;
+    if (!saved?.data) throw err;
+    const title = (options.title || '').toLowerCase();
+    const upper = Number(options.upper) || Number.POSITIVE_INFINITY;
+    const deals = saved.data.deals.filter(
+      (d) => d.title.toLowerCase().includes(title) && d.salePrice <= upper,
+    );
+    return { data: { deals, totalPages: 1 }, offline: true, savedAt: saved.savedAt };
+  }
+}
