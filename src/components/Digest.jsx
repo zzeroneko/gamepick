@@ -27,7 +27,7 @@ export function SummaryBox({ lines, source = '공지' }) {
           <li key={line}>{line}</li>
         ))}
       </ul>
-      <p className="hint">Gemini가 {source}를 읽고 요약했습니다. 정확한 내용은 아래 {source === '기사' ? '원문' : '본문'}을 확인해 주세요.</p>
+      <p className="hint">Gemini 요약입니다. 정확한 내용은 {source === '기사' ? '원문' : '본문'}을 확인해 주세요.</p>
     </section>
   );
 }

@@ -80,8 +80,7 @@ function GameNews() {
             </section>
           )}
           <p className="hint">
-            분류와 거르기는 하루 한 번 Gemini가 정하고(실적·채용 같은 기사만 거름), 그 뒤에 올라온 기사는 GamePick이
-            기사 제목 {modelInfo.samples}개로 직접 학습시킨 모델이 분류합니다. 기사 출처: 게임메카
+            기사 출처: 게임메카. 분류는 Gemini와 기사 제목 {modelInfo.samples}개로 학습한 모델이 합니다.
           </p>
         </>
       )}
@@ -137,8 +136,7 @@ function Announcements() {
             </div>
           )}
           <p className="hint">
-            게임사가 Steam에 올린 공지입니다. 고른 게임은 이 브라우저에 저장됩니다. 한국어 공지가 없으면 영문으로
-            보여 주고, 핫픽스·점검 연장 같은 짧은 알림은 뺐습니다.
+            Steam 공지입니다. 고른 게임은 이 브라우저에 저장됩니다.
           </p>
         </>
       )}

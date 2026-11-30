@@ -51,7 +51,6 @@ export default function Releases() {
       </div>
 
       <Tabs tabs={TABS} value={tab} onChange={setTab} label="목록 종류" id="releases">
-        {/* 출시 예정은 Steam 목록(작은 게임 위주) 대신 GamePick이 고른 기대작만 보여 준다 */}
         {tab === 'comingSoon' ? (
           <div className="grid grid-games">
             {upcomingGames.map((g) => (

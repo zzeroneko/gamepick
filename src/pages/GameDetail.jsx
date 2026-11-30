@@ -9,7 +9,7 @@ import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 import NotFound from './NotFound';
 
-// Steam 가격·스크린샷·공지. 출시일·장르·소개는 위의 GamePick 정보와 겹쳐서 넣지 않는다
+// Steam 가격·스크린샷
 function SteamInfo({ appid }) {
   const app = useAsync(() => fetchApp(appid), [appid]);
   const news = useAsync(() => fetchNews([appid], 5), [appid]);
@@ -67,6 +67,13 @@ function SteamInfo({ appid }) {
   );
 }
 
+const storeLabel = (url) => {
+  if (url.includes('steampowered')) return 'Steam 상점';
+  if (url.includes('play.google')) return 'Google Play';
+  if (url.includes('epicgames')) return 'Epic 상점';
+  return '공식 사이트';
+};
+
 export default function GameDetail() {
   const { id } = useParams();
   const game = findGame(id);
@@ -88,7 +95,7 @@ export default function GameDetail() {
           </p>
           <p className="detail-summary">{game.summary}</p>
           <a className="btn btn-primary" href={game.site} target="_blank" rel="noreferrer">
-            {game.site.includes('steampowered') ? 'Steam 상점' : '공식 사이트'}
+            {storeLabel(game.site)}
             <span className="sr-only">(새 창)</span>
           </a>
         </div>
@@ -121,7 +128,7 @@ export default function GameDetail() {
         <SteamInfo appid={game.steamAppId} />
       ) : (
         <p className="notice">
-          이 게임은 Steam에서 팔지 않아 가격·소식은 공식 사이트에서 확인할 수 있습니다.
+          Steam에서 팔지 않는 게임입니다.
         </p>
       )}
     </article>

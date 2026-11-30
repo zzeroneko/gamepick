@@ -166,7 +166,6 @@ export default function Home() {
         )}
       </section>
 
-      {/* 최고 판매는 맨 위 배너가, 신작은 신작·인기 메뉴가 보여 주므로 홈에는 할인만 둔다 */}
       <section className="section">
         <SectionHead title="특별 할인" to="/deals" />
         {featured.loading && <Loading rows={4} />}

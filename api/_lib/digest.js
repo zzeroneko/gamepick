@@ -89,7 +89,7 @@ function sanitize(raw, articles, notices) {
 export async function getDigest() {
   // 키가 없으면 뉴스·공지를 받으러 가지도 않는다
   if (!process.env.GEMINI_API_KEY) throw new Error('no key');
-  // 공지는 홈 인기 게임(featured) 중 Steam에 있는 것만 요약한다. 게임이 늘어도 요청 크기가 커지지 않게.
+  // 공지는 인기 게임(featured) 중 Steam에 있는 것만 요약한다
   const steamGames = games.filter((g) => g.steamAppId && g.featured);
   const [articles, notices] = await Promise.all([
     getGameNews(20, true),
