@@ -1,6 +1,6 @@
 import { formatDate } from '../lib/format';
 
-// Gemini가 하루 한 번 정리한 오늘의 게임 이슈
+// Gemini가 하루 한 번 정리한 오늘의 이슈 (홈 맨 위)
 export function IssueBox({ digest }) {
   if (!digest?.issues?.length) return null;
   return (

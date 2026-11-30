@@ -17,7 +17,6 @@
     "genre": "MOBA",
     "steamAppId": null,
     "site": "https://www.leagueoflegends.com/ko-kr/",
-    "color": "#c8a95a",
     "summary": "다섯 명씩 두 팀이 상대 본진을 부수는 AOS 게임. 국내 PC방 점유율 1위를 오래 지켜 왔다.",
     "featured": true,
     "image": "https://cdn1.epicgames.com/offer/24b9b5e323bc40eea252a10cdd3b2f10/EGS_LeagueofLegends_RiotGames_S1_2560x1440-47eb328eac5ddd63ebd096ded7d0d5ab?resize=1&w=640&h=360&quality=medium"
@@ -38,7 +37,6 @@
     "genre": "스포츠",
     "steamAppId": null,
     "site": "https://fconline.nexon.com/",
-    "color": "#2f8f5b",
     "summary": "실제 선수 카드로 팀을 꾸려 경기하는 온라인 축구 게임.",
     "featured": true
   },
@@ -58,7 +56,6 @@
     "genre": "FPS",
     "steamAppId": null,
     "site": "https://playvalorant.com/ko-kr/",
-    "color": "#ff4655",
     "summary": "요원마다 다른 스킬을 쓰는 5대5 전술 FPS.",
     "featured": true,
     "image": "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-3f7a97d6442c4dd8bab8544872738fc0?resize=1&w=640&h=360&quality=medium"
@@ -80,7 +77,6 @@
     "genre": "배틀로얄",
     "steamAppId": 578080,
     "site": "https://pubg.com/ko",
-    "color": "#f2a900",
     "summary": "100명이 섬에 떨어져 마지막 한 명(팀)이 남을 때까지 싸우는 배틀로얄 슈팅.",
     "featured": true
   },
@@ -99,7 +95,6 @@
     "genre": "MMORPG",
     "steamAppId": null,
     "site": "https://maplestory.nexon.com/",
-    "color": "#f08a24",
     "summary": "횡스크롤 MMORPG. 20년 넘게 서비스하며 대규모 업데이트를 이어 오고 있다.",
     "featured": true,
     "image": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/216150/header.jpg"
@@ -119,7 +114,6 @@
     "genre": "MMORPG",
     "steamAppId": null,
     "site": "https://lostark.game.onstove.com/",
-    "color": "#3b4a6b",
     "summary": "쿼터뷰 액션 MMORPG. 국내는 스마일게이트의 STOVE에서 서비스한다.",
     "featured": true,
     "image": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1599340/header.jpg"
@@ -140,7 +134,6 @@
     "genre": "MMORPG",
     "steamAppId": null,
     "site": "https://worldofwarcraft.blizzard.com/ko-kr/",
-    "color": "#1f5fa8",
     "summary": "아제로스를 무대로 한 MMORPG. 확장팩마다 새 대륙과 이야기가 열린다.",
     "featured": true,
     "image": "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/bltb5a24e5ab1e2cfb0/6a88e3589b942efdb6f74110/wow-thumbnail-homepage.jpg"
@@ -161,7 +154,6 @@
     "genre": "오픈월드 액션",
     "steamAppId": null,
     "site": "https://www.rockstargames.com/ko/VI",
-    "color": "#e0457b",
     "summary": "가상의 마이애미 '바이스 시티'를 무대로 한 GTA 시리즈 신작. PC판은 아직 발표되지 않았다.",
     "featured": true,
     "image": "https://cms-assets.xboxservices.com/assets/06/5c/065c5688-4401-43da-9d75-d64c505cc408.jpg"
@@ -180,7 +172,6 @@
     "genre": "오픈월드 액션 RPG",
     "steamAppId": null,
     "site": "https://genshin.hoyoverse.com/ko/",
-    "color": "#4f7cc9",
     "summary": "일곱 원소가 흐르는 대륙 티바트를 여행하며 사라진 혈육을 찾는 오픈월드 액션 RPG. 원소 반응을 조합하는 전투가 핵심이다.",
     "featured": true,
     "image": "https://cdn1.epicgames.com/spt-assets/99dc46c68ea14324964a856d18dcac5b/genshin-impact-7eimy.jpg?resize=1&w=640&h=360&quality=medium"
@@ -202,7 +193,6 @@
     "genre": "턴제 RPG",
     "steamAppId": null,
     "site": "https://hsr.hoyoverse.com/ko-kr/",
-    "color": "#6b5bd6",
     "summary": "은하열차를 타고 여러 행성을 오가는 우주 판타지 턴제 RPG. 약점 격파와 행동 순서를 노리는 전투가 특징이다.",
     "featured": true,
     "image": "https://cdn1.epicgames.com/spt-assets/6f3979ff608f42e286c83507a69b27f5/honkai-star-rail-lcif7.jpg?resize=1&w=640&h=360&quality=medium"
@@ -224,7 +214,6 @@
     "genre": "액션",
     "steamAppId": 4162040,
     "site": "https://zenless.hoyoverse.com/ko-kr/",
-    "color": "#d9a71a",
     "summary": "재난 이후의 도시 뉴에리두에서 프록시가 되어 공동(Hollow)을 탐사하는 도시 판타지 액션 게임.",
     "featured": true
   },
@@ -245,7 +234,6 @@
     "genre": "오픈월드 액션 RPG",
     "steamAppId": 3513350,
     "site": "https://wutheringwaves.kurogames.com/ko/",
-    "color": "#3aa3a8",
     "summary": "기억을 잃은 표류자가 되어 재앙 이후의 세계를 탐험하는 오픈월드 액션 RPG. 회피와 반격 위주의 빠른 전투가 특징이다.",
     "featured": true
   },
@@ -265,7 +253,6 @@
     "genre": "턴제 RPG",
     "steamAppId": 1973530,
     "site": "https://limbuscompany.com/",
-    "color": "#a3302a",
     "summary": "12명의 수감자를 이끌고 황금가지를 찾아 도시를 떠도는 턴제 RPG. 합 겨루기 방식의 전투가 특징이다.",
     "featured": true
   },
@@ -286,7 +273,6 @@
     "genre": "전략 RPG",
     "steamAppId": 4732690,
     "site": "https://endfield.gryphline.com/ko-kr",
-    "color": "#d6c22b",
     "summary": "행성 탈로스 II를 개척하며 기지를 짓고 파티를 지휘하는 실시간 전략 RPG. 공장 자동화 요소가 들어 있다.",
     "featured": true
   },
@@ -303,7 +289,6 @@
     "genre": "수집형 RPG",
     "steamAppId": 3557620,
     "site": "https://bluearchive.nexon.com/",
-    "color": "#2f9bf0",
     "summary": "학원도시 키보토스의 선생님이 되어 학생들과 사건을 해결하는 수집형 RPG. 학교별 이야기와 실시간 전술 전투로 구성된다.",
     "featured": true
   },
@@ -323,7 +308,6 @@
     "genre": "육성 시뮬레이션",
     "steamAppId": null,
     "site": "https://umamusume.kakaogames.com/",
-    "color": "#3bb36b",
     "summary": "트레이너가 되어 우마무스메를 육성하고 레이스 우승을 노리는 육성 시뮬레이션. Steam판은 글로벌(영어) 버전이다.",
     "featured": true,
     "image": "https://umamusume.kakaogames.com/assets/umamusume-v2.jpg"
@@ -344,7 +328,6 @@
     "genre": "수집형 RPG",
     "steamAppId": null,
     "site": "https://www.trickcal.com/",
-    "color": "#e8789e",
     "summary": "동글동글한 2D 캐릭터 '사도'들을 모아 키우는 수집형 RPG. 국내 개발사 에피드게임즈가 만들었고, 2026년 11월 PC 버전이 나왔다.",
     "featured": false,
     "image": "https://www.trickcal.com/og/og_skinskin_renewa.png"
@@ -365,7 +348,6 @@
     "genre": "슈팅 RPG",
     "steamAppId": null,
     "site": "https://nikke-kr.com/",
-    "color": "#c2414b",
     "summary": "지상을 빼앗긴 인류를 위해 싸우는 니케 부대를 지휘하는 3인칭 슈팅 RPG. 엄폐와 조준 사격으로 진행한다.",
     "featured": false,
     "image": "https://nikke-kr.com/pc/ossweb-img/og_image.jpg"
@@ -382,7 +364,6 @@
     "genre": "타워 디펜스",
     "steamAppId": null,
     "site": "https://play.google.com/store/apps/details?id=com.YoStarKR.Arknights&hl=ko&gl=KR",
-    "color": "#4b5563",
     "summary": "광석병이 퍼진 세계에서 제약회사 로도스 아일랜드의 박사가 되어 오퍼레이터를 배치하는 전략 타워 디펜스.",
     "featured": false,
     "image": "https://play-lh.googleusercontent.com/qilCsKwbwyza3EuP5UVtASxyG0HAn7s7-nrMBwy5pTvrkwsWObMN4OxFXea8j-gzd2ISy-4vLDIYehBehY2ZUQ=w1052-h592-rw"
@@ -400,7 +381,6 @@
     "genre": "턴제 RPG",
     "steamAppId": 2161700,
     "site": "https://store.steampowered.com/app/2161700/?l=koreana",
-    "color": "#1f6fd1",
     "summary": "자정마다 찾아오는 숨겨진 시간 속 괴물과 싸우는 학원 RPG. 2006년 작품을 새로 만든 리메이크다.",
     "featured": false
   },
@@ -420,7 +400,6 @@
     "genre": "오픈월드 RPG",
     "steamAppId": null,
     "site": "https://azurpromilia.nexon.com/",
-    "color": "#5aa7c9",
     "summary": "벽람항로 제작사 만쥬게임즈의 오픈월드 RPG. 신비한 생명체 '키보'와 함께 판타지 대륙을 탐험한다. 국내 서비스는 넥슨이 맡았다.",
     "featured": false,
     "image": "https://azurpromilia-web.dn.nexoncdn.co.kr/events/2026/1120_milestone_91D8ED1060E8B2DC/meta.jpg"
@@ -440,7 +419,6 @@
     "steamAppId": null,
     "site": "https://store.epicgames.com/ko/p/silver-palace-9c18fb",
     "image": "https://cdn1.epicgames.com/spt-assets/d57a5df9ceed49b8ba36109ae58ba760/silver-palace-1l8fq.jpg?resize=1&w=640&h=360&quality=medium",
-    "color": "#8f9bb3",
     "summary": "탐정이 되어 도시의 사건을 쫓는 무료 오픈월드 액션 RPG. 12월 14일 전 세계 동시 출시 예정이다.",
     "featured": false,
     "upcoming": true
@@ -459,7 +437,6 @@
     "genre": "오픈월드 액션 RPG",
     "steamAppId": 4814120,
     "site": "https://store.steampowered.com/app/4814120/?l=koreana",
-    "color": "#7a5cd6",
     "summary": "거대한 도시를 자유롭게 누비는 무료 오픈월드 액션 RPG.",
     "featured": false,
     "upcoming": true
@@ -477,7 +454,6 @@
     "genre": "액션 어드벤처",
     "steamAppId": 4260840,
     "site": "https://store.steampowered.com/app/4260840/?l=koreana",
-    "color": "#b3473a",
     "summary": "'용과 같이' 제작진이 만드는 새 액션 어드벤처.",
     "featured": false,
     "upcoming": true
@@ -495,7 +471,6 @@
     "genre": "FPS",
     "steamAppId": 2590240,
     "site": "https://store.steampowered.com/app/2590240/?l=koreana",
-    "color": "#6b7a5a",
     "summary": "핵전쟁 뒤 지하철에서 살아가는 이야기를 그린 메트로 시리즈의 신작 1인칭 슈팅.",
     "featured": false,
     "upcoming": true
@@ -513,7 +488,6 @@
     "genre": "턴제 RPG",
     "steamAppId": 2963950,
     "site": "https://store.steampowered.com/app/2963950/?l=koreana",
-    "color": "#e2b93b",
     "summary": "시골 마을 이나바의 연쇄 사건을 쫓는 페르소나4를 새로 만든 리메이크.",
     "featured": false,
     "upcoming": true,
@@ -535,7 +509,6 @@
     "genre": "액션 RPG",
     "steamAppId": 2769570,
     "site": "https://store.steampowered.com/app/2769570/?l=koreana",
-    "color": "#3f7d4e",
     "summary": "영국풍 판타지 세계를 배경으로 한 Fable 시리즈의 새 작품.",
     "featured": false,
     "upcoming": true
@@ -553,7 +526,6 @@
     "genre": "액션 RPG",
     "steamAppId": 4354570,
     "site": "https://store.steampowered.com/app/4354570/?l=koreana",
-    "color": "#3d5fa8",
     "summary": "파이널 판타지 VII 리메이크 3부작의 마지막 작품.",
     "featured": false,
     "upcoming": true,
@@ -575,7 +547,6 @@
     "genre": "액션 RPG",
     "steamAppId": 3216600,
     "site": "https://store.steampowered.com/app/3216600/?l=koreana",
-    "color": "#c9a24f",
     "summary": "디즈니 세계를 여행하는 킹덤 하츠 시리즈의 정식 넘버링 신작.",
     "featured": false,
     "upcoming": true,
@@ -599,7 +570,6 @@
     "genre": "수집형 RPG",
     "steamAppId": 5019180,
     "site": "https://store.steampowered.com/app/5019180/?l=koreana",
-    "color": "#8a5cc9",
     "summary": "손그림 2D 애니메이션 연출이 특징인 턴제 수집형 RPG. 2026년 10월 Steam에도 나왔다.",
     "featured": false
   }
