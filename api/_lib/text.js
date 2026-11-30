@@ -29,11 +29,6 @@ export function cut(text, max) {
   return end > max * 0.5 ? part.slice(0, end + 2).trim() : `${part.trim()}…`;
 }
 
-// 게임 소식과 확실히 거리가 먼 기사 (회사 실적, 채용 등). 애매한 것은 Gemini가 하루 한 번 판단한다.
-const OFF_TOPIC = /주가|주주|영업이익|매출액|증권|채용|공채|인턴십|부고|인사 발령/i;
-
-export const isOffTopic = (title) => OFF_TOPIC.test(title);
-
 // 짧은 수정·점검 알림처럼 따로 볼 필요가 적은 공지
 const MINOR_NOTICE =
   /hot ?fix|핫픽스|known issues?|알려진 (문제|이슈)|점검 (연장|완료|종료)|maintenance (extended|complete)|server status|서버 상태|설문|survey/i;

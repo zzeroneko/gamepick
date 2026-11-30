@@ -36,8 +36,7 @@ function NoticeBlock({ block }) {
   }
 }
 
-// Steam 상점 위젯. 한국 상점에서 팔지 않는 상품(예: 우마무스메 글로벌판)은 위젯이 "오류"만 보여 주므로,
-// 먼저 한국 상점 정보를 받아 보고 있을 때만 띄운다
+// Steam 상점 위젯. 한국 상점에 있는 상품일 때만 띄운다
 function StoreWidget({ appid }) {
   const app = useAsync(() => fetchApp(appid), [appid]);
   if (!app.result) return null;
@@ -105,7 +104,6 @@ export default function NoticeDetail() {
           <NoticeBlock key={i} block={block} />
         ))}
       </section>
-      <p className="hint">게임사가 Steam에 올린 공지를 읽기 쉽게 정리했습니다.</p>
     </article>
   );
 }

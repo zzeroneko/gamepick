@@ -1,5 +1,5 @@
 // API가 안 될 때 쓸 데이터를 미리 받아 src/data/fallback 에 저장한다.
-// 사용법: npm run snapshot (발표 전에 한 번 돌려 두면 된다)
+// 사용법: npm run snapshot
 import { readFile, writeFile } from 'node:fs/promises';
 import { getDigest } from '../api/_lib/digest.js';
 import {

@@ -59,7 +59,7 @@ export const fetchPrices = (appids) =>
 export const fetchImages = (appids) =>
   withFallback(`/api/steam?type=images&appids=${appids.join(',')}`, 'images');
 
-// 예전에 저장한 데이터는 id가 기사 주소이고 제목의 &amp; 등이 풀리지 않았다. 지금 형식으로 맞춘다.
+// 저장해 둔 기사도 id와 제목 형식을 맞춘다
 const toArticle = (item) => ({
   ...item,
   id: /^\d+$/.test(item.id) ? item.id : (String(item.url).match(/gid=(\d+)/)?.[1] ?? String(item.id)),

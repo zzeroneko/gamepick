@@ -16,7 +16,7 @@ export function IssueBox({ digest }) {
   );
 }
 
-// 기사·공지 상세 맨 위의 Gemini 3줄 요약
+// 기사·공지 상세 맨 위의 Gemini 짧은 요약
 export function SummaryBox({ lines, source = '공지' }) {
   if (!lines?.length) return null;
   return (
@@ -27,7 +27,7 @@ export function SummaryBox({ lines, source = '공지' }) {
           <li key={line}>{line}</li>
         ))}
       </ul>
-      <p className="hint">Gemini가 {source}를 읽고 요약했습니다. 정확한 내용은 아래 {source === '기사' ? '원문' : '본문'}을 확인해 주세요.</p>
+      <p className="hint">Gemini 요약입니다. 정확한 내용은 {source === '기사' ? '원문' : '본문'}을 확인해 주세요.</p>
     </section>
   );
 }
