@@ -29,14 +29,14 @@ async function save(name, load) {
   }
 }
 
-// Steam 게임의 헤더 이미지 주소를 games.json 의 image 에 적는다. 사이트는 이 주소를 그대로 쓴다.
+// image 가 비어 있는 Steam 게임에만 헤더 이미지 주소를 적는다. 이미 적어 둔 주소는 건드리지 않는다.
 async function saveImages() {
   try {
     const images = await getImages(ids.join(','));
     let count = 0;
     for (const game of games) {
       const url = images[game.steamAppId];
-      if (!url) continue;
+      if (!url || game.image) continue;
       game.image = url;
       count++;
     }

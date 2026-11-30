@@ -20,7 +20,7 @@
     "pricing": "기본 무료 (인앱 결제)",
     "summary": "다섯 명씩 두 팀이 상대 본진을 부수는 AOS 게임. 국내 PC방 점유율 1위를 오래 지켜 왔다.",
     "featured": true,
-    "image": "https://cdn1.epicgames.com/offer/24b9b5e323bc40eea252a10cdd3b2f10/EGS_LeagueofLegends_RiotGames_S1_2560x1440-47eb328eac5ddd63ebd096ded7d0d5ab?resize=1&w=640&h=360&quality=medium"
+    "image": "https://cdn1.epicgames.com/offer/24b9b5e323bc40eea252a10cdd3b2f10/EGS_LeagueofLegends_RiotGames_S1_2560x1440-47eb328eac5ddd63ebd096ded7d0d5ab?resize=1&w=1280&h=720&quality=high"
   },
   {
     "id": "fconline",
@@ -61,7 +61,7 @@
     "pricing": "기본 무료 (인앱 결제)",
     "summary": "요원마다 다른 스킬을 쓰는 5대5 전술 FPS.",
     "featured": true,
-    "image": "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-3f7a97d6442c4dd8bab8544872738fc0?resize=1&w=640&h=360&quality=medium"
+    "image": "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-3f7a97d6442c4dd8bab8544872738fc0?resize=1&w=1280&h=720&quality=high"
   },
   {
     "id": "pubg",
@@ -82,7 +82,7 @@
     "site": "https://pubg.com/ko",
     "summary": "100명이 섬에 떨어져 마지막 한 명(팀)이 남을 때까지 싸우는 배틀로얄 슈팅.",
     "featured": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1792718193"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header_2x.jpg?t=1792718193"
   },
   {
     "id": "maple",
@@ -102,7 +102,7 @@
     "pricing": "기본 무료 (인앱 결제)",
     "summary": "횡스크롤 MMORPG. 20년 넘게 서비스하며 대규모 업데이트를 이어 오고 있다.",
     "featured": true,
-    "image": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/216150/header.jpg"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/216150/header_2x.jpg"
   },
   {
     "id": "lostark",
@@ -164,7 +164,7 @@
     "pricing": "스탠다드 89,800원, 얼티밋 112,800원 (PlayStation Store)",
     "summary": "가상의 마이애미 '바이스 시티'를 무대로 한 GTA 시리즈 신작. PC판은 아직 발표되지 않았다.",
     "featured": true,
-    "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/39akk424a9oo53/e470e29da13848abd31dfd8ea0e95a0eeffd0511.jpg?im=Resize=640"
+    "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/39akk424a9oo53/e470e29da13848abd31dfd8ea0e95a0eeffd0511.jpg?im=Resize=1280"
   },
   {
     "id": "genshin",
@@ -183,7 +183,7 @@
     "pricing": "기본 무료 (인앱 결제)",
     "summary": "일곱 원소가 흐르는 대륙 티바트를 여행하며 사라진 혈육을 찾는 오픈월드 액션 RPG. 원소 반응을 조합하는 전투가 핵심이다.",
     "featured": true,
-    "image": "https://cdn1.epicgames.com/spt-assets/99dc46c68ea14324964a856d18dcac5b/genshin-impact-7eimy.jpg?resize=1&w=640&h=360&quality=medium"
+    "image": "https://cdn1.epicgames.com/spt-assets/99dc46c68ea14324964a856d18dcac5b/genshin-impact-7eimy.jpg?resize=1&w=1280&h=720&quality=high"
   },
   {
     "id": "starrail",
@@ -205,7 +205,7 @@
     "pricing": "기본 무료 (인앱 결제)",
     "summary": "은하열차를 타고 여러 행성을 오가는 우주 판타지 턴제 RPG. 약점 격파와 행동 순서를 노리는 전투가 특징이다.",
     "featured": true,
-    "image": "https://cdn1.epicgames.com/spt-assets/6f3979ff608f42e286c83507a69b27f5/honkai-star-rail-lcif7.jpg?resize=1&w=640&h=360&quality=medium"
+    "image": "https://cdn1.epicgames.com/spt-assets/6f3979ff608f42e286c83507a69b27f5/honkai-star-rail-lcif7.jpg?resize=1&w=1280&h=720&quality=high"
   },
   {
     "id": "zzz",
@@ -226,7 +226,7 @@
     "site": "https://zenless.hoyoverse.com/ko-kr/",
     "summary": "재난 이후의 도시 뉴에리두에서 프록시가 되어 공동(Hollow)을 탐사하는 도시 판타지 액션 게임.",
     "featured": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4162040/22b56d833834d90674b30498f78e0839e48792db/header_alt_assets_2.jpg?t=1792533213"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4162040/aebe3a0fb4154c2278965e4c23eed10f998ed94a/header_alt_assets_2_koreana_2x.jpg?t=1792533213"
   },
   {
     "id": "wuwa",
@@ -247,7 +247,7 @@
     "site": "https://wutheringwaves.kurogames.com/ko/",
     "summary": "기억을 잃은 표류자가 되어 재앙 이후의 세계를 탐험하는 오픈월드 액션 RPG. 회피와 반격 위주의 빠른 전투가 특징이다.",
     "featured": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3513350/e8eba9795ee09675873ba60232a7ddcc4f222ad9/header.jpg?t=1794439536"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3513350/cd121d2c81c168deb3e84d0b83bb86665e225ff1/header_koreana_2x.jpg?t=1794439536"
   },
   {
     "id": "limbus",
@@ -288,7 +288,7 @@
     "site": "https://endfield.gryphline.com/ko-kr",
     "summary": "행성 탈로스 II를 개척하며 기지를 짓고 파티를 지휘하는 실시간 전략 RPG. 공장 자동화 요소가 들어 있다.",
     "featured": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4732690/28ddc0e937d3aeae5357541417d2c6af792a85f4/header.jpg?t=1795558796"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4732690/ef5d5f91101c87533fc2b4d1033376472ae67a3e/header_koreana_2x.jpg?t=1795558796"
   },
   {
     "id": "bluearchive",
@@ -305,7 +305,7 @@
     "site": "https://bluearchive.nexon.com/",
     "summary": "학원도시 키보토스의 선생님이 되어 학생들과 사건을 해결하는 수집형 RPG. 학교별 이야기와 실시간 전술 전투로 구성된다.",
     "featured": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3557620/a43191451225d3122c224a7349f2fc232f46b3d0/header_koreana.jpg?t=1779773548"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3557620/a43191451225d3122c224a7349f2fc232f46b3d0/header_koreana_2x.jpg?t=1779773548"
   },
   {
     "id": "umamusume",
@@ -440,7 +440,7 @@
     "steamAppId": null,
     "site": "https://store.epicgames.com/ko/p/silver-palace-9c18fb",
     "pricing": "기본 무료 예정",
-    "image": "https://cdn1.epicgames.com/spt-assets/d57a5df9ceed49b8ba36109ae58ba760/silver-palace-1l8fq.jpg?resize=1&w=640&h=360&quality=medium",
+    "image": "https://cdn1.epicgames.com/spt-assets/d57a5df9ceed49b8ba36109ae58ba760/silver-palace-1l8fq.jpg?resize=1&w=1280&h=720&quality=high",
     "summary": "탐정이 되어 도시의 사건을 쫓는 무료 오픈월드 액션 RPG. 12월 14일 전 세계 동시 출시 예정이다.",
     "featured": false,
     "upcoming": true
@@ -462,7 +462,7 @@
     "summary": "거대한 도시를 자유롭게 누비는 무료 오픈월드 액션 RPG.",
     "featured": false,
     "upcoming": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4814120/3bd40cfd93dfe6e7a21d9f825fa3b82ee1c57105/header.jpg?t=1794834281"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4814120/0e405be868a4b5a696de01080ff3d74c12d3beeb/header_koreana_2x.jpg?t=1794834281"
   },
   {
     "id": "sth",
@@ -480,7 +480,7 @@
     "summary": "'용과 같이' 제작진이 만드는 새 액션 어드벤처.",
     "featured": false,
     "upcoming": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1794198873"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header_2x.jpg?t=1794198873"
   },
   {
     "id": "metro2039",
@@ -498,7 +498,7 @@
     "summary": "핵전쟁 뒤 지하철에서 살아가는 이야기를 그린 메트로 시리즈의 신작 1인칭 슈팅.",
     "featured": false,
     "upcoming": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1792741532"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2590240/fe5d5b631195386d753121ae218ae4f00e115ea8/header_koreana_2x.jpg?t=1792741532"
   },
   {
     "id": "p4r",
@@ -520,7 +520,7 @@
       "페르소나4",
       "P4R"
     ],
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2963950/d14b324cb0a9c42fde6f63f5c954fc501cff6fb1/header.jpg?t=1795750339"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2963950/d14b324cb0a9c42fde6f63f5c954fc501cff6fb1/header_2x.jpg?t=1795750339"
   },
   {
     "id": "fable",
@@ -538,7 +538,7 @@
     "summary": "영국풍 판타지 세계를 배경으로 한 Fable 시리즈의 새 작품.",
     "featured": false,
     "upcoming": true,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1788984944"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header_2x.jpg?t=1788984944"
   },
   {
     "id": "ff7r3",
@@ -560,7 +560,7 @@
       "파판7",
       "FF7"
     ],
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4354570/e1750093047ef96e99879977810c9b4c774bab68/header.jpg?t=1793980510"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4354570/e1750093047ef96e99879977810c9b4c774bab68/header_2x.jpg?t=1793980510"
   },
   {
     "id": "kh4",
@@ -581,7 +581,7 @@
     "aliases": [
       "킹덤하츠"
     ],
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216600/cb9efcc0c932cb31f32d4f89c0709bcc805798eb/header.jpg?t=1788158325"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216600/cb9efcc0c932cb31f32d4f89c0709bcc805798eb/header_2x.jpg?t=1788158325"
   },
   {
     "id": "epic7",
@@ -601,6 +601,6 @@
     "site": "https://store.steampowered.com/app/5019180/?l=koreana",
     "summary": "손그림 2D 애니메이션 연출이 특징인 턴제 수집형 RPG. 2026년 10월 Steam에도 나왔다.",
     "featured": false,
-    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5019180/6dabc3f404b51e08ab22763d3df4808081baa5e0/header.jpg?t=1795595091"
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5019180/a6c691e6b81b17e1e64e24cfc29f5aba2dba5d3a/header_koreana_2x.jpg?t=1795595091"
   }
 ]
