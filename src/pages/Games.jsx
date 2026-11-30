@@ -36,7 +36,7 @@ export default function Games() {
         <p>GamePick이 고른 게임 {allGames.length}개</p>
       </div>
 
-      <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
+      <form className="filters" role="search" aria-label="게임 목록 필터" onSubmit={(e) => e.preventDefault()}>
         <div className="field grow">
           <label htmlFor="game-q">검색</label>
           <input
@@ -66,7 +66,7 @@ export default function Games() {
         <div className="field">
           <label htmlFor="game-sort">정렬</label>
           <select id="game-sort" value={filters.sort} onChange={(e) => update('sort', e.target.value)}>
-            <option value="new">최근 출시순</option>
+            <option value="new">최신순</option>
             <option value="old">오래된 순</option>
             <option value="name">이름순</option>
           </select>
@@ -88,6 +88,7 @@ export default function Games() {
         </fieldset>
       </form>
 
+      <h2 className="sr-only">게임 목록</h2>
       <p className="result-count" aria-live="polite">
         {list.length}개 게임
       </p>

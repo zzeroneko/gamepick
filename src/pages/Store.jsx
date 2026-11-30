@@ -68,7 +68,7 @@ function Deals() {
         <div className="section-head">
           <h2 id="all-deals">전체 할인</h2>
         </div>
-        <form className="filters" role="search" onSubmit={search}>
+        <form className="filters" role="search" aria-label="할인 검색" onSubmit={search}>
           <div className="field grow">
             <label htmlFor="deal-q">게임 이름</label>
             <div className="input-row">
@@ -159,6 +159,7 @@ function SteamList({ tab }) {
   const items = featured.result.data[tab] ?? [];
   return (
     <>
+      <h2 className="sr-only">{TABS.find((t) => t.key === tab).label} 목록</h2>
       {featured.result.offline && <OfflineNote savedAt={featured.result.savedAt} />}
       {items.length === 0 ? (
         <Empty>표시할 게임이 없습니다.</Empty>

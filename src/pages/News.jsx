@@ -3,7 +3,7 @@ import { ArticleCard, NewsCard } from '../components/Cards';
 import Tabs from '../components/Tabs';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchDigest, fetchGameNews, fetchNews } from '../lib/api';
-import { LABELS, modelInfo } from '../lib/classify';
+import { LABELS } from '../lib/classify';
 import { gameByAppId, steamGames } from '../lib/games';
 import { withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
@@ -24,6 +24,7 @@ function GameNews() {
 
   return (
     <>
+      <h2 className="sr-only">게임 뉴스 목록</h2>
       <fieldset className="chips chips-scroll">
         <legend className="sr-only">뉴스 분류</legend>
         {['', ...KINDS].map((k) => (
@@ -51,9 +52,6 @@ function GameNews() {
               ))}
             </div>
           )}
-          <p className="hint">
-            기사 출처: 게임메카. 분류는 Gemini와 기사 제목 {modelInfo.samples}개로 학습한 모델이 합니다.
-          </p>
         </>
       )}
     </>
@@ -75,6 +73,7 @@ function Announcements() {
 
   return (
     <>
+      <h2 className="sr-only">게임 공지 목록</h2>
       <details className="picker">
         <summary>공지를 받을 게임 {ids.length}개</summary>
         <fieldset className="chips">
