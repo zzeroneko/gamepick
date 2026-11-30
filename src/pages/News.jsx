@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ArticleCard, NewsCard } from '../components/Cards';
 import { IssueBox } from '../components/Digest';
@@ -21,11 +20,8 @@ function GameNews() {
   const kind = KINDS.includes(params.get('kind')) ? params.get('kind') : '';
   const setKind = (k) => setParams(k ? { kind: k } : {}, { replace: true });
   const digest = useAsync(fetchDigest, []);
-  const [showHidden, setShowHidden] = useState(false);
   const list = withCategory(news.result?.data ?? [], digest.result);
-  // 걸러낸 기사는 분류와 상관없이 목록 아래에 따로 모아 보여 준다
-  const hidden = list.filter((a) => a.hidden);
-  const items = list.filter((a) => !a.hidden && (!kind || a.category === kind));
+  const items = list.filter((a) => !kind || a.category === kind);
 
   return (
     <>
@@ -57,27 +53,6 @@ function GameNews() {
                 <ArticleCard key={item.id} item={item} category={item.category} />
               ))}
             </div>
-          )}
-          {hidden.length > 0 && (
-            <button
-              type="button"
-              className="btn"
-              aria-expanded={showHidden}
-              aria-controls="hidden-articles"
-              onClick={() => setShowHidden((v) => !v)}
-            >
-              {showHidden ? '걸러낸 기사 다시 숨기기' : `걸러낸 기사 ${hidden.length}개 보기`}
-            </button>
-          )}
-          {showHidden && hidden.length > 0 && (
-            <section id="hidden-articles" className="section" aria-labelledby="hidden-title">
-              <h2 id="hidden-title">걸러낸 기사</h2>
-              <div className="article-list">
-                {hidden.map((item) => (
-                  <ArticleCard key={item.id} item={item} category={item.category} />
-                ))}
-              </div>
-            </section>
           )}
           <p className="hint">
             기사 출처: 게임메카. 분류는 Gemini와 기사 제목 {modelInfo.samples}개로 학습한 모델이 합니다.

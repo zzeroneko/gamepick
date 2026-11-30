@@ -25,11 +25,10 @@ function buildPrompt(articles, notices) {
 
 1. issues: 오늘 게임 뉴스에서 눈에 띄는 이슈 3개를 한 문장씩(40자 안팎) 쓴다.
 2. articles: 기사마다 분류 하나를 고른다. R=신작·출시, U=기존 게임 업데이트·이벤트·협업, S=할인·무료 배포, E=e스포츠·대회, I=업계·순위·수상·정책, X=그 밖(회사 실적, 사회공헌, 굿즈, 하드웨어 등).
-3. hidden: 게임을 즐기는 사람에게 필요 없는 기사 id만 고른다. 회사 실적·주가·투자, 채용·인턴, 사회공헌·기부, 게임과 관계없는 광고·제휴처럼 확실한 것만 넣는다. 게임 안의 업데이트·이벤트·콜라보·의상·굿즈·행사 소식은 절대 넣지 않는다. 애매하면 넣지 않는다.
-4. summaries: 기사마다 본문을 읽고 핵심을 한국어로 요약한다. 내용에 맞게 1~3줄(줄마다 50자 안팎)로 쓰고, 짧은 기사는 1줄이면 된다. 제목을 되풀이하지 않는다.
-5. notices: 공지마다 핵심을 1~3줄(줄마다 50자 안팎)의 한국어로 요약한다. 내용이 적으면 줄 수도 줄인다. 영어 공지도 한국어로 쓴다. 본문이 이미 짧거나, 내용이 대부분 이미지·상점 링크라서 글로 요약할 것이 없는 공지는 넣지 않는다.
+3. summaries: 기사마다 본문을 읽고 핵심을 한국어로 요약한다. 내용에 맞게 1~3줄(줄마다 50자 안팎)로 쓰고, 짧은 기사는 1줄이면 된다. 제목을 되풀이하지 않는다.
+4. notices: 공지마다 핵심을 1~3줄(줄마다 50자 안팎)의 한국어로 요약한다. 내용이 적으면 줄 수도 줄인다. 영어 공지도 한국어로 쓴다. 본문이 이미 짧거나, 내용이 대부분 이미지·상점 링크라서 글로 요약할 것이 없는 공지는 넣지 않는다.
 
-형식: {"issues": ["...", "...", "..."], "articles": {"기사id": "R"}, "hidden": ["기사id"], "summaries": {"기사id": ["...", "..."]}, "notices": {"공지id": ["...", "..."]}}
+형식: {"issues": ["...", "...", "..."], "articles": {"기사id": "R"}, "summaries": {"기사id": ["...", "..."]}, "notices": {"공지id": ["...", "..."]}}
 
 [기사]
 ${articles.map((a) => `${a.id}\t${a.title}\t${a.body ?? a.summary}`).join('\n')}
@@ -76,11 +75,9 @@ function sanitize(raw, articles, notices) {
     }
     return out;
   };
-  const hidden = strings(raw?.hidden, 20).filter((id) => articleIds.has(id));
   return {
     issues: strings(raw?.issues, 3),
     categories,
-    hidden,
     summaries: lineMap(raw?.summaries, articleIds),
     notices: lineMap(raw?.notices, noticeIds),
   };

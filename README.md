@@ -21,7 +21,7 @@
 - React 19, React Router, Vite
 - Vercel Functions (`api/`): Steam·게임메카 RSS를 서버에서 대신 호출 (브라우저 CORS 문제 해결, 캐시)
 - 뉴스 분류: 기사 제목으로 직접 학습한 나이브 베이즈 모델 (`scripts/train.mjs`, 브라우저에서 실행)
-- Gemini (`/api/digest`): 하루 한 번 오늘의 게임 이슈 3줄, 기사 분류·거르기·요약, 인기 게임 공지 요약(글이 짧은 공지는 제외). 키가 없으면 이 기능만 빠지고 나머지는 그대로 동작
+- Gemini (`/api/digest`): 하루 한 번 오늘의 게임 이슈 3줄, 기사 분류·요약, 인기 게임 공지 요약(글이 짧은 공지는 제외). 키가 없으면 이 기능만 빠지고 나머지는 그대로 동작
 - API 키가 필요 없는 공개 API만 사용
 
 | 데이터 | 출처 |
@@ -55,7 +55,7 @@ npm run train      # data/headlines.tsv 로 뉴스 분류 모델 학습 → src/
 ```
 api/                Vercel 함수 (steam.js, deals.js, news.js, digest.js)
   _lib/upstream.js  외부 API 호출
-  _lib/text.js      글자 정리, 불필요한 기사·공지 거르기
+  _lib/text.js      글자 정리, 짧은 공지 거르기
   _lib/digest.js    Gemini 요약·분류
 data/headlines.tsv  분류 모델 학습 데이터 (분류<Tab>기사 제목)
 scripts/            snapshot.mjs, train.mjs

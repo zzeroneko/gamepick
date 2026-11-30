@@ -123,7 +123,7 @@ export default function Home() {
   const news = useAsync(fetchGameNews, []);
   const images = useImages();
   const digest = useAsync(fetchDigest, []);
-  const articles = withCategory(news.result?.data ?? [], digest.result).filter((a) => !a.hidden);
+  const articles = withCategory(news.result?.data ?? [], digest.result);
 
   const data = featured.result?.data;
   const offline = featured.result?.offline || news.result?.offline;

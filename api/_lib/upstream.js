@@ -1,5 +1,5 @@
 // Steam·게임메카 요청을 모아 둔 곳. 브라우저에서 바로 부르면 CORS에 막혀서 서버에서 대신 받는다.
-import { cleanTitle, cut, decodeEntities, isMinorNotice, isOffTopic, squash } from './text.js';
+import { cleanTitle, cut, decodeEntities, isMinorNotice, squash } from './text.js';
 
 const STEAM_SITE = 'https://store.steampowered.com';
 const STEAM_STORE = `${STEAM_SITE}/api`;
@@ -151,7 +151,7 @@ export async function getGameNews(count = 20, withBody = false) {
     const link = decodeEntities(tag(item, 'link'));
     const title = cleanTitle(tag(item, 'title'));
     const id = articleId(link);
-    if (!id || !title || isOffTopic(title)) continue;
+    if (!id || !title) continue;
     const html = decodeEntities(tag(item, 'description'));
     const text = squash(decodeEntities(html.replace(/<[^>]+>/g, ' ')).replace(PHOTO_CAPTION, ''));
     const photo = html.match(/<img[^>]+src=["']([^"']+)["']/i)?.[1];

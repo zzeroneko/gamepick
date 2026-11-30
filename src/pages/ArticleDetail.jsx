@@ -34,7 +34,7 @@ export default function ArticleDetail() {
 
   const games = relatedGames(item.title);
   const aiSummary = digest.result?.summaries?.[item.id];
-  const more = list.filter((a) => a.id !== id && !a.hidden);
+  const more = list.filter((a) => a.id !== id);
   const sameKind = more.filter((a) => a.category === item.category);
   const others = (sameKind.length >= 3 ? sameKind : more).slice(0, 4);
 
