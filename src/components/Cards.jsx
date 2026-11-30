@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { LABELS } from '../lib/classify';
-import { cleanNewsText, formatDollar, formatWon, steamHeader, steamStore, timeAgo } from '../lib/format';
+import { cleanNewsText, formatDollar, formatMonth, formatWon, steamHeader, steamStore, timeAgo } from '../lib/format';
 
 export function Price({ price, isFree }) {
   if (isFree) return <span className="price">무료</span>;
@@ -42,7 +42,8 @@ export function GameCard({ game, price, image }) {
         <p className="meta">
           {game.genre} · {game.platforms.join(', ')}
         </p>
-        {price && <Price price={price} />}
+        {game.upcoming && <p className="release-soon">{formatMonth(game.released)} 출시 예정</p>}
+        {!game.upcoming && price && <Price price={price} />}
       </div>
     </Link>
   );

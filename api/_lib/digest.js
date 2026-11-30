@@ -5,6 +5,8 @@ import { getGameNews, getNews } from './upstream.js';
 
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models';
 const CATEGORIES = ['R', 'U', 'S', 'E', 'I', 'X'];
+// 이보다 글자(공백 제외)가 적은 공지는 요약하지 않는다 (화면의 src/lib/notice.js 와 같은 값)
+const SUMMARY_MIN_TEXT = 300;
 
 // 공지 본문에서 꾸밈 기호를 지운다. \[ 처럼 역슬래시가 붙은 대괄호는 글자라 남긴다.
 const plain = (text = '') =>
@@ -24,7 +26,7 @@ function buildPrompt(articles, notices) {
 1. issues: 오늘 게임 뉴스에서 눈에 띄는 이슈 3개를 한 문장씩(40자 안팎) 쓴다.
 2. articles: 기사마다 분류 하나를 고른다. R=신작·출시, U=기존 게임 업데이트·이벤트·협업, S=할인·무료 배포, E=e스포츠·대회, I=업계·순위·수상·정책, X=그 밖(회사 실적, 사회공헌, 굿즈, 하드웨어 등).
 3. hidden: 게임을 즐기는 사람에게 필요 없는 기사 id만 고른다. 회사 실적·주가·투자, 채용·인턴, 사회공헌·기부, 게임과 관계없는 광고·제휴처럼 확실한 것만 넣는다. 게임 안의 업데이트·이벤트·콜라보·의상·굿즈·행사 소식은 절대 넣지 않는다. 애매하면 넣지 않는다.
-4. notices: 공지마다 핵심을 3줄 이내(줄마다 50자 안팎)의 한국어로 요약한다. 영어 공지도 한국어로 쓴다.
+4. notices: 공지마다 핵심을 3줄 이내(줄마다 50자 안팎)의 한국어로 요약한다. 영어 공지도 한국어로 쓴다. 본문이 이미 짧거나, 내용이 대부분 이미지·상점 링크라서 글로 요약할 것이 없는 공지는 넣지 않는다.
 
 형식: {"issues": ["...", "...", "..."], "articles": {"기사id": "R"}, "hidden": ["기사id"], "notices": {"공지id": ["...", "..."]}}
 
@@ -82,6 +84,8 @@ export async function getDigest() {
     getNews(steamGames.map((g) => g.steamAppId).join(','), 4, true),
   ]);
   const named = notices.map((n) => ({ ...n, game: steamGames.find((g) => g.steamAppId === n.appid)?.title ?? '' }));
-  const raw = await askGemini(buildPrompt(articles, named));
-  return { date: Math.floor(Date.now() / 1000), ...sanitize(raw, articles, named) };
+  // 글이 짧은 공지(대부분 이미지인 공지 포함)는 요약할 필요가 없어 Gemini에 보내지 않는다
+  const long = named.filter((n) => plain(n.contents).replace(/\s+/g, '').length >= SUMMARY_MIN_TEXT);
+  const raw = await askGemini(buildPrompt(articles, long));
+  return { date: Math.floor(Date.now() / 1000), ...sanitize(raw, articles, long) };
 }

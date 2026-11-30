@@ -3,7 +3,7 @@ import { ArticleCard, GameCard, Price, SectionHead, SteamCard } from '../compone
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchDigest, fetchFeatured, fetchGameNews } from '../lib/api';
 import { steamStore } from '../lib/format';
-import { allGames } from '../lib/games';
+import { allGames, upcomingGames } from '../lib/games';
 
 // 홈 위쪽에 보여 줄 게임 (games.json 의 featured)
 const popular = allGames.filter((g) => g.featured);
@@ -100,6 +100,15 @@ export default function Home() {
         <SectionHead title="인기 게임" to="/games" more="전체 게임" />
         <div className="grid grid-games">
           {popular.map((g) => (
+            <GameCard key={g.id} game={g} image={images[g.steamAppId]} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <SectionHead title="출시 예정 기대작" to="/games?status=upcoming" more="전체 보기" />
+        <div className="grid grid-games">
+          {upcomingGames.map((g) => (
             <GameCard key={g.id} game={g} image={images[g.steamAppId]} />
           ))}
         </div>

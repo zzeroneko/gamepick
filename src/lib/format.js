@@ -26,9 +26,10 @@ export function timeAgo(unixSeconds) {
   return formatDate(unixSeconds);
 }
 
+// "2027-02" → "2027년 2월", 달이 정해지지 않은 "2027" → "2027년"
 export function formatMonth(yyyyMm) {
   const [y, m] = yyyyMm.split('-');
-  return `${y}년 ${Number(m)}월`;
+  return m ? `${y}년 ${Number(m)}월` : `${y}년`;
 }
 
 // Steam 뉴스 본문에는 BBCode, HTML, 이미지 자리표시자가 섞여 있다.

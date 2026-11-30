@@ -114,7 +114,7 @@ export default function GameDetail() {
             <dd>{game.developer}</dd>
           </div>
           <div>
-            <dt>첫 출시</dt>
+            <dt>{game.upcoming ? '출시 예정' : '첫 출시'}</dt>
             <dd>{formatMonth(game.released)}</dd>
           </div>
           <div>

@@ -15,6 +15,7 @@ export default function Games() {
     query: params.get('q') ?? '',
     platform: params.get('platform') ?? '',
     genre: params.get('genre') ?? '',
+    status: params.get('status') ?? '',
     sort: params.get('sort') ?? 'new',
   };
   const prices = useAsync(() => fetchPrices(steamIds), []);
@@ -52,6 +53,14 @@ export default function Games() {
             {genres.map((g) => (
               <option key={g}>{g}</option>
             ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="game-status">출시</label>
+          <select id="game-status" value={filters.status} onChange={(e) => update('status', e.target.value)}>
+            <option value="">전체</option>
+            <option value="out">출시됨</option>
+            <option value="upcoming">출시 예정</option>
           </select>
         </div>
         <div className="field">

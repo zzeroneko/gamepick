@@ -4,7 +4,7 @@ import { NoticeSummary } from '../components/Digest';
 import { fetchDigest, fetchNews } from '../lib/api';
 import { formatDate } from '../lib/format';
 import { gameByAppId } from '../lib/games';
-import { parseNotice } from '../lib/notice';
+import { noticeTextLength, parseNotice, SUMMARY_MIN_TEXT } from '../lib/notice';
 import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 
@@ -67,6 +67,8 @@ export default function NoticeDetail() {
   }
 
   const blocks = parseNotice(item.contents);
+  // 글이 짧거나 내용이 대부분 이미지인 공지는 본문만으로 충분하므로 요약을 보여 주지 않는다
+  const needsSummary = noticeTextLength(blocks) >= SUMMARY_MIN_TEXT;
 
   return (
     <article className="detail article-detail">
@@ -88,7 +90,7 @@ export default function NoticeDetail() {
         </a>
       </header>
 
-      <NoticeSummary lines={digest.result?.notices?.[item.id]} />
+      {needsSummary && <NoticeSummary lines={digest.result?.notices?.[item.id]} />}
 
       <section className="article-body" lang={item.korean === false ? 'en' : undefined}>
         {blocks.map((block, i) => (

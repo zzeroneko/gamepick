@@ -1,5 +1,166 @@
 [
   {
+    "id": "lol",
+    "title": "리그 오브 레전드",
+    "titleEn": "League of Legends",
+    "aliases": [
+      "롤",
+      "롤드컵",
+      "LoL",
+      "LCK"
+    ],
+    "developer": "Riot Games",
+    "released": "2009-10",
+    "platforms": [
+      "PC"
+    ],
+    "genre": "MOBA",
+    "steamAppId": null,
+    "site": "https://www.leagueoflegends.com/ko-kr/",
+    "color": "#c8a95a",
+    "summary": "다섯 명씩 두 팀이 상대 본진을 부수는 AOS 게임. 국내 PC방 점유율 1위를 오래 지켜 왔다.",
+    "featured": true
+  },
+  {
+    "id": "fconline",
+    "title": "FC 온라인",
+    "titleEn": "EA SPORTS FC Online",
+    "aliases": [
+      "피온",
+      "FC온라인"
+    ],
+    "developer": "넥슨 / EA",
+    "released": "2018-05",
+    "platforms": [
+      "PC"
+    ],
+    "genre": "스포츠",
+    "steamAppId": null,
+    "site": "https://fconline.nexon.com/",
+    "color": "#2f8f5b",
+    "summary": "실제 선수 카드로 팀을 꾸려 경기하는 온라인 축구 게임.",
+    "featured": true
+  },
+  {
+    "id": "valorant",
+    "title": "발로란트",
+    "titleEn": "VALORANT",
+    "aliases": [
+      "발로"
+    ],
+    "developer": "Riot Games",
+    "released": "2020-06",
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
+    "genre": "FPS",
+    "steamAppId": null,
+    "site": "https://playvalorant.com/ko-kr/",
+    "color": "#ff4655",
+    "summary": "요원마다 다른 스킬을 쓰는 5대5 전술 FPS.",
+    "featured": true
+  },
+  {
+    "id": "pubg",
+    "title": "배틀그라운드",
+    "titleEn": "PUBG: BATTLEGROUNDS",
+    "aliases": [
+      "배그",
+      "PUBG"
+    ],
+    "developer": "KRAFTON",
+    "released": "2017-12",
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
+    "genre": "배틀로얄",
+    "steamAppId": 578080,
+    "site": "https://pubg.com/ko",
+    "color": "#f2a900",
+    "summary": "100명이 섬에 떨어져 마지막 한 명(팀)이 남을 때까지 싸우는 배틀로얄 슈팅.",
+    "featured": true
+  },
+  {
+    "id": "maple",
+    "title": "메이플스토리",
+    "titleEn": "MapleStory",
+    "aliases": [
+      "메이플"
+    ],
+    "developer": "넥슨",
+    "released": "2003-04",
+    "platforms": [
+      "PC"
+    ],
+    "genre": "MMORPG",
+    "steamAppId": null,
+    "site": "https://maplestory.nexon.com/",
+    "color": "#f08a24",
+    "summary": "횡스크롤 MMORPG. 20년 넘게 서비스하며 대규모 업데이트를 이어 오고 있다.",
+    "featured": true
+  },
+  {
+    "id": "lostark",
+    "title": "로스트아크",
+    "titleEn": "LOST ARK",
+    "aliases": [
+      "로아"
+    ],
+    "developer": "스마일게이트 RPG",
+    "released": "2019-11",
+    "platforms": [
+      "PC"
+    ],
+    "genre": "MMORPG",
+    "steamAppId": null,
+    "site": "https://lostark.game.onstove.com/",
+    "color": "#3b4a6b",
+    "summary": "쿼터뷰 액션 MMORPG. 국내는 스마일게이트의 STOVE에서 서비스한다.",
+    "featured": true
+  },
+  {
+    "id": "wow",
+    "title": "월드 오브 워크래프트",
+    "titleEn": "World of Warcraft",
+    "aliases": [
+      "와우",
+      "WoW"
+    ],
+    "developer": "Blizzard",
+    "released": "2004-11",
+    "platforms": [
+      "PC"
+    ],
+    "genre": "MMORPG",
+    "steamAppId": null,
+    "site": "https://worldofwarcraft.blizzard.com/ko-kr/",
+    "color": "#1f5fa8",
+    "summary": "아제로스를 무대로 한 MMORPG. 확장팩마다 새 대륙과 이야기가 열린다.",
+    "featured": true
+  },
+  {
+    "id": "gta6",
+    "title": "GTA 6",
+    "titleEn": "Grand Theft Auto VI",
+    "aliases": [
+      "GTA6",
+      "GTA VI"
+    ],
+    "developer": "Rockstar Games",
+    "released": "2026-11",
+    "platforms": [
+      "콘솔"
+    ],
+    "genre": "오픈월드 액션",
+    "steamAppId": null,
+    "site": "https://www.rockstargames.com/ko/VI",
+    "color": "#e0457b",
+    "summary": "가상의 마이애미 '바이스 시티'를 무대로 한 GTA 시리즈 신작. PC판은 아직 발표되지 않았다.",
+    "featured": true
+  },
+  {
     "id": "genshin",
     "title": "원신",
     "titleEn": "Genshin Impact",
@@ -115,7 +276,7 @@
       "콘솔"
     ],
     "genre": "전략 RPG",
-    "steamAppId": null,
+    "steamAppId": 4732690,
     "site": "https://endfield.gryphline.com/",
     "color": "#d6c22b",
     "summary": "행성 탈로스 II를 개척하며 기지를 짓고 파티를 지휘하는 실시간 전략 RPG. 공장 자동화 요소가 들어 있다.",
@@ -176,7 +337,7 @@
     "site": "https://www.trickcal.com/",
     "color": "#e8789e",
     "summary": "동글동글한 2D 캐릭터 '사도'들을 모아 키우는 수집형 RPG. 국내 개발사 에피드게임즈가 만들었고, 2026년 11월 PC 버전이 나왔다.",
-    "featured": true
+    "featured": false
   },
   {
     "id": "nikke",
@@ -249,6 +410,184 @@
     "site": "https://store.steampowered.com/app/3123410/",
     "color": "#c98a3e",
     "summary": "연금술이 금기가 된 세계에서 연금술사 유미아가 진실을 찾아 여행하는 RPG. 채집과 조합이 중심이다.",
+    "featured": false
+  },
+  {
+    "id": "promilia",
+    "title": "아주르 프로밀리아",
+    "titleEn": "Azur Promilia",
+    "aliases": [
+      "프로밀리아"
+    ],
+    "developer": "Manjuu / 넥슨",
+    "released": "2026-11",
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
+    "genre": "오픈월드 RPG",
+    "steamAppId": null,
+    "site": "https://azurpromilia.nexon.com/",
+    "color": "#5aa7c9",
+    "summary": "벽람항로 제작사 만쥬게임즈의 오픈월드 RPG. 신비한 생명체 '키보'와 함께 판타지 대륙을 탐험한다. 국내 서비스는 넥슨이 맡았다.",
+    "featured": false
+  },
+  {
+    "id": "ananta",
+    "title": "아난타",
+    "titleEn": "Ananta",
+    "developer": "Naked Rain / NetEase",
+    "released": "2027-01",
+    "platforms": [
+      "PC",
+      "모바일",
+      "콘솔"
+    ],
+    "genre": "오픈월드 액션 RPG",
+    "steamAppId": 4814120,
+    "site": "https://store.steampowered.com/app/4814120/",
+    "color": "#7a5cd6",
+    "summary": "거대한 도시를 자유롭게 누비는 무료 오픈월드 액션 RPG.",
+    "featured": false,
+    "upcoming": true
+  },
+  {
+    "id": "sth",
+    "title": "스트레인저 댄 헤븐",
+    "titleEn": "Stranger Than Heaven",
+    "developer": "용과 같이 스튜디오",
+    "released": "2027-01",
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
+    "genre": "액션 어드벤처",
+    "steamAppId": 4260840,
+    "site": "https://store.steampowered.com/app/4260840/",
+    "color": "#b3473a",
+    "summary": "'용과 같이' 제작진이 만드는 새 액션 어드벤처.",
+    "featured": false,
+    "upcoming": true
+  },
+  {
+    "id": "metro2039",
+    "title": "메트로 2039",
+    "titleEn": "Metro 2039",
+    "developer": "4A Games",
+    "released": "2027-02",
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
+    "genre": "FPS",
+    "steamAppId": 2590240,
+    "site": "https://store.steampowered.com/app/2590240/",
+    "color": "#6b7a5a",
+    "summary": "핵전쟁 뒤 지하철에서 살아가는 이야기를 그린 메트로 시리즈의 신작 1인칭 슈팅.",
+    "featured": false,
+    "upcoming": true
+  },
+  {
+    "id": "p4r",
+    "title": "페르소나4 리바이벌",
+    "titleEn": "Persona 4 Revival",
+    "developer": "ATLUS",
+    "released": "2027-02",
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
+    "genre": "턴제 RPG",
+    "steamAppId": 2963950,
+    "site": "https://store.steampowered.com/app/2963950/",
+    "color": "#e2b93b",
+    "summary": "시골 마을 이나바의 연쇄 사건을 쫓는 페르소나4를 새로 만든 리메이크.",
+    "featured": false,
+    "upcoming": true,
+    "aliases": [
+      "페르소나4",
+      "P4R"
+    ]
+  },
+  {
+    "id": "fable",
+    "title": "페이블",
+    "titleEn": "Fable",
+    "developer": "Playground Games",
+    "released": "2027-02",
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
+    "genre": "액션 RPG",
+    "steamAppId": 2769570,
+    "site": "https://store.steampowered.com/app/2769570/",
+    "color": "#3f7d4e",
+    "summary": "영국풍 판타지 세계를 배경으로 한 Fable 시리즈의 새 작품.",
+    "featured": false,
+    "upcoming": true
+  },
+  {
+    "id": "ff7r3",
+    "title": "파이널 판타지 VII 리벨레이션",
+    "titleEn": "Final Fantasy VII Revelation",
+    "developer": "Square Enix",
+    "released": "2027-04",
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
+    "genre": "액션 RPG",
+    "steamAppId": 4354570,
+    "site": "https://store.steampowered.com/app/4354570/",
+    "color": "#3d5fa8",
+    "summary": "파이널 판타지 VII 리메이크 3부작의 마지막 작품.",
+    "featured": false,
+    "upcoming": true,
+    "aliases": [
+      "파판7",
+      "FF7"
+    ]
+  },
+  {
+    "id": "kh4",
+    "title": "킹덤 하츠 IV",
+    "titleEn": "Kingdom Hearts IV",
+    "developer": "Square Enix",
+    "released": "2027",
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
+    "genre": "액션 RPG",
+    "steamAppId": 3216600,
+    "site": "https://store.steampowered.com/app/3216600/",
+    "color": "#c9a24f",
+    "summary": "디즈니 세계를 여행하는 킹덤 하츠 시리즈의 정식 넘버링 신작.",
+    "featured": false,
+    "upcoming": true,
+    "aliases": [
+      "킹덤하츠"
+    ]
+  },
+  {
+    "id": "epic7",
+    "title": "에픽세븐",
+    "titleEn": "Epic Seven",
+    "aliases": [
+      "에픽7"
+    ],
+    "developer": "스마일게이트",
+    "released": "2018-08",
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
+    "genre": "수집형 RPG",
+    "steamAppId": 5019180,
+    "site": "https://store.steampowered.com/app/5019180/",
+    "color": "#8a5cc9",
+    "summary": "손그림 2D 애니메이션 연출이 특징인 턴제 수집형 RPG. 2026년 10월 Steam에도 나왔다.",
     "featured": false
   }
 ]

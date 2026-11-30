@@ -79,7 +79,7 @@ const FUNCTIONS = [
         code: snippet(digestSrc, 'export async function getDigest'),
         role: 'Gemini에게 오늘의 게임 뉴스와 추천 게임 공지를 읽혀 이슈 3줄, 기사 분류, 걸러도 되는 기사, 공지 요약을 받는다.',
         when: '/api/digest 가 불릴 때. 응답을 CDN이 하루(s-maxage=86400) 저장하므로 Gemini는 하루 1번 정도만 불린다.',
-        how: '뉴스 20개와 게임마다 최근 공지 4개를 받아 한 번의 요청(프롬프트)으로 묶는다. JSON으로만 답하게 하고, 받은 결과에서 실제로 있는 기사·공지 id와 정해진 분류 기호만 남긴다(sanitize). 거르기는 실적·채용 같은 확실한 것만 하도록 지시한다. API 키(GEMINI_API_KEY)는 Vercel 환경 변수에만 둔다.',
+        how: '뉴스 20개와 게임마다 최근 공지 4개를 받아 한 번의 요청(프롬프트)으로 묶는다. JSON으로만 답하게 하고, 받은 결과에서 실제로 있는 기사·공지 id와 정해진 분류 기호만 남긴다(sanitize). 거르기는 실적·채용 같은 확실한 것만 하도록 지시한다. 글자가 300자보다 적은 공지(대부분 이미지인 공지 포함)는 요약할 필요가 없어 보내지 않는다. API 키(GEMINI_API_KEY)는 Vercel 환경 변수에만 둔다.',
         result: '{ date, issues, categories, hidden, notices }. 키가 없거나 실패하면 503을 돌려주고, 화면은 요약 없이 학습한 모델의 분류만 쓴다.',
       },
       {

@@ -63,3 +63,8 @@ export function parseNotice(body = '', max = 200) {
   }
   return blocks;
 }
+
+// 공지 글자 수 (이미지·영상·상점 칸은 빼고). 글이 짧으면 요약을 붙이지 않는다.
+export const SUMMARY_MIN_TEXT = 300;
+export const noticeTextLength = (blocks) =>
+  blocks.reduce((sum, b) => sum + (b.text ? b.text.replace(/\s+/g, '').length : 0), 0);

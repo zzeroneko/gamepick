@@ -428,8 +428,15 @@ main:focus {
   font-size: 1rem;
 }
 
-.card-body .price {
+.card-body .price,
+.card-body .release-soon {
   margin-top: auto;
+}
+
+.release-soon {
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
 }
 
 .price {
