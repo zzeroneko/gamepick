@@ -208,7 +208,8 @@
     "aliases": [
       "스타레일",
       "붕스",
-      "붕괴 스타레일"
+      "붕괴 스타레일",
+      "붕괴스타레일"
     ],
     "developer": "HoYoverse",
     "released": "2023-04",
@@ -262,7 +263,8 @@
     "aliases": [
       "명조",
       "워더링 웨이브",
-      "WuWa"
+      "WuWa",
+      "명조 워더링 웨이브"
     ],
     "developer": "Kuro Games",
     "released": "2024-05",
@@ -310,7 +312,8 @@
     "title": "명일방주: 엔드필드",
     "titleEn": "Arknights: Endfield",
     "aliases": [
-      "엔드필드"
+      "엔드필드",
+      "명일방주 엔드필드"
     ],
     "developer": "GRYPHLINE",
     "released": "2026-01",
@@ -336,7 +339,8 @@
     "aliases": [
       "블루아카이브",
       "블루아카",
-      "블아"
+      "블아",
+      "몰루"
     ],
     "developer": "NEXON Games",
     "released": "2021-11",
@@ -360,7 +364,8 @@
     "titleEn": "Umamusume: Pretty Derby",
     "aliases": [
       "우마무스메",
-      "말딸"
+      "말딸",
+      "우마"
     ],
     "developer": "Cygames / 카카오게임즈",
     "released": "2021-02",
@@ -409,7 +414,8 @@
     "titleEn": "GODDESS OF VICTORY: NIKKE",
     "aliases": [
       "니케",
-      "NIKKE"
+      "NIKKE",
+      "승리의 여신 니케"
     ],
     "developer": "SHIFT UP",
     "released": "2022-11",
@@ -455,7 +461,9 @@
     "aliases": [
       "페르소나3",
       "페르소나 3",
-      "P3R"
+      "P3R",
+      "페3",
+      "페르소나3 리로드"
     ],
     "developer": "ATLUS",
     "released": "2024-02",
@@ -525,7 +533,9 @@
     "title": "무한대",
     "titleEn": "Ananta",
     "aliases": [
-      "아난타"
+      "아난타",
+      "프로젝트 무겐",
+      "Project Mugen"
     ],
     "developer": "Naked Rain / NetEase",
     "released": "2027-01",
@@ -603,7 +613,8 @@
     "aliases": [
       "페르소나4",
       "P4R",
-      "페르소나 4"
+      "페르소나 4",
+      "페4"
     ],
     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2963950/d14b324cb0a9c42fde6f63f5c954fc501cff6fb1/header_2x.jpg?t=1795750339"
   },
@@ -668,7 +679,9 @@
     "aliases": [
       "킹덤하츠",
       "킹덤 하츠",
-      "KH4"
+      "KH4",
+      "킹하",
+      "킹하4"
     ],
     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216600/cb9efcc0c932cb31f32d4f89c0709bcc805798eb/header_2x.jpg?t=1788158325"
   },
