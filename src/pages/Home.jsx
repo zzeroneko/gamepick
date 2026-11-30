@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArticleCard, GameCard, Price, SectionHead, SteamCard } from '../components/Cards';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
-import { fetchFeatured, fetchGameNews } from '../lib/api';
+import { fetchDigest, fetchFeatured, fetchGameNews } from '../lib/api';
 import { steamStore } from '../lib/format';
 import { allGames } from '../lib/games';
 
@@ -83,7 +83,8 @@ export default function Home() {
   const featured = useAsync(fetchFeatured, []);
   const news = useAsync(fetchGameNews, []);
   const images = useImages();
-  const articles = withCategory(news.result?.data ?? []);
+  const digest = useAsync(fetchDigest, []);
+  const articles = withCategory(news.result?.data ?? [], digest.result).filter((a) => !a.hidden);
 
   const data = featured.result?.data;
   const offline = featured.result?.offline || news.result?.offline;

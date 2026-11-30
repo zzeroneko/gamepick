@@ -1,7 +1,9 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { ArticleCard, NewsCard } from '../components/Cards';
+import { IssueBox } from '../components/Digest';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
-import { fetchGameNews, fetchNews } from '../lib/api';
+import { fetchDigest, fetchGameNews, fetchNews } from '../lib/api';
 import { LABELS, modelInfo } from '../lib/classify';
 import { gameByAppId, steamGames, steamIds } from '../lib/games';
 import { withCategory } from '../lib/news';
@@ -17,11 +19,16 @@ function GameNews() {
   const [params, setParams] = useSearchParams();
   const kind = KINDS.includes(params.get('kind')) ? params.get('kind') : '';
   const setKind = (k) => setParams(k ? { kind: k } : {}, { replace: true });
-  const list = withCategory(news.result?.data ?? []);
-  const items = list.filter((a) => !kind || a.category === kind);
+  const digest = useAsync(fetchDigest, []);
+  const [showHidden, setShowHidden] = useState(false);
+  const list = withCategory(news.result?.data ?? [], digest.result);
+  const hiddenCount = list.filter((a) => a.hidden).length;
+  const items = list.filter((a) => (showHidden || !a.hidden) && (!kind || a.category === kind));
 
   return (
     <>
+      <IssueBox digest={digest.result} />
+
       <fieldset className="chips chips-wrap">
         <legend className="sr-only">뉴스 분류</legend>
         {['', ...KINDS].map((k) => (
@@ -49,8 +56,14 @@ function GameNews() {
               ))}
             </div>
           )}
+          {hiddenCount > 0 && (
+            <button type="button" className="btn" aria-pressed={showHidden} onClick={() => setShowHidden((v) => !v)}>
+              {showHidden ? '걸러낸 기사 다시 숨기기' : `걸러낸 기사 ${hiddenCount}개 보기`}
+            </button>
+          )}
           <p className="hint">
-            분류는 GamePick이 기사 제목 {modelInfo.samples}개로 직접 학습시킨 모델이 정합니다. 기사 출처: 게임메카
+            분류와 거르기는 하루 한 번 Gemini가 정하고(실적·채용 같은 기사만 거름), 그 뒤에 올라온 기사는 GamePick이
+            기사 제목 {modelInfo.samples}개로 직접 학습시킨 모델이 분류합니다. 기사 출처: 게임메카
           </p>
         </>
       )}

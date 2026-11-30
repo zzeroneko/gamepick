@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { ArticleCard } from '../components/Cards';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
-import { fetchGameNews } from '../lib/api';
+import { fetchDigest, fetchGameNews } from '../lib/api';
 import { LABELS } from '../lib/classify';
 import { formatDate } from '../lib/format';
 import { relatedGames, withCategory } from '../lib/news';
@@ -12,7 +12,8 @@ import { usePageTitle } from '../lib/usePageTitle';
 export default function ArticleDetail() {
   const { id } = useParams();
   const news = useAsync(fetchGameNews, []);
-  const list = withCategory(news.result?.data ?? []);
+  const digest = useAsync(fetchDigest, []);
+  const list = withCategory(news.result?.data ?? [], digest.result);
   const item = list.find((a) => a.id === id);
   usePageTitle(item?.title ?? '게임 뉴스');
 
@@ -31,7 +32,7 @@ export default function ArticleDetail() {
   }
 
   const games = relatedGames(item.title);
-  const more = list.filter((a) => a.id !== id);
+  const more = list.filter((a) => a.id !== id && !a.hidden);
   const sameKind = more.filter((a) => a.category === item.category);
   const others = (sameKind.length >= 3 ? sameKind : more).slice(0, 4);
 

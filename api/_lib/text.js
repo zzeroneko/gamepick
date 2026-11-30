@@ -29,8 +29,8 @@ export function cut(text, max) {
   return end > max * 0.5 ? part.slice(0, end + 2).trim() : `${part.trim()}…`;
 }
 
-// 게임 소식과 거리가 먼 기사 (회사 실적, 채용, 굿즈 판매 등)
-const OFF_TOPIC = /주가|주주|실적|영업이익|매출액|증권|채용|공채|인턴십|사회공헌|기부|봉사|업무협약|MOU|부고|인사 발령|굿즈|팝업 ?스토어/i;
+// 게임 소식과 확실히 거리가 먼 기사 (회사 실적, 채용 등). 애매한 것은 Gemini가 하루 한 번 판단한다.
+const OFF_TOPIC = /주가|주주|영업이익|매출액|증권|채용|공채|인턴십|부고|인사 발령/i;
 
 export const isOffTopic = (title) => OFF_TOPIC.test(title);
 

@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
-import { fetchNews } from '../lib/api';
+import { NoticeSummary } from '../components/Digest';
+import { fetchDigest, fetchNews } from '../lib/api';
 import { formatDate } from '../lib/format';
 import { gameByAppId } from '../lib/games';
 import { parseNotice } from '../lib/notice';
@@ -47,6 +48,7 @@ export default function NoticeDetail() {
   const id = Number(appid);
   const game = gameByAppId(id);
   const news = useAsync(() => fetchNews([id], 5, true), [id]);
+  const digest = useAsync(fetchDigest, []);
   const item = news.result?.data.find((n) => n.id === gid);
   usePageTitle(item?.title ?? '공지');
 
@@ -86,12 +88,14 @@ export default function NoticeDetail() {
         </a>
       </header>
 
+      <NoticeSummary lines={digest.result?.notices?.[item.id]} />
+
       <section className="article-body" lang={item.korean === false ? 'en' : undefined}>
         {blocks.map((block, i) => (
           <NoticeBlock key={i} block={block} />
         ))}
       </section>
-      <p className="hint">게임사가 Steam에 올린 공지를 읽기 쉽게 정리했습니다. 긴 공지는 앞부분만 보입니다.</p>
+      <p className="hint">게임사가 Steam에 올린 공지를 읽기 쉽게 정리했습니다.</p>
     </article>
   );
 }

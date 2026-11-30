@@ -1,3 +1,4 @@
+import digestSrc from '../../api/_lib/digest.js?raw';
 import textSrc from '../../api/_lib/text.js?raw';
 import upstreamSrc from '../../api/_lib/upstream.js?raw';
 import steamSrc from '../../api/steam.js?raw';
@@ -60,7 +61,7 @@ const FUNCTIONS = [
         code: snippet(upstreamSrc, 'export async function getGameNews'),
         role: '국내 게임 뉴스 사이트(게임메카)의 RSS를 읽어 기사 목록으로 바꾼다.',
         when: '홈의 "게임 뉴스"와 소식 페이지의 "게임 뉴스" 탭이 /api/news를 요청할 때.',
-        how: 'RSS(XML) 글에서 정규식으로 item마다 제목, 링크, 썸네일, 날짜를 꺼낸다. 제목의 &amp;#039; 같은 문자는 decodeEntities로 풀고, 실적·채용·굿즈 같은 기사(isOffTopic)는 뺀다. 본문은 태그와 사진 설명(▲ …)을 지운 뒤 문장 끝에서 잘라 카드용 요약(160자)과 상세 페이지용 요약(320자)을 만든다. 기사 전문은 옮기지 않고 상세 페이지에서 게임메카 기사 페이지를 그대로 띄운다.',
+        how: 'RSS(XML) 글에서 정규식으로 item마다 제목, 링크, 썸네일, 날짜를 꺼낸다. 제목의 &amp;#039; 같은 문자는 decodeEntities로 풀고, 주가·채용 같은 확실한 기사(isOffTopic)는 뺀다. 본문은 태그와 사진 설명(▲ …)을 지운 뒤 문장 끝에서 잘라 카드용 요약(160자)과 상세 페이지용 요약(320자)을 만든다. 기사 전문은 옮기지 않고 상세 페이지에서 게임메카 기사 페이지를 그대로 띄운다.',
         result: '{ id, title, url, image, summary, lead, source, date } 배열. id는 기사 번호라 /news/기사번호 주소로 상세 페이지를 연다.',
       },
       {
@@ -71,6 +72,15 @@ const FUNCTIONS = [
         when: 'getGameNews와 getNews가 제목과 본문을 정리할 때.',
         how: 'RSS 제목은 "&amp;#039;"처럼 두 번 감싸여 오는 경우가 있어, 글이 더 바뀌지 않을 때까지(최대 3번) 되풀이해 푼다. 숫자 표기(&#39;, &#x27;)와 이름 표기(&amp;, &quot;)를 모두 처리한다.',
         result: "'키마' 처럼 사람이 읽는 글자.",
+      },
+      {
+        name: 'getDigest()',
+        file: 'api/_lib/digest.js',
+        code: snippet(digestSrc, 'export async function getDigest'),
+        role: 'Gemini에게 오늘의 게임 뉴스와 추천 게임 공지를 읽혀 이슈 3줄, 기사 분류, 걸러도 되는 기사, 공지 요약을 받는다.',
+        when: '/api/digest 가 불릴 때. 응답을 CDN이 하루(s-maxage=86400) 저장하므로 Gemini는 하루 1번 정도만 불린다.',
+        how: '뉴스 20개와 게임마다 최근 공지 4개를 받아 한 번의 요청(프롬프트)으로 묶는다. JSON으로만 답하게 하고, 받은 결과에서 실제로 있는 기사·공지 id와 정해진 분류 기호만 남긴다(sanitize). 거르기는 실적·채용 같은 확실한 것만 하도록 지시한다. API 키(GEMINI_API_KEY)는 Vercel 환경 변수에만 둔다.',
+        result: '{ date, issues, categories, hidden, notices }. 키가 없거나 실패하면 503을 돌려주고, 화면은 요약 없이 학습한 모델의 분류만 쓴다.',
       },
       {
         name: 'GET(request)',
@@ -384,8 +394,9 @@ function ModelDocs() {
         </div>
       </dl>
       <p className="hint">
-        업데이트와 신작, 업계와 기타처럼 경계가 애매한 분류에서 틀리는 일이 있어서, 분류로 기사를 숨기지 않고
-        표시와 골라 보기에만 씁니다.
+        업데이트와 신작, 업계와 기타처럼 경계가 애매한 분류에서 틀리는 일이 있습니다. 그래서 하루 한 번 Gemini가
+        그날 기사를 분류하고(getDigest), 이 모델은 그 뒤에 새로 올라온 기사와 Gemini를 쓸 수 없을 때 분류를 맡습니다.
+        기사를 거르는 일은 이 모델이 하지 않고 Gemini에게만 맡깁니다.
       </p>
     </section>
   );

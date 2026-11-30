@@ -1,4 +1,5 @@
 import fallbackDeals from '../data/fallback/deals.json';
+import fallbackDigest from '../data/fallback/digest.json';
 import fallbackFeatured from '../data/fallback/featured.json';
 import fallbackGameNews from '../data/fallback/gamenews.json';
 import fallbackImages from '../data/fallback/images.json';
@@ -13,6 +14,7 @@ const fallbacks = {
   deals: fallbackDeals,
   images: fallbackImages,
   gamenews: fallbackGameNews,
+  digest: fallbackDigest,
 };
 
 const cache = new Map();
@@ -68,6 +70,15 @@ const toArticle = (item) => ({
 export async function fetchGameNews() {
   const result = await withFallback('/api/news', 'gamenews');
   return { ...result, data: result.data.map(toArticle) };
+}
+
+// Gemini가 하루 한 번 만든 요약. 키가 없거나 실패하면 저장본, 그것도 없으면 null (요약 없이 보여 줌)
+export async function fetchDigest() {
+  try {
+    return await request('/api/digest');
+  } catch {
+    return fallbacks.digest?.data ?? null;
+  }
 }
 
 export async function fetchNews(appids, count = 5, full = false) {

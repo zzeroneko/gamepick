@@ -21,7 +21,7 @@ function decode(text) {
     .replace(/&amp;/g, '&');
 }
 
-export function parseNotice(body = '', max = 60) {
+export function parseNotice(body = '', max = 200) {
   const text = body
     // \[신규 캐릭터] 처럼 역슬래시가 붙은 대괄호는 꾸밈 기호가 아니라 글자다
     .replace(/\\\[/g, '\u0001')

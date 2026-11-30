@@ -1,8 +1,14 @@
 import { classify } from './classify';
 import { allGames } from './games';
 
-// 기사마다 분류를 붙인다
-export const withCategory = (items) => items.map((item) => ({ ...item, category: classify(item.title) }));
+// 기사마다 분류를 붙인다. Gemini가 오늘 분류한 기사는 그 결과를, 그 뒤에 올라온 기사는 학습한 모델을 쓴다.
+// hidden 은 Gemini가 걸러도 된다고 본 기사. Gemini가 아직 보지 않은 새 기사는 숨기지 않는다.
+export const withCategory = (items, digest) =>
+  items.map((item) => ({
+    ...item,
+    category: digest?.categories?.[item.id] ?? classify(item.title),
+    hidden: digest?.hidden?.includes(item.id) ?? false,
+  }));
 
 // 게임마다 제목에서 찾을 이름: 한국어·영어 제목과 줄임말(games.json 의 aliases)
 const names = allGames.map((g) => ({
