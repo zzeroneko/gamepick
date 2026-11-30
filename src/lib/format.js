@@ -52,4 +52,4 @@ export function cleanNewsText(text = '') {
 export const steamHeader = (appid) =>
   `https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`;
 
-export const steamStore = (appid) => `https://store.steampowered.com/app/${appid}/`;
+export const steamStore = (appid) => `https://store.steampowered.com/app/${appid}/?l=koreana`;

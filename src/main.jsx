@@ -1,10 +1,9 @@
-import { StrictMode } from 'react';
+import { lazy, StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Route, Routes } from 'react-router';
 import Layout from './components/Layout';
 import ArticleDetail from './pages/ArticleDetail';
 import Deals from './pages/Deals';
-import Docs from './pages/Docs';
 import GameDetail from './pages/GameDetail';
 import Games from './pages/Games';
 import Home from './pages/Home';
@@ -13,6 +12,9 @@ import NoticeDetail from './pages/NoticeDetail';
 import NotFound from './pages/NotFound';
 import Releases from './pages/Releases';
 import './styles/global.css';
+
+// 문서 페이지는 소스 코드를 담고 있어 무거우므로 열 때 따로 받는다
+const Docs = lazy(() => import('./pages/Docs'));
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -27,7 +29,14 @@ createRoot(document.getElementById('root')).render(
           <Route path="news" element={<News />} />
           <Route path="news/:id" element={<ArticleDetail />} />
           <Route path="news/notice/:appid/:gid" element={<NoticeDetail />} />
-          <Route path="docs" element={<Docs />} />
+          <Route
+            path="docs"
+            element={
+              <Suspense fallback={null}>
+                <Docs />
+              </Suspense>
+            }
+          />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

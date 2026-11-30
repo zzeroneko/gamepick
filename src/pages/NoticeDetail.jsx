@@ -8,7 +8,6 @@ import { noticeTextLength, parseNotice, SUMMARY_MIN_TEXT } from '../lib/notice';
 import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 
-// 추천 게임의 Steam 공지 한 건. 본문 전체(full)를 받아 문단·그림·영상·상점 칸으로 나눠 그린다.
 // 공지 본문 블록 하나. 그림·영상·Steam 상점 칸은 공지에 넣은 자리에 그대로 보여 준다.
 function NoticeBlock({ block }) {
   switch (block.type) {

@@ -101,25 +101,30 @@ export default function GameDetail() {
         </div>
         <div className="detail-side">
           {(images[game.steamAppId] || game.image) && (
-            <img src={images[game.steamAppId] || game.image} alt="" className="detail-img" referrerPolicy="no-referrer" />
+            <img
+              src={images[game.steamAppId] || game.image}
+              alt=""
+              className="detail-img"
+              referrerPolicy="no-referrer"
+            />
           )}
           <dl className="info-list">
-          <div>
-            <dt>개발</dt>
-            <dd>{game.developer}</dd>
-          </div>
-          <div>
-            <dt>{game.upcoming ? '출시 예정' : '첫 출시'}</dt>
-            <dd>{formatMonth(game.released)}</dd>
-          </div>
-          <div>
-            <dt>장르</dt>
-            <dd>{game.genre}</dd>
-          </div>
-          <div>
-            <dt>플랫폼</dt>
-            <dd>{game.platforms.join(', ')}</dd>
-          </div>
+            <div>
+              <dt>개발</dt>
+              <dd>{game.developer}</dd>
+            </div>
+            <div>
+              <dt>{game.upcoming ? '출시 예정' : '첫 출시'}</dt>
+              <dd>{formatMonth(game.released)}</dd>
+            </div>
+            <div>
+              <dt>장르</dt>
+              <dd>{game.genre}</dd>
+            </div>
+            <div>
+              <dt>플랫폼</dt>
+              <dd>{game.platforms.join(', ')}</dd>
+            </div>
           </dl>
         </div>
       </header>
@@ -127,9 +132,7 @@ export default function GameDetail() {
       {game.steamAppId ? (
         <SteamInfo appid={game.steamAppId} />
       ) : (
-        <p className="notice">
-          Steam에서 팔지 않는 게임입니다.
-        </p>
+        <p className="notice">Steam에서 팔지 않는 게임입니다.</p>
       )}
     </article>
   );

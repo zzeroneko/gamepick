@@ -5,12 +5,12 @@ import { fetchDigest, fetchFeatured, fetchGameNews } from '../lib/api';
 import { steamStore } from '../lib/format';
 import { allGames, upcomingGames } from '../lib/games';
 
-// 홈 위쪽에 보여 줄 게임 (games.json 의 featured)
-const popular = allGames.filter((g) => g.featured);
 import { withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
+
+const popular = allGames.filter((g) => g.featured);
 
 // 메인 배너: Steam 최고 판매 상위 게임을 돌아가며 보여 준다
 function Hero({ items }) {
@@ -73,7 +73,7 @@ function Hero({ items }) {
       <img className="hero-bg" src={item.header_image} alt="" />
       <div className="hero-content">
         <p className="eyebrow">Steam 최고 판매 {index + 1}위</p>
-        <h1>{item.name}</h1>
+        <h2>{item.name}</h2>
         <div className="hero-meta">
           <Price price={item} isFree={item.final_price === 0 && !item.discounted} />
         </div>
@@ -131,6 +131,7 @@ export default function Home() {
 
   return (
     <>
+      <h1 className="sr-only">GamePick</h1>
       {featured.loading && <div className="hero hero-loading" aria-hidden="true" />}
       {data?.topSellers.length > 0 && <Hero items={data.topSellers.slice(0, 5)} />}
       {offline && <OfflineNote savedAt={savedAt} />}

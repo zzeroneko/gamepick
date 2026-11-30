@@ -550,7 +550,7 @@ main:focus {
   font-weight: 700;
 }
 
-.hero h1 {
+.hero h2 {
   font-size: clamp(1.75rem, 4vw, 2.6rem);
   letter-spacing: -0.02em;
 }

@@ -110,9 +110,7 @@ function Announcements() {
               ))}
             </div>
           )}
-          <p className="hint">
-            Steam 공지입니다. 고른 게임은 이 브라우저에 저장됩니다.
-          </p>
+          <p className="hint">Steam 공지입니다. 고른 게임은 이 브라우저에 저장됩니다.</p>
         </>
       )}
     </>

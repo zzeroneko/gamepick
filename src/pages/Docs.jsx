@@ -47,21 +47,21 @@ const FUNCTIONS = [
         result: '{ specials, newReleases, topSellers } 객체.',
       },
       {
-        name: 'getNews(appids, count)',
+        name: 'getNews(appids, count, full)',
         file: 'api/_lib/upstream.js',
         code: snippet(upstreamSrc, 'export async function getNews'),
         role: '추천 게임들이 Steam에 올린 공식 공지를 한 번에 모아 최신순으로 정리한다.',
         when: '소식 페이지의 "추천 게임 공지" 탭과 게임 상세 페이지가 공지를 요청할 때.',
-        how: '게임마다 Steam 이벤트 목록을 동시에 부른다(Promise.allSettled). lang_list=4_0으로 한국어 공지가 있으면 한국어를, 없으면 영어를 받는다. 핫픽스·점검 연장 같은 짧은 알림(isMinorNotice)은 빼고 게임마다 count개만 남긴다. 한 게임이 실패해도 나머지 공지는 살린다.',
+        how: '게임마다 Steam 이벤트 목록을 동시에 부른다(Promise.allSettled). lang_list=4_0으로 한국어 공지가 있으면 한국어를, 없으면 영어를 받는다. 핫픽스·점검 연장 같은 짧은 알림(isMinorNotice)은 빼고 게임마다 count개만 남긴다. 목록에는 본문 앞 800자만, 공지 상세(full)에는 본문 전체를 보낸다. 한 게임이 실패해도 나머지 공지는 살린다.',
         result: '날짜가 최신인 것부터 정렬한 공지 배열. 영어 공지에는 korean: false가 붙어 화면에 "영문" 표시가 나온다.',
       },
       {
-        name: 'getGameNews(count)',
+        name: 'getGameNews(count, withBody)',
         file: 'api/_lib/upstream.js',
         code: snippet(upstreamSrc, 'export async function getGameNews'),
         role: '국내 게임 뉴스 사이트(게임메카)의 RSS를 읽어 기사 목록으로 바꾼다.',
         when: '홈의 "게임 뉴스"와 소식 페이지의 "게임 뉴스" 탭이 /api/news를 요청할 때.',
-        how: 'RSS(XML) 글에서 정규식으로 item마다 제목, 링크, 썸네일, 날짜를 꺼낸다. 제목의 &amp;#039; 같은 문자는 decodeEntities로 푼다. 본문은 태그와 사진 설명(▲ …)을 지운 뒤 문장 끝에서 잘라 카드용 요약(160자)과 상세 페이지용 요약(320자)을 만든다. 기사 전문은 옮기지 않고 상세 페이지에서 게임메카 기사 페이지를 그대로 띄운다.',
+        how: 'RSS(XML) 글에서 정규식으로 item마다 제목, 링크, 썸네일, 날짜를 꺼낸다. 제목의 &amp;#039; 같은 문자는 decodeEntities로 푼다. 본문은 태그와 사진 설명(▲ …)을 지운 뒤 문장 끝에서 잘라 카드용 요약(160자)과 상세 페이지용 요약(320자)을 만든다. Gemini 요약에 쓸 때(withBody)만 본문 앞 1200자를 더 담는다. 기사 전문은 옮기지 않고 상세 페이지에서 게임메카 기사 페이지를 그대로 띄운다.',
         result: '{ id, title, url, image, summary, lead, source, date } 배열. id는 기사 번호라 /news/기사번호 주소로 상세 페이지를 연다.',
       },
       {
@@ -71,7 +71,7 @@ const FUNCTIONS = [
         role: 'Steam 한국 상점에서 할인 중인 게임을 검색한다.',
         when: '할인 페이지가 /api/deals?sort=&upper=&title=&page= 를 요청할 때.',
         how: 'Steam 검색(specials=1, cc=kr)에 검색어(term), 정렬(sort_by), 최대 가격(maxprice), 시작 위치(start)를 넣어 부른다. 답이 HTML 조각이라 parseDealRow가 줄마다 appid·제목·가격·할인율·평가를 뽑는다.',
-        result: '{ totalPages, deals: [{ id, title, salePrice, normalPrice, savings, rating, released, thumb }] }. 가격은 원화(× 100).',
+        result: '{ totalPages, deals: [{ id, title, salePrice, normalPrice, savings, rating, ratingPercent, released, thumb }] }. 가격은 원화(× 100).',
       },
       {
         name: 'decodeEntities(text)',
@@ -110,7 +110,7 @@ const FUNCTIONS = [
         file: 'src/lib/api.js',
         code: snippet(apiSrc, 'async function withFallback'),
         role: '실시간 데이터를 받다가 실패하면 미리 저장해 둔 데이터로 바꿔 준다.',
-        when: 'fetchFeatured, fetchPrices, fetchNews가 부를 때.',
+        when: 'fetchFeatured, fetchPrices, fetchImages, fetchGameNews, fetchNews가 부를 때.',
         how: 'request로 요청하고, 오류가 나면 src/data/fallback에 저장된 데이터가 있는지 본다.',
         result: '{ data, offline } 객체. 저장 데이터를 쓰면 offline이 true이고 저장한 시각(savedAt)이 함께 온다. 둘 다 없으면 오류를 그대로 던진다.',
       },
@@ -132,9 +132,9 @@ const FUNCTIONS = [
         name: 'filterGames(list, filters)',
         file: 'src/lib/games.js',
         code: snippet(gamesSrc, 'export function filterGames'),
-        role: '추천 게임 목록을 검색어·플랫폼·장르로 거르고 정렬한다.',
+        role: '추천 게임 목록을 검색어·플랫폼·장르·출시 여부로 거르고 정렬한다.',
         when: '게임 페이지에서 검색 칸에 글자를 치거나 필터·정렬을 바꿀 때마다.',
-        how: '한글 제목, 영어 제목, 개발사를 합친 글에 검색어가 들어 있는지 본다. 정렬은 출시 연월 글자 비교나 한국어 이름순(localeCompare)으로 한다.',
+        how: '한글 제목, 영어 제목, 개발사를 합친 글에 검색어가 들어 있는지 본다. 출시 예정 게임(upcoming)은 출시 여부 필터로 따로 고를 수 있다. 정렬은 출시 연월(releaseKey, 연도만 있으면 그해 맨 뒤) 글자 비교나 한국어 이름순(localeCompare)으로 한다.',
         result: '조건에 맞는 게임 배열. 개수는 "n개 게임"으로 함께 보여 준다.',
       },
       {
@@ -182,10 +182,19 @@ const FUNCTIONS = [
         name: 'Hero의 자동 넘김',
         file: 'src/pages/Home.jsx',
         code: snippet(homeSrc, 'useEffect(() => {\n    if (paused'),
-        role: '홈 배너의 주목할 게임을 6초마다 다음 게임으로 넘긴다.',
+        role: '홈 배너의 Steam 최고 판매 게임을 6초마다 다음 게임으로 넘긴다.',
         when: '홈이 열려 있는 동안. paused나 hovered 값이 바뀔 때 다시 설정된다.',
-        how: '멈춤 버튼을 눌렀거나 마우스가 배너 위에 있으면 타이머를 만들지 않는다. 값이 바뀌면 이전 타이머를 지운다(clearInterval).',
-        result: 'index가 바뀌어 배너의 게임 이름·설명·색이 바뀐다.',
+        how: '멈춤 버튼이나 화살표를 눌렀거나 마우스가 배너 위에 있으면 타이머를 만들지 않는다. 값이 바뀌면 이전 타이머를 지운다(clearInterval).',
+        result: 'index가 바뀌어 배너의 게임 이름·이미지·가격이 바뀐다.',
+      },
+      {
+        name: 'Hero의 끌어서 넘기기',
+        file: 'src/pages/Home.jsx',
+        code: snippet(homeSrc, 'const onPointerUp ='),
+        role: '배너를 마우스나 손가락으로 좌우로 끌어 이전·다음 게임으로 넘긴다.',
+        when: '배너 위에서 누르고(pointerdown) 뗄 때(pointerup).',
+        how: '누른 곳과 뗀 곳의 가로 거리가 50px 이상이면 왼쪽으로 끌었을 때 다음, 오른쪽이면 이전 게임으로 넘긴다. 끈 직후에 따라오는 클릭은 막아 링크가 열리지 않게 한다. 같은 일을 하는 ‹ › 버튼도 있다.',
+        result: '배너가 넘어가고 자동 넘김이 멈춘다.',
       },
       {
         name: 'search(e)',
@@ -405,6 +414,16 @@ function ModelDocs() {
       <p className="hint">
         업데이트와 신작, 업계와 기타처럼 경계가 애매한 분류에서 틀리는 일이 있습니다. 그래서 하루 한 번 Gemini가
         그날 기사를 분류하고(getDigest), 이 모델은 그 뒤에 새로 올라온 기사와 Gemini를 쓸 수 없을 때 분류를 맡습니다.
+      </p>
+      <h3>Gemini가 하는 일</h3>
+      <ul>
+        <li>소식 페이지 맨 위의 오늘의 게임 이슈 3줄</li>
+        <li>기사 분류와 기사 상세의 1~3줄 요약</li>
+        <li>인기 게임 Steam 공지의 1~3줄 요약 (글이 300자보다 짧은 공지는 요약하지 않음)</li>
+      </ul>
+      <p>
+        서버 함수(/api/digest)가 하루 한 번만 부르고, API 키는 서버 환경 변수에만 있어 브라우저로 보내지 않습니다. 키가
+        없거나 호출이 실패하면 요약 없이 학습한 모델의 분류만 씁니다.
       </p>
     </section>
   );

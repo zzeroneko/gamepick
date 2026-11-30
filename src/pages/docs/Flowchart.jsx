@@ -16,10 +16,10 @@ function Node({ x, y, w = 180, h = 44, kind = 'step', children }) {
   );
 }
 
-function Line({ d, arrow = true, label, lx, ly }) {
+function Line({ d, arrow = true, label, lx, ly, marker = 'fc-arrow1' }) {
   return (
     <g className="fc-line">
-      <path d={d} markerEnd={arrow ? 'url(#fc-arrow)' : undefined} />
+      <path d={d} markerEnd={arrow ? `url(#${marker})` : undefined} />
       {label && (
         <text x={lx} y={ly} textAnchor="middle">
           {label}
@@ -29,10 +29,10 @@ function Line({ d, arrow = true, label, lx, ly }) {
   );
 }
 
-function Arrowhead() {
+function Arrowhead({ id }) {
   return (
     <defs>
-      <marker id="fc-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0,0 L10,5 L0,10 z" />
       </marker>
     </defs>
@@ -43,7 +43,7 @@ const COLS = [120, 360, 600, 840];
 const ROWS = [290, 362, 434, 506];
 
 const BRANCHES = [
-  ['게임 목록', '검색·장르·플랫폼 필터', '게임 상세 보기', ['공식 사이트·Steam']],
+  ['게임 목록', '검색·장르·플랫폼 필터', '게임 상세 보기', ['공식 사이트·상점']],
   ['할인', '이름 검색·정렬·가격', '다음 페이지', ['Steam 상점']],
   ['신작·인기', '탭 고르기', ['Steam 상점']],
   ['소식', '탭·분류 고르기', '기사·공지 상세', ['기사·공지 원문']],
@@ -60,17 +60,17 @@ export function UserFlow() {
       <title id="flow1-title">사용자 행동 흐름도</title>
       <desc id="flow1-desc">
         사이트에 들어오면 홈 화면을 보고, 메뉴에서 게임 목록, 할인, 신작·인기, 소식 중 하나를 고른다.
-        각 페이지에서 검색이나 필터를 쓰고 항목을 누르면 외부 사이트가 새 창으로 열린다. 다른 메뉴를
+        각 페이지에서 검색이나 필터를 쓰고 항목을 누르면 상세 페이지나 외부 사이트(새 창)가 열린다. 다른 메뉴를
         더 볼지에 따라 메뉴 선택으로 돌아가거나 창을 닫고 끝낸다.
       </desc>
-      <Arrowhead />
+      <Arrowhead id="fc-arrow1" />
 
       <Node x={380} y={16} kind="start">
         사이트 접속
       </Node>
       <Line d="M480 60 V88" />
       <Node x={380} y={92}>
-        홈 화면 (추천·할인·소식)
+        홈 화면 (배너·인기·뉴스)
       </Node>
       <Line d="M480 136 V164" />
       <Node x={380} y={168} w={200} h={70} kind="ask">
@@ -124,38 +124,38 @@ export function DataFlow() {
         데이터가 있는지 보고, 있으면 저장된 데이터와 안내 문구를, 없으면 오류 문구와 다시 시도 버튼을
         보여 준다. 다시 시도를 누르면 처음부터 다시 요청한다.
       </desc>
-      <Arrowhead />
+      <Arrowhead id="fc-arrow2" />
 
       <Node x={16} y={108} w={150} kind="start">
         페이지 열기
       </Node>
-      <Line d="M166 130 H206" />
+      <Line marker="fc-arrow2" d="M166 130 H206" />
       <Node x={210} y={108} w={200}>
         /api 함수에 요청
       </Node>
-      <Line d="M410 130 H446" />
+      <Line marker="fc-arrow2" d="M410 130 H446" />
       <Node x={450} y={95} w={160} h={70} kind="ask">
         응답 성공?
       </Node>
-      <Line d="M610 130 H696" label="예" lx={650} ly={120} />
+      <Line marker="fc-arrow2" d="M610 130 H696" label="예" lx={650} ly={120} />
       <Node x={700} y={108} w={240}>
         목록·가격·소식 표시
       </Node>
 
-      <Line d="M530 165 V206" label="아니오" lx={560} ly={190} />
+      <Line marker="fc-arrow2" d="M530 165 V206" label="아니오" lx={560} ly={190} />
       <Node x={440} y={210} w={180} h={70} kind="ask">
         저장된 데이터?
       </Node>
-      <Line d="M620 245 H696" label="예" lx={650} ly={235} />
+      <Line marker="fc-arrow2" d="M620 245 H696" label="예" lx={650} ly={235} />
       <Node x={700} y={223} w={240}>
         저장 데이터 + 안내 문구
       </Node>
 
-      <Line d="M530 280 V316" label="아니오" lx={560} ly={302} />
+      <Line marker="fc-arrow2" d="M530 280 V316" label="아니오" lx={560} ly={302} />
       <Node x={420} y={320} w={220}>
         오류 문구 + 다시 시도
       </Node>
-      <Line d="M420 342 H310 V156" label="다시 시도" lx={360} ly={334} />
+      <Line marker="fc-arrow2" d="M420 342 H310 V156" label="다시 시도" lx={360} ly={334} />
     </svg>
   );
 }
