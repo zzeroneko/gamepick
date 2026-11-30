@@ -55,7 +55,7 @@ const FUNCTIONS = [
         file: 'src/lib/api.js',
         code: snippet(apiSrc, 'async function withFallback'),
         role: '실시간 데이터를 받다가 실패하면 미리 저장해 둔 데이터로 바꿔 준다.',
-        when: 'fetchFeatured, fetchPrices, fetchImages, fetchGameNews, fetchNews가 부를 때.',
+        when: 'fetchFeatured, fetchPrices, fetchGameNews, fetchNews가 부를 때.',
         how: 'request로 요청하고, 오류가 나면 src/data/fallback에 저장된 데이터가 있는지 본다.',
         result: '{ data, offline } 객체. 저장 데이터를 쓰면 offline이 true이고 저장한 시각(savedAt)이 함께 온다. 둘 다 없으면 오류를 그대로 던진다.',
       },

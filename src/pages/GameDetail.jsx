@@ -3,10 +3,9 @@ import { Link, useParams } from 'react-router';
 import { NewsCard, Price } from '../components/Cards';
 import { Empty, ErrorBox, Loading } from '../components/Status';
 import { fetchApp, fetchNews } from '../lib/api';
-import { formatMonth, steamStore } from '../lib/format';
+import { formatMonth, steamHeader, steamStore } from '../lib/format';
 import { findGame } from '../lib/games';
 import { useAsync } from '../lib/useAsync';
-import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 import NotFound from './NotFound';
 
@@ -71,11 +70,10 @@ const storeLabel = (url) => {
 export default function GameDetail() {
   const { id } = useParams();
   const game = findGame(id);
-  const images = useImages();
   const [brokenSrc, setBrokenSrc] = useState(null);
   usePageTitle(game?.title);
   if (!game) return <NotFound />;
-  const image = images[game.steamAppId] || game.image;
+  const image = game.image || (game.steamAppId ? steamHeader(game.steamAppId) : null);
 
   return (
     <article className="detail">

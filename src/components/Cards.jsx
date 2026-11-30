@@ -24,11 +24,11 @@ export function Price({ price, isFree }) {
 }
 
 // 직접 고른 게임 카드. 이미지가 없거나 못 불러오면 영어 제목을 크게 쓴 표지를 넣는다.
-export function GameCard({ game, price, image }) {
+export function GameCard({ game, price }) {
   // 못 불러온 주소를 기억해 두고, 주소가 바뀌면 다시 불러온다
   const [brokenSrc, setBrokenSrc] = useState(null);
-  // Steam 헤더 → games.json 의 image(Steam에 없는 게임은 Epic 등 상점 이미지) → 영어 제목 표지 순
-  const src = image || game.image || (game.steamAppId ? steamHeader(game.steamAppId) : null);
+  // games.json 의 image → Steam 기본 헤더 주소 → 영어 제목 표지 순
+  const src = game.image || (game.steamAppId ? steamHeader(game.steamAppId) : null);
   return (
     <Link to={`/games/${game.id}`} className="card">
       <div className="thumb">

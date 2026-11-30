@@ -30,7 +30,7 @@
 | 신작·최고 판매·특별 할인, 원화 가격, 게임 상세 | Steam Store API |
 | 게임 공지 (한국어 우선) | Steam 이벤트 (`events/ajaxgetadjacentpartnerevents`) |
 | 게임 뉴스 | [게임메카](https://www.gamemeca.com/) RSS |
-| 게임 이미지 | Steam Store API (`appdetails`), Steam에 없는 게임은 공식 사이트·상점 이미지 (`games.json`의 `image`) |
+| 게임 이미지 | `games.json`의 `image`. Steam 게임은 `npm run snapshot`이 Steam Store API(`appdetails`)에서 받아 적고, Steam에 없는 게임은 공식 사이트·상점 이미지 주소를 직접 적음 |
 | 전체 할인 목록 | Steam 한국 상점 검색 (`search/results`, 할인 중인 게임) |
 | 추천 게임 목록·소개 | `src/data/games.json` (직접 작성) |
 
@@ -54,7 +54,7 @@ API에 연결할 수 없을 때는 `src/data/fallback/`에 저장해 둔 데이�
 npm install
 npm run dev        # http://localhost:5173 (개발 서버가 /api 도 같이 처리)
 npm run build
-npm run snapshot   # API 데이터를 받아 src/data/fallback 갱신
+npm run snapshot   # API 데이터를 받아 src/data/fallback 갱신, 게임 이미지 주소를 games.json에 적음
 npm run train      # data/headlines.tsv 로 뉴스 분류 모델 학습 → src/data/classifier.json
 ```
 

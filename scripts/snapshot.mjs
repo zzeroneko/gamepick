@@ -1,4 +1,5 @@
-// API가 안 될 때 쓸 데이터를 미리 받아 src/data/fallback 에 저장한다.
+// API가 안 될 때 쓸 데이터를 미리 받아 src/data/fallback 에 저장하고,
+// 거의 바뀌지 않는 게임 이미지 주소는 src/data/games.json 에 적어 둔다.
 // 사용법: npm run snapshot
 import { readFile, writeFile } from 'node:fs/promises';
 import { getDigest } from '../api/_lib/digest.js';
@@ -11,7 +12,8 @@ import {
   getPrices,
 } from '../api/_lib/upstream.js';
 
-const games = JSON.parse(await readFile(new URL('../src/data/games.json', import.meta.url), 'utf8'));
+const gamesFile = new URL('../src/data/games.json', import.meta.url);
+const games = JSON.parse(await readFile(gamesFile, 'utf8'));
 const ids = games.filter((g) => g.steamAppId).map((g) => g.steamAppId);
 const savedAt = Math.floor(Date.now() / 1000);
 
@@ -27,10 +29,29 @@ async function save(name, load) {
   }
 }
 
+// Steam 게임의 헤더 이미지 주소를 games.json 의 image 에 적는다. 사이트는 이 주소를 그대로 쓴다.
+async function saveImages() {
+  try {
+    const images = await getImages(ids.join(','));
+    let count = 0;
+    for (const game of games) {
+      const url = images[game.steamAppId];
+      if (!url) continue;
+      game.image = url;
+      count++;
+    }
+    await writeFile(gamesFile, `${JSON.stringify(games, null, 2)}\n`);
+    console.log(`저장: 게임 이미지 주소 ${count}개`);
+  } catch (err) {
+    console.error(`실패: 게임 이미지 (${err.message})`);
+    process.exitCode = 1;
+  }
+}
+
 await save('featured', getFeatured);
 await save('prices', () => getPrices(ids.join(',')));
 await save('news', () => getNews(ids.join(','), 4));
-await save('images', () => getImages(ids.join(',')));
+await saveImages();
 await save('gamenews', () => getGameNews(20));
 // Gemini 요약은 .env.local 에 GEMINI_API_KEY 가 있을 때만 저장한다
 try {

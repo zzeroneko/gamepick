@@ -78,7 +78,8 @@
     "steamAppId": 578080,
     "site": "https://pubg.com/ko",
     "summary": "100명이 섬에 떨어져 마지막 한 명(팀)이 남을 때까지 싸우는 배틀로얄 슈팅.",
-    "featured": true
+    "featured": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg?t=1792718193"
   },
   {
     "id": "maple",
@@ -156,7 +157,7 @@
     "site": "https://www.rockstargames.com/ko/VI",
     "summary": "가상의 마이애미 '바이스 시티'를 무대로 한 GTA 시리즈 신작. PC판은 아직 발표되지 않았다.",
     "featured": true,
-    "image": "https://cms-assets.xboxservices.com/assets/06/5c/065c5688-4401-43da-9d75-d64c505cc408.jpg"
+    "image": "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/39akk424a9oo53/e470e29da13848abd31dfd8ea0e95a0eeffd0511.jpg?im=Resize=640"
   },
   {
     "id": "genshin",
@@ -215,7 +216,8 @@
     "steamAppId": 4162040,
     "site": "https://zenless.hoyoverse.com/ko-kr/",
     "summary": "재난 이후의 도시 뉴에리두에서 프록시가 되어 공동(Hollow)을 탐사하는 도시 판타지 액션 게임.",
-    "featured": true
+    "featured": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4162040/22b56d833834d90674b30498f78e0839e48792db/header_alt_assets_2.jpg?t=1792533213"
   },
   {
     "id": "wuwa",
@@ -235,7 +237,8 @@
     "steamAppId": 3513350,
     "site": "https://wutheringwaves.kurogames.com/ko/",
     "summary": "기억을 잃은 표류자가 되어 재앙 이후의 세계를 탐험하는 오픈월드 액션 RPG. 회피와 반격 위주의 빠른 전투가 특징이다.",
-    "featured": true
+    "featured": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3513350/e8eba9795ee09675873ba60232a7ddcc4f222ad9/header.jpg?t=1794439536"
   },
   {
     "id": "limbus",
@@ -254,7 +257,8 @@
     "steamAppId": 1973530,
     "site": "https://limbuscompany.com/",
     "summary": "12명의 수감자를 이끌고 황금가지를 찾아 도시를 떠도는 턴제 RPG. 합 겨루기 방식의 전투가 특징이다.",
-    "featured": true
+    "featured": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1973530/header.jpg?t=1793975559"
   },
   {
     "id": "endfield",
@@ -274,7 +278,8 @@
     "steamAppId": 4732690,
     "site": "https://endfield.gryphline.com/ko-kr",
     "summary": "행성 탈로스 II를 개척하며 기지를 짓고 파티를 지휘하는 실시간 전략 RPG. 공장 자동화 요소가 들어 있다.",
-    "featured": true
+    "featured": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4732690/28ddc0e937d3aeae5357541417d2c6af792a85f4/header.jpg?t=1795558796"
   },
   {
     "id": "bluearchive",
@@ -290,7 +295,8 @@
     "steamAppId": 3557620,
     "site": "https://bluearchive.nexon.com/",
     "summary": "학원도시 키보토스의 선생님이 되어 학생들과 사건을 해결하는 수집형 RPG. 학교별 이야기와 실시간 전술 전투로 구성된다.",
-    "featured": true
+    "featured": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3557620/a43191451225d3122c224a7349f2fc232f46b3d0/header_koreana.jpg?t=1779773548"
   },
   {
     "id": "umamusume",
@@ -382,7 +388,8 @@
     "steamAppId": 2161700,
     "site": "https://store.steampowered.com/app/2161700/?l=koreana",
     "summary": "자정마다 찾아오는 숨겨진 시간 속 괴물과 싸우는 학원 RPG. 2006년 작품을 새로 만든 리메이크다.",
-    "featured": false
+    "featured": false,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2161700/header.jpg?t=1764776430"
   },
   {
     "id": "promilia",
@@ -439,7 +446,8 @@
     "site": "https://store.steampowered.com/app/4814120/?l=koreana",
     "summary": "거대한 도시를 자유롭게 누비는 무료 오픈월드 액션 RPG.",
     "featured": false,
-    "upcoming": true
+    "upcoming": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4814120/3bd40cfd93dfe6e7a21d9f825fa3b82ee1c57105/header.jpg?t=1794834281"
   },
   {
     "id": "sth",
@@ -456,7 +464,8 @@
     "site": "https://store.steampowered.com/app/4260840/?l=koreana",
     "summary": "'용과 같이' 제작진이 만드는 새 액션 어드벤처.",
     "featured": false,
-    "upcoming": true
+    "upcoming": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4260840/3e40b76faf9a3eafb4397dd51308eb2e48ac3660/header.jpg?t=1794198873"
   },
   {
     "id": "metro2039",
@@ -473,7 +482,8 @@
     "site": "https://store.steampowered.com/app/2590240/?l=koreana",
     "summary": "핵전쟁 뒤 지하철에서 살아가는 이야기를 그린 메트로 시리즈의 신작 1인칭 슈팅.",
     "featured": false,
-    "upcoming": true
+    "upcoming": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2590240/6998fb70f896b0f155061de0b472a8262bd06ef9/header.jpg?t=1792741532"
   },
   {
     "id": "p4r",
@@ -494,7 +504,8 @@
     "aliases": [
       "페르소나4",
       "P4R"
-    ]
+    ],
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2963950/d14b324cb0a9c42fde6f63f5c954fc501cff6fb1/header.jpg?t=1795750339"
   },
   {
     "id": "fable",
@@ -511,7 +522,8 @@
     "site": "https://store.steampowered.com/app/2769570/?l=koreana",
     "summary": "영국풍 판타지 세계를 배경으로 한 Fable 시리즈의 새 작품.",
     "featured": false,
-    "upcoming": true
+    "upcoming": true,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2769570/d2ffd7e15a91f3e5485601d3d876988ba3a859d7/header.jpg?t=1788984944"
   },
   {
     "id": "ff7r3",
@@ -532,7 +544,8 @@
     "aliases": [
       "파판7",
       "FF7"
-    ]
+    ],
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4354570/e1750093047ef96e99879977810c9b4c774bab68/header.jpg?t=1793980510"
   },
   {
     "id": "kh4",
@@ -552,7 +565,8 @@
     "upcoming": true,
     "aliases": [
       "킹덤하츠"
-    ]
+    ],
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216600/cb9efcc0c932cb31f32d4f89c0709bcc805798eb/header.jpg?t=1788158325"
   },
   {
     "id": "epic7",
@@ -571,6 +585,7 @@
     "steamAppId": 5019180,
     "site": "https://store.steampowered.com/app/5019180/?l=koreana",
     "summary": "손그림 2D 애니메이션 연출이 특징인 턴제 수집형 RPG. 2026년 10월 Steam에도 나왔다.",
-    "featured": false
+    "featured": false,
+    "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5019180/6dabc3f404b51e08ab22763d3df4808081baa5e0/header.jpg?t=1795595091"
   }
 ]
