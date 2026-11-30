@@ -5,6 +5,8 @@ import steamSrc from '../../api/steam.js?raw';
 import trainSrc from '../../scripts/train.mjs?raw';
 import cardsSrc from '../components/Cards.jsx?raw';
 import layoutSrc from '../components/Layout.jsx?raw';
+import searchBoxSrc from '../components/SearchBox.jsx?raw';
+import shelfSrc from '../components/Shelf.jsx?raw';
 import tabsSrc from '../components/Tabs.jsx?raw';
 import apiSrc from '../lib/api.js?raw';
 import { LABELS, modelInfo } from '../lib/classify';
@@ -17,11 +19,12 @@ import { snippet } from '../lib/snippet';
 import useAsyncSrc from '../lib/useAsync.js?raw';
 import storedSrc from '../lib/useStoredState.js?raw';
 import { usePageTitle } from '../lib/usePageTitle';
-import dealsSrc from './Deals.jsx?raw';
+import themeSrc from '../lib/useTheme.js?raw';
 import { CHECKLIST, NA, NO, OK } from './docs/checklist';
 import { DataFlow, UserFlow } from './docs/Flowchart';
 import gamesPageSrc from './Games.jsx?raw';
-import homeSrc from './Home.jsx?raw';
+import storeSrc from './Store.jsx?raw';
+import '../styles/docs.css';
 
 // 기능별 함수 설명. 코드는 실제 소스 파일에서 잘라 와서 항상 최신이다.
 const FUNCTIONS = [
@@ -42,7 +45,7 @@ const FUNCTIONS = [
         file: 'api/_lib/upstream.js',
         code: snippet(upstreamSrc, 'export async function getFeatured'),
         role: 'Steam 한국 상점의 특별 할인, 신작, 최고 판매 목록을 받는다.',
-        when: '홈과 신작·인기 페이지가 /api/steam?type=featured를 요청할 때.',
+        when: '홈의 "지금 할인"과 상점 페이지의 신작·최고 판매 탭이 /api/steam?type=featured를 요청할 때.',
         how: 'cc=kr(원화), l=koreana(한국어)로 featuredcategories를 부르고, 필요한 세 목록만 골라 이름을 바꾼다. 목록이 없으면 빈 배열로 채운다.',
         result: '{ specials, newReleases, topSellers } 객체.',
       },
@@ -51,7 +54,7 @@ const FUNCTIONS = [
         file: 'api/_lib/upstream.js',
         code: snippet(upstreamSrc, 'export async function getNews'),
         role: '추천 게임들이 Steam에 올린 공식 공지를 한 번에 모아 최신순으로 정리한다.',
-        when: '소식 페이지의 "추천 게임 공지" 탭과 게임 상세 페이지가 공지를 요청할 때.',
+        when: '소식 페이지의 "게임 공지" 탭과 게임 상세 페이지가 공지를 요청할 때.',
         how: '게임마다 Steam 이벤트 목록을 동시에 부른다(Promise.allSettled). lang_list=4_0으로 한국어 공지가 있으면 한국어를, 없으면 영어를 받는다. 핫픽스·점검 연장 같은 짧은 알림(isMinorNotice)은 빼고 게임마다 count개만 남긴다. 목록에는 본문 앞 800자만, 공지 상세(full)에는 본문 전체를 보낸다. 한 게임이 실패해도 나머지 공지는 살린다.',
         result: '날짜가 최신인 것부터 정렬한 공지 배열. 영어 공지에는 korean: false가 붙어 화면에 "영문" 표시가 나온다.',
       },
@@ -69,7 +72,7 @@ const FUNCTIONS = [
         file: 'api/_lib/upstream.js',
         code: snippet(upstreamSrc, 'export async function getDeals'),
         role: 'Steam 한국 상점에서 할인 중인 게임을 검색한다.',
-        when: '할인 페이지가 /api/deals?sort=&upper=&title=&page= 를 요청할 때.',
+        when: '상점 페이지의 할인 탭이 /api/deals?sort=&upper=&title=&page= 를 요청할 때.',
         how: 'Steam 검색(specials=1, cc=kr)에 검색어(term), 정렬(sort_by), 최대 가격(maxprice), 시작 위치(start)를 넣어 부른다. 답이 HTML 조각이라 parseDealRow가 줄마다 appid·제목·가격·할인율·평가를 뽑는다.',
         result: '{ totalPages, deals: [{ id, title, salePrice, normalPrice, savings, rating, ratingPercent, released, thumb }] }. 가격은 원화(× 100).',
       },
@@ -134,7 +137,7 @@ const FUNCTIONS = [
         code: snippet(gamesSrc, 'export function filterGames'),
         role: '추천 게임 목록을 검색어·플랫폼·장르·출시 여부로 거르고 정렬한다.',
         when: '게임 페이지에서 검색 칸에 글자를 치거나 필터·정렬을 바꿀 때마다.',
-        how: '한글 제목, 영어 제목, 개발사를 합친 글에 검색어가 들어 있는지 본다. 출시 예정 게임(upcoming)은 출시 여부 필터로 따로 고를 수 있다. 정렬은 출시 연월(releaseKey, 연도만 있으면 그해 맨 뒤) 글자 비교나 한국어 이름순(localeCompare)으로 한다.',
+        how: '한글 제목, 영어 제목, 줄임말(aliases), 개발사를 합친 글(searchText)에 검색어가 들어 있는지 본다. 출시 예정 게임(upcoming)은 출시 여부 필터로 따로 고를 수 있다. 정렬은 출시 연월(releaseKey, 연도만 있으면 그해 맨 뒤) 글자 비교나 한국어 이름순(localeCompare)으로 한다.',
         result: '조건에 맞는 게임 배열. 개수는 "n개 게임"으로 함께 보여 준다.',
       },
       {
@@ -169,7 +172,7 @@ const FUNCTIONS = [
         file: 'src/components/Cards.jsx',
         code: snippet(cardsSrc, 'export function Price'),
         role: '정가, 할인율, 할인가를 한 묶음으로 그리는 컴포넌트.',
-        when: '게임 카드, Steam 카드, 게임 상세의 가격 칸.',
+        when: '게임 카드, Steam 카드, 할인 목록, 게임 상세의 가격 칸.',
         how: 'Steam의 두 가지 가격 형식(initial/final, original_price/final_price)을 모두 받는다. 할인 중일 때만 "-50%"와 지운 정가를 함께 보여 준다.',
         result: '가격 표시 span. 지운 정가는 화면 낭독기에 "정가 …원"으로 읽힌다.',
       },
@@ -179,28 +182,55 @@ const FUNCTIONS = [
     group: '사용자 조작',
     items: [
       {
-        name: 'Hero의 자동 넘김',
-        file: 'src/pages/Home.jsx',
-        code: snippet(homeSrc, 'useEffect(() => {\n    if (paused'),
-        role: '홈 배너의 Steam 최고 판매 게임을 6초마다 다음 게임으로 넘긴다.',
-        when: '홈이 열려 있는 동안. paused나 hovered 값이 바뀔 때 다시 설정된다.',
-        how: '멈춤 버튼이나 화살표를 눌렀거나 마우스가 배너 위에 있으면 타이머를 만들지 않는다. 값이 바뀌면 이전 타이머를 지운다(clearInterval).',
-        result: 'index가 바뀌어 배너의 게임 이름·이미지·가격이 바뀐다.',
+        name: 'searchGames(query, limit)',
+        file: 'src/lib/games.js',
+        code: snippet(gamesSrc, 'export function searchGames'),
+        role: '머리글의 "게임 찾기"에 친 글자로 추천 게임을 찾는다.',
+        when: '검색 칸에 글자를 칠 때마다.',
+        how: '한글 제목, 영어 제목, 줄임말(롤, 피온 등), 개발사에 검색어가 들어 있는 게임을 고르고, 이름이 검색어로 시작하는 게임을 앞에 둔다. 6개까지만 돌려준다.',
+        result: '게임 배열. 검색 칸 아래 목록에 이름과 장르로 보여 준다.',
       },
       {
-        name: 'Hero의 끌어서 넘기기',
-        file: 'src/pages/Home.jsx',
-        code: snippet(homeSrc, 'const onPointerUp ='),
-        role: '배너를 마우스나 손가락으로 좌우로 끌어 이전·다음 게임으로 넘긴다.',
-        when: '배너 위에서 누르고(pointerdown) 뗄 때(pointerup).',
-        how: '누른 곳과 뗀 곳의 가로 거리가 50px 이상이면 왼쪽으로 끌었을 때 다음, 오른쪽이면 이전 게임으로 넘긴다. 끈 직후에 따라오는 클릭은 막아 링크가 열리지 않게 한다. 같은 일을 하는 ‹ › 버튼도 있다.',
-        result: '배너가 넘어가고 자동 넘김이 멈춘다.',
+        name: 'SearchBox의 onKeyDown(e)',
+        file: 'src/components/SearchBox.jsx',
+        code: snippet(searchBoxSrc, 'const onKeyDown ='),
+        role: '검색 목록을 키보드로 오간다.',
+        when: '검색 칸에 초점이 있을 때 키를 누르면.',
+        how: '아래·위 방향키로 고른 줄(active)을 옮기고 끝에서는 반대쪽 끝으로 넘어간다. Esc는 목록을 닫는다. 초점은 검색 칸에 그대로 두고 aria-activedescendant로 고른 줄을 알린다.',
+        result: '고른 줄이 라임색 면으로 바뀐다. Enter를 누르면 onSubmit이 그 게임 페이지로 보낸다.',
+      },
+      {
+        name: 'SearchBox의 onSubmit(e)',
+        file: 'src/components/SearchBox.jsx',
+        code: snippet(searchBoxSrc, 'const onSubmit ='),
+        role: '검색 칸에서 Enter를 눌렀을 때 갈 곳을 정한다.',
+        when: '검색 칸에서 Enter를 누르거나 휴대폰 자판의 검색 키를 누를 때.',
+        how: '목록에서 고른 게임이 있으면 그 게임 상세로, 없으면 친 글자를 ?q=에 담아 게임 목록으로 간다. 빈 칸이면 아무 일도 하지 않는다.',
+        result: '페이지가 바뀌면 검색 칸이 비워지고 목록이 닫힌다.',
+      },
+      {
+        name: 'Shelf의 scrollByPage(direction)',
+        file: 'src/components/Shelf.jsx',
+        code: snippet(shelfSrc, 'const scrollByPage ='),
+        role: '홈의 인기 게임처럼 옆으로 긴 줄을 ‹ › 버튼으로 넘긴다.',
+        when: '줄 양쪽의 이전·다음 버튼을 누를 때. 휴대폰에서는 손가락으로 밀어 넘긴다.',
+        how: '보이는 너비의 80%만큼 scrollBy로 옮긴다. 움직임은 CSS(scroll-behavior)가 맡고, 움직임 줄이기를 켠 사용자에게는 바로 옮긴다.',
+        result: '다음 카드들이 보인다. 줄의 처음과 끝에서는 그쪽 버튼이 꺼진다(update).',
+      },
+      {
+        name: 'useTheme()의 toggleTheme()',
+        file: 'src/lib/useTheme.js',
+        code: snippet(themeSrc, 'const toggleTheme ='),
+        role: '밝은 테마와 어두운 테마를 바꾼다.',
+        when: '머리글의 테마 버튼을 누를 때.',
+        how: '지금 테마의 반대를 고르고 브라우저(localStorage)에 저장한다. html의 data-theme 값이 바뀌면 CSS 색 변수가 한꺼번에 바뀐다. 고른 적이 없으면 기기 설정(prefers-color-scheme)을 따른다.',
+        result: '화면 색이 바뀌고 다음 방문에도 유지된다.',
       },
       {
         name: 'search(e)',
-        file: 'src/pages/Deals.jsx',
-        code: snippet(dealsSrc, 'const search ='),
-        role: '할인 페이지에서 게임 이름으로 검색한다.',
+        file: 'src/pages/Store.jsx',
+        code: snippet(storeSrc, 'const search ='),
+        role: '상점 페이지의 할인 탭에서 게임 이름으로 검색한다.',
         when: '검색 칸에서 Enter를 누르거나 "검색" 버튼을 누를 때.',
         how: '폼의 기본 동작(새로고침)을 막고, 입력한 글자를 title에 넣고 첫 페이지로 돌아간다. 글자를 칠 때마다 요청하지 않도록 keyword와 title을 나눴다.',
         result: 'title이 바뀌면 useAsync가 /api/deals를 다시 불러 목록이 바뀐다.',
@@ -209,7 +239,7 @@ const FUNCTIONS = [
         name: 'Tabs의 onKeyDown(e)',
         file: 'src/components/Tabs.jsx',
         code: snippet(tabsSrc, 'const onKeyDown ='),
-        role: '소식·신작·인기 페이지가 함께 쓰는 탭을 키보드 좌우 방향키로 옮긴다.',
+        role: '상점·소식 페이지가 함께 쓰는 탭을 키보드 좌우 방향키로 옮긴다.',
         when: '탭 버튼에 초점이 있을 때 키를 누르면.',
         how: '오른쪽이면 다음, 왼쪽이면 이전 탭을 고르고(끝에서는 반대쪽 끝으로) 그 탭에 초점을 옮긴다.',
         result: '선택한 탭의 목록이 보이고, 화면 낭독기는 aria-selected로 선택 상태를 읽는다.',
@@ -218,7 +248,7 @@ const FUNCTIONS = [
         name: 'Layout의 페이지 이동 처리',
         file: 'src/components/Layout.jsx',
         code: snippet(layoutSrc, 'useEffect(() => {\n    window.scrollTo'),
-        role: '메뉴로 페이지를 옮겼을 때 화면과 초점을 정리한다.',
+        role: '메뉴나 검색으로 페이지를 옮겼을 때 화면과 초점을 정리한다.',
         when: '주소의 경로(pathname)가 바뀔 때마다. 처음 열 때는 초점을 옮기지 않는다.',
         how: '맨 위로 스크롤하고, 본문(main)에 초점을 준다.',
         result: '키보드 사용자가 메뉴를 다시 지나가지 않고 바로 새 페이지 내용을 읽을 수 있다.',
@@ -417,7 +447,7 @@ function ModelDocs() {
       </p>
       <h3>Gemini가 하는 일</h3>
       <ul>
-        <li>소식 페이지 맨 위의 오늘의 게임 이슈 3줄</li>
+        <li>홈 맨 위의 오늘의 이슈 3줄</li>
         <li>기사 분류와 기사 상세의 1~3줄 요약</li>
         <li>인기 게임 Steam 공지의 1~3줄 요약 (글이 300자보다 짧은 공지는 요약하지 않음)</li>
       </ul>

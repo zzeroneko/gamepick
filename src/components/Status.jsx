@@ -1,8 +1,8 @@
 import { formatDate } from '../lib/format';
 
-export function Loading({ label = '불러오는 중', rows = 4 }) {
+export function Loading({ label = '불러오는 중', rows = 4, variant = 'cards' }) {
   return (
-    <div className="skeleton-grid" role="status" aria-live="polite">
+    <div className={`skeleton-grid skeleton-${variant}`} role="status" aria-live="polite">
       <span className="sr-only">{label}…</span>
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="skeleton" aria-hidden="true" />

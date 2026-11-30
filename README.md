@@ -6,11 +6,10 @@
 
 | 주소 | 내용 |
 | --- | --- |
-| `/` | Steam 최고 판매 배너, 인기 게임, 출시 예정 기대작, 게임 뉴스, 특별 할인 |
+| `/` | 오늘의 이슈 3줄, 인기 게임, 지금 할인, 게임 뉴스, 출시 예정 기대작 |
 | `/games` | 게임 목록 (검색, 장르·플랫폼·출시 여부 필터, 정렬) |
 | `/games/:id` | 게임 소개, 공식 사이트·상점 링크, Steam 가격·스크린샷·공지 |
-| `/deals` | 추천 게임 할인 + Steam 한국 상점 전체 할인 (검색, 정렬, 가격 필터, 원화) |
-| `/releases` | Steam 신작, 최고 판매, 출시 예정 기대작 |
+| `/store` | 할인(추천 게임 할인 + Steam 한국 상점 전체 할인: 검색, 정렬, 가격 필터, 원화), 신작, 최고 판매 탭 |
 | `/news` | 국내 게임 뉴스(분류별), 추천 게임의 Steam 공식 공지 |
 | `/news/:id` | 게임 뉴스 상세 (Gemini 짧은 요약, 게임메카 원문 앞부분, 관련 게임) |
 | `/news/notice/:appid/:gid` | Steam 공지 상세 (Gemini 짧은 요약, 영상·상점 칸) |
@@ -19,6 +18,8 @@
 ## 기술
 
 - React 19, React Router, Vite
+- 화면: 모든 페이지 머리글에 게임 찾기(이름·줄임말)와 밝은·어두운 테마 버튼. 메뉴는 좁은 화면에서 아래 탭 막대로 바뀜
+- 글꼴: Pretendard, Barlow Condensed (npm 패키지로 함께 배포)
 - Vercel Functions (`api/`): Steam·게임메카 RSS를 서버에서 대신 호출 (브라우저 CORS 문제 해결, 캐시)
 - 뉴스 분류: 기사 제목으로 직접 학습한 나이브 베이즈 모델 (`scripts/train.mjs`, 브라우저에서 실행)
 - Gemini (`/api/digest`): 하루 한 번 오늘의 게임 이슈 3줄, 기사 분류·요약, 인기 게임 공지 요약(글이 짧은 공지는 제외). 키가 없으면 이 기능만 빠지고 나머지는 그대로 동작
@@ -67,9 +68,9 @@ api/                Vercel 함수 (steam.js, deals.js, news.js, digest.js)
 data/headlines.tsv  분류 모델 학습 데이터 (분류<Tab>기사 제목)
 scripts/            snapshot.mjs, train.mjs
 src/
-  components/       Layout, 카드, 탭, Gemini 요약 상자, 로딩·오류 표시
+  components/       Layout, 게임 찾기, 옆으로 넘기는 줄, 카드, 탭, Gemini 요약 상자, 로딩·오류 표시
   pages/            페이지별 컴포넌트 (docs/: 접근성 체크리스트, 흐름도)
-  lib/              API 호출, 포맷, 게임 목록 필터, 뉴스 분류, 공지 본문 해석
+  lib/              API 호출, 포맷, 게임 검색·필터, 뉴스 분류, 공지 본문 해석, 테마
   data/             games.json, classifier.json, fallback/
-  styles/
+  styles/           tokens(색·글꼴·간격), base, layout, components, pages, docs
 ```

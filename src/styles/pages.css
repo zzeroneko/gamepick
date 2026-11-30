@@ -1,0 +1,408 @@
+/* 홈 */
+.home-cols {
+  display: grid;
+}
+
+@media (min-width: 800px) {
+  .home-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--s12);
+  }
+}
+
+/* 소식: 공지를 받을 게임 고르기 */
+.picker {
+  margin-bottom: var(--s4);
+  border-bottom: 1px solid var(--line);
+}
+
+.picker summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.picker summary::after {
+  margin-left: auto;
+  content: '고르기';
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.picker[open] summary::after {
+  content: '접기';
+}
+
+.picker .chips {
+  padding-top: var(--s2);
+}
+
+/* 상세 공통 */
+.breadcrumb {
+  margin-bottom: var(--s4);
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* 좁은 화면에서는 주요 버튼을 탭 막대 바로 위에 붙여 둔다 */
+.action-bar {
+  position: fixed;
+  right: 0;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 2px);
+  left: 0;
+  z-index: 10;
+  display: flex;
+  gap: var(--s2);
+  padding: var(--s2) var(--gutter);
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.action-bar .btn {
+  flex: 1;
+  padding: 0 var(--s3);
+}
+
+body:has(.action-bar) .site-footer {
+  padding-bottom: calc(var(--tabbar-h) + var(--tap) + var(--s8) + env(safe-area-inset-bottom));
+}
+
+/* 게임 상세 */
+.detail-media {
+  margin: 0 calc(-1 * var(--gutter));
+}
+
+.detail-media img,
+.detail-media .thumb-title {
+  width: 100%;
+  aspect-ratio: 460 / 215;
+  object-fit: cover;
+  background: var(--surface);
+}
+
+.detail-media .thumb-title {
+  display: flex;
+  height: auto;
+  border-width: 0 0 1px;
+  border-radius: 0;
+  padding: var(--gutter);
+  font-size: var(--fs-3xl);
+}
+
+.detail-text {
+  padding-top: var(--s4);
+}
+
+.en-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.detail-text h1 {
+  margin-top: var(--s1);
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+
+.detail-summary {
+  margin-top: var(--s3);
+  max-width: 60ch;
+}
+
+.info-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: var(--s6) 0 0;
+  border-top: 2px solid var(--text);
+}
+
+.info-list > div {
+  padding: var(--s3) var(--s3) var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-list dt {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+}
+
+.info-list dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.steam-price {
+  margin-bottom: var(--s4);
+}
+
+.steam-price .price {
+  font-size: var(--fs-2xl);
+}
+
+.steam-price .price del {
+  font-size: var(--fs-lg);
+}
+
+.shots {
+  display: flex;
+  gap: var(--s2);
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 3px var(--gutter);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--gutter);
+}
+
+.shots li {
+  flex: 0 0 min(78vw, 360px);
+  scroll-snap-align: start;
+}
+
+.shots a {
+  display: block;
+}
+
+.shots img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.notice {
+  margin-top: var(--s8);
+  color: var(--text-dim);
+}
+
+/* 기사·공지 상세 */
+.article-detail {
+  max-width: 760px;
+}
+
+.article-head h1 {
+  margin-top: var(--s2);
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.article-hero {
+  width: 100%;
+  max-height: 420px;
+  margin-top: var(--s6);
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.article-body {
+  margin-top: var(--s6);
+  line-height: 1.75;
+}
+
+.article-body h2 {
+  margin: var(--s6) 0 var(--s2);
+  font-size: var(--fs-lg);
+  font-weight: 800;
+}
+
+.article-body p {
+  margin-bottom: var(--s3);
+}
+
+.article-body .bullet {
+  position: relative;
+  padding-left: 18px;
+}
+
+.article-body .bullet::before {
+  position: absolute;
+  left: 4px;
+  content: '•';
+}
+
+.related-games {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 var(--s4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.chip-link:hover {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.notice-img {
+  margin: var(--s3) 0;
+  border-radius: var(--radius);
+}
+
+.notice-video {
+  position: relative;
+  margin: var(--s3) 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+}
+
+.notice-video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.notice-store {
+  display: block;
+  width: 100%;
+  max-width: 646px;
+  height: 190px;
+  margin: var(--s2) 0;
+  border: 0;
+}
+
+/* 게임메카 페이지 머리 높이만큼 iframe을 위로 올려 가리고, 기사 앞부분 높이에서 자른다.
+   높이는 짧은 기사(760px 폭에서 본문 끝이 약 1330px)에서도 댓글이 나오지 않게 잡았다 */
+.article-frame {
+  --frame-crop: 164px;
+  position: relative;
+  height: 1100px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.article-frame iframe {
+  display: block;
+  width: 100%;
+  height: calc(100% + var(--frame-crop));
+  margin-top: calc(-1 * var(--frame-crop));
+  border: 0;
+}
+
+/* 잘린 아래쪽을 흐리게 덮고 이어 읽기 버튼을 둔다 */
+.article-frame-more {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 180px;
+  padding-bottom: var(--s6);
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), #fff 70%);
+}
+
+@media (max-width: 640px) {
+  .article-frame {
+    height: 900px;
+  }
+}
+
+.not-found {
+  display: grid;
+  justify-items: start;
+  gap: var(--s3);
+  padding: var(--s12) 0;
+}
+
+.not-found h1 {
+  font-size: var(--fs-2xl);
+  font-weight: 800;
+}
+
+.not-found p {
+  color: var(--text-dim);
+}
+
+@media (min-width: 800px) {
+  .action-bar {
+    position: static;
+    margin-top: var(--s6);
+    padding: 0;
+    border: 0;
+  }
+
+  .action-bar .btn {
+    flex: none;
+    padding: 0 var(--s6);
+  }
+
+  body:has(.action-bar) .site-footer {
+    padding-bottom: var(--s6);
+  }
+
+  .detail-head {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: end;
+    gap: var(--s8);
+  }
+
+  .detail-media {
+    margin: 0;
+  }
+
+  .detail-media img,
+  .detail-media .thumb-title {
+    border-width: 1px;
+    border-radius: var(--radius);
+  }
+
+  .detail-text {
+    padding: 0;
+  }
+
+  .detail-text h1 {
+    font-size: var(--fs-3xl);
+    line-height: 1.1;
+  }
+
+  .info-list {
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: var(--s8);
+  }
+
+  .shots {
+    margin: 0;
+    padding: 3px 0;
+    scroll-padding-inline: 0;
+  }
+
+  .article-head h1 {
+    font-size: var(--fs-2xl);
+  }
+}

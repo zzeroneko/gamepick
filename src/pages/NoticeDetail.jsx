@@ -91,9 +91,11 @@ export default function NoticeDetail() {
           {item.korean === false && <span className="tag tag-lang">영문</span>}
         </p>
         <h1 lang={item.korean === false ? 'en' : undefined}>{item.title}</h1>
-        <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
-          Steam에서 원문 보기<span className="sr-only">(새 창)</span>
-        </a>
+        <div className="action-bar">
+          <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
+            Steam에서 원문 보기<span className="sr-only">(새 창)</span>
+          </a>
+        </div>
       </header>
 
       {needsSummary && <SummaryBox lines={digest.result?.notices?.[item.id]} />}

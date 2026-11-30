@@ -1,7 +1,10 @@
 import { useState } from 'react';
-import { DealRow, GameCard, SectionHead } from '../components/Cards';
+import { useSearchParams } from 'react-router';
+import { DealRow, GameCard, SectionHead, SteamCard } from '../components/Cards';
+import Shelf from '../components/Shelf';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
-import { fetchDeals, fetchPrices } from '../lib/api';
+import Tabs from '../components/Tabs';
+import { fetchDeals, fetchFeatured, fetchPrices } from '../lib/api';
 import { allGames, steamIds } from '../lib/games';
 import { useAsync } from '../lib/useAsync';
 import { useImages } from '../lib/useImages';
@@ -21,8 +24,7 @@ const PRICE_LIMITS = [
   { value: '20000', label: '2만 원 이하' },
 ];
 
-export default function Deals() {
-  usePageTitle('할인');
+function Deals() {
   const [sort, setSort] = useState('relevance');
   const [upper, setUpper] = useState('');
   const [title, setTitle] = useState('');
@@ -46,31 +48,21 @@ export default function Deals() {
 
   return (
     <>
-      <div className="page-head">
-        <h1>할인</h1>
-        <p>지금 Steam 한국 상점에서 할인 중인 게임</p>
-      </div>
-
-      <section className="section">
-        <SectionHead title="추천 게임 중 할인" />
-        {picked.loading && <Loading rows={4} />}
-        {picked.error && <ErrorBox onRetry={picked.reload} />}
-        {picked.result &&
-          (pickedOnSale.length === 0 ? (
-            <Empty>지금은 할인 중인 추천 게임이 없습니다.</Empty>
-          ) : (
-            <div className="grid grid-games">
-              {pickedOnSale.map((g) => (
-                <GameCard
-                  key={g.id}
-                  game={g}
-                  price={picked.result.data[g.steamAppId]}
-                  image={images[g.steamAppId]}
-                />
-              ))}
-            </div>
-          ))}
-      </section>
+      {pickedOnSale.length > 0 && (
+        <section className="section">
+          <SectionHead title="추천 게임 중 할인" />
+          <Shelf label="추천 게임 중 할인">
+            {pickedOnSale.map((g) => (
+              <GameCard
+                key={g.id}
+                game={g}
+                price={picked.result.data[g.steamAppId]}
+                image={images[g.steamAppId]}
+              />
+            ))}
+          </Shelf>
+        </section>
+      )}
 
       <section className="section" aria-labelledby="all-deals">
         <div className="section-head">
@@ -122,10 +114,11 @@ export default function Deals() {
           </div>
         </form>
 
-        {deals.loading && <Loading rows={5} />}
+        {deals.loading && !deals.result && <Loading rows={6} variant="rows" />}
         {deals.error && <ErrorBox onRetry={deals.reload} />}
         {deals.result && (
-          <>
+          // 다음 목록을 받는 동안에는 지금 목록을 흐리게 둔다
+          <div className={deals.loading ? 'is-busy' : undefined} aria-busy={deals.loading}>
             {deals.result.offline && <OfflineNote savedAt={deals.result.savedAt} />}
             {deals.result.data.deals.length === 0 ? (
               <Empty>조건에 맞는 할인이 없습니다.</Empty>
@@ -152,9 +145,57 @@ export default function Deals() {
                 다음
               </button>
             </nav>
-          </>
+          </div>
         )}
       </section>
+    </>
+  );
+}
+
+function SteamList({ tab }) {
+  const featured = useAsync(fetchFeatured, []);
+  if (featured.loading) return <Loading rows={8} />;
+  if (featured.error) return <ErrorBox onRetry={featured.reload} />;
+  const items = featured.result.data[tab] ?? [];
+  return (
+    <>
+      {featured.result.offline && <OfflineNote savedAt={featured.result.savedAt} />}
+      {items.length === 0 ? (
+        <Empty>표시할 게임이 없습니다.</Empty>
+      ) : (
+        <div className="grid">
+          {items.map((item, i) => (
+            <SteamCard key={item.id} item={item} rank={tab === 'topSellers' ? i + 1 : undefined} />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+const TABS = [
+  { key: 'deals', label: '할인' },
+  { key: 'newReleases', label: '신작' },
+  { key: 'topSellers', label: '최고 판매' },
+];
+
+export default function Store() {
+  usePageTitle('상점');
+  // 탭을 주소(?tab=)에 담아 새로고침하거나 링크를 보내도 같은 탭이 열리게 한다
+  const [params, setParams] = useSearchParams();
+  const tab = TABS.some((t) => t.key === params.get('tab')) ? params.get('tab') : 'deals';
+  const setTab = (next) => setParams(next === 'deals' ? {} : { tab: next }, { replace: true });
+
+  return (
+    <>
+      <div className="page-head">
+        <h1>상점</h1>
+        <p>Steam 한국 상점 기준</p>
+      </div>
+
+      <Tabs tabs={TABS} value={tab} onChange={setTab} label="목록 종류" id="store">
+        {tab === 'deals' ? <Deals /> : <SteamList tab={tab} />}
+      </Tabs>
     </>
   );
 }

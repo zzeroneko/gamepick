@@ -1,6 +1,5 @@
 import { useSearchParams } from 'react-router';
 import { ArticleCard, NewsCard } from '../components/Cards';
-import { IssueBox } from '../components/Digest';
 import Tabs from '../components/Tabs';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchDigest, fetchGameNews, fetchNews } from '../lib/api';
@@ -25,9 +24,7 @@ function GameNews() {
 
   return (
     <>
-      <IssueBox digest={digest.result} />
-
-      <fieldset className="chips chips-wrap">
+      <fieldset className="chips chips-scroll">
         <legend className="sr-only">뉴스 분류</legend>
         {['', ...KINDS].map((k) => (
           <label key={k || 'all'} className="chip">
@@ -78,19 +75,22 @@ function Announcements() {
 
   return (
     <>
-      <fieldset className="chips chips-wrap">
-        <legend>공지를 받을 게임</legend>
-        {steamGames.map((g) => (
-          <label key={g.id} className="chip">
-            <input
-              type="checkbox"
-              checked={picked.includes(g.steamAppId)}
-              onChange={() => toggle(g.steamAppId)}
-            />
-            <span>{g.title}</span>
-          </label>
-        ))}
-      </fieldset>
+      <details className="picker">
+        <summary>공지를 받을 게임 {ids.length}개</summary>
+        <fieldset className="chips">
+          <legend className="sr-only">공지를 받을 게임</legend>
+          {steamGames.map((g) => (
+            <label key={g.id} className="chip">
+              <input
+                type="checkbox"
+                checked={picked.includes(g.steamAppId)}
+                onChange={() => toggle(g.steamAppId)}
+              />
+              <span>{g.title}</span>
+            </label>
+          ))}
+        </fieldset>
+      </details>
 
       {ids.length === 0 && <Empty>공지를 받을 게임을 하나 이상 골라 주세요.</Empty>}
       {news.loading && <Loading rows={4} />}
@@ -119,7 +119,7 @@ function Announcements() {
 
 const TABS = [
   { key: 'news', label: '게임 뉴스' },
-  { key: 'notice', label: '추천 게임 공지' },
+  { key: 'notice', label: '게임 공지' },
 ];
 
 export default function News() {
@@ -133,7 +133,7 @@ export default function News() {
     <>
       <div className="page-head">
         <h1>소식</h1>
-        <p>국내 게임 뉴스와 추천 게임의 공식 공지</p>
+        <p>국내 게임 뉴스와 게임사 공식 공지</p>
       </div>
 
       <Tabs tabs={TABS} value={tab} onChange={setTab} label="소식 종류" id="news">

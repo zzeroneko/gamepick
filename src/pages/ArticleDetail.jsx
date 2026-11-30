@@ -51,9 +51,11 @@ export default function ArticleDetail() {
           {item.source} · <time dateTime={new Date(item.date * 1000).toISOString()}>{formatDate(item.date)}</time>
         </p>
         <h1>{item.title}</h1>
-        <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
-          원문 기사 보기<span className="sr-only">({item.source}, 새 창)</span>
-        </a>
+        <div className="action-bar">
+          <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
+            원문 기사 보기<span className="sr-only">({item.source}, 새 창)</span>
+          </a>
+        </div>
       </header>
 
       {item.image && (

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { NewsCard, Price } from '../components/Cards';
 import { Empty, ErrorBox, Loading } from '../components/Status';
@@ -9,7 +10,7 @@ import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 import NotFound from './NotFound';
 
-// Steam 가격·스크린샷
+// Steam 가격·스크린샷·공지
 function SteamInfo({ appid }) {
   const app = useAsync(() => fetchApp(appid), [appid]);
   const news = useAsync(() => fetchNews([appid], 5), [appid]);
@@ -21,15 +22,11 @@ function SteamInfo({ appid }) {
         {app.loading && <Loading rows={2} />}
         {app.error && <ErrorBox onRetry={app.reload} message="Steam 정보를 불러오지 못했습니다." />}
         {app.result && (
-          <div className="steam-info">
-            <dl className="info-list">
-              <div>
-                <dt>가격</dt>
-                <dd>
-                  <Price price={app.result.data.price} isFree={app.result.data.isFree} />
-                </dd>
-              </div>
-            </dl>
+          <>
+            <p className="steam-price">
+              <span className="sr-only">가격 </span>
+              <Price price={app.result.data.price} isFree={app.result.data.isFree} />
+            </p>
             {app.result.data.screenshots.length > 0 && (
               <ul className="shots">
                 {app.result.data.screenshots.map((s, i) => (
@@ -41,10 +38,7 @@ function SteamInfo({ appid }) {
                 ))}
               </ul>
             )}
-            <a className="btn" href={steamStore(appid)} target="_blank" rel="noreferrer">
-              Steam 상점에서 보기<span className="sr-only">(새 창)</span>
-            </a>
-          </div>
+          </>
         )}
       </section>
 
@@ -78,8 +72,10 @@ export default function GameDetail() {
   const { id } = useParams();
   const game = findGame(id);
   const images = useImages();
+  const [broken, setBroken] = useState(false);
   usePageTitle(game?.title);
   if (!game) return <NotFound />;
+  const image = images[game.steamAppId] || game.image;
 
   return (
     <article className="detail">
@@ -87,47 +83,54 @@ export default function GameDetail() {
         <Link to="/games">게임</Link> <span aria-hidden="true">›</span> <span>{game.title}</span>
       </nav>
 
-      <header className="detail-head" style={{ '--tile': game.color }}>
-        <div>
-          <h1>{game.title}</h1>
+      <header className="detail-head">
+        <div className="detail-media">
+          {image && !broken ? (
+            <img src={image} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+          ) : (
+            <span className="thumb-title" aria-hidden="true">
+              {game.titleEn}
+            </span>
+          )}
+        </div>
+        <div className="detail-text">
           <p className="en-title" lang="en">
             {game.titleEn}
           </p>
+          <h1>{game.title}</h1>
           <p className="detail-summary">{game.summary}</p>
-          <a className="btn btn-primary" href={game.site} target="_blank" rel="noreferrer">
-            {storeLabel(game.site)}
-            <span className="sr-only">(새 창)</span>
-          </a>
-        </div>
-        <div className="detail-side">
-          {(images[game.steamAppId] || game.image) && (
-            <img
-              src={images[game.steamAppId] || game.image}
-              alt=""
-              className="detail-img"
-              referrerPolicy="no-referrer"
-            />
-          )}
-          <dl className="info-list">
-            <div>
-              <dt>개발</dt>
-              <dd>{game.developer}</dd>
-            </div>
-            <div>
-              <dt>{game.upcoming ? '출시 예정' : '첫 출시'}</dt>
-              <dd>{formatMonth(game.released)}</dd>
-            </div>
-            <div>
-              <dt>장르</dt>
-              <dd>{game.genre}</dd>
-            </div>
-            <div>
-              <dt>플랫폼</dt>
-              <dd>{game.platforms.join(', ')}</dd>
-            </div>
-          </dl>
+          <div className="action-bar">
+            <a className="btn btn-primary" href={game.site} target="_blank" rel="noreferrer">
+              {storeLabel(game.site)}
+              <span className="sr-only">(새 창)</span>
+            </a>
+            {game.steamAppId && !game.site.includes('steampowered') && (
+              <a className="btn" href={steamStore(game.steamAppId)} target="_blank" rel="noreferrer">
+                Steam 상점<span className="sr-only">(새 창)</span>
+              </a>
+            )}
+          </div>
         </div>
       </header>
+
+      <dl className="info-list">
+        <div>
+          <dt>개발</dt>
+          <dd>{game.developer}</dd>
+        </div>
+        <div>
+          <dt>{game.upcoming ? '출시 예정' : '첫 출시'}</dt>
+          <dd>{formatMonth(game.released)}</dd>
+        </div>
+        <div>
+          <dt>장르</dt>
+          <dd>{game.genre}</dd>
+        </div>
+        <div>
+          <dt>플랫폼</dt>
+          <dd>{game.platforms.join(', ')}</dd>
+        </div>
+      </dl>
 
       {game.steamAppId ? (
         <SteamInfo appid={game.steamAppId} />
