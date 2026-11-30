@@ -1,4 +1,6 @@
 // Steam·CheapShark 요청을 모아 둔 곳. 브라우저에서 바로 부르면 CORS에 막혀서 서버에서 대신 받는다.
+import { cleanTitle, cut, decodeEntities, isMinorNotice, isOffTopic, squash } from './text.js';
+
 const STEAM_SITE = 'https://store.steampowered.com';
 const STEAM_STORE = `${STEAM_SITE}/api`;
 const CHEAPSHARK = 'https://www.cheapshark.com/api/1.0';
@@ -74,31 +76,36 @@ export async function getApp(appid) {
 }
 
 // 게임사가 Steam에 올린 공지. lang_list=4_0 은 한국어(4)가 있으면 한국어, 없으면 영어(0)로 받는다.
+// 핫픽스·점검 연장 같은 짧은 알림은 빼므로, 조금 넉넉하게 받아서 count개만 남긴다.
 export async function getNews(appids, count = 5) {
   const ids = toIds(appids).slice(0, 12);
   const size = Math.min(Math.max(Number(count) || 5, 1), 10);
   const results = await Promise.allSettled(
     ids.map((id) =>
       getJson(
-        `${STEAM_SITE}/events/ajaxgetadjacentpartnerevents/?appid=${id}&count_before=0&count_after=${size}&lang_list=4_0`,
+        `${STEAM_SITE}/events/ajaxgetadjacentpartnerevents/?appid=${id}&count_before=0&count_after=${size * 2}&lang_list=4_0`,
       ),
     ),
   );
   const items = [];
   results.forEach((result, i) => {
     if (result.status !== 'fulfilled') return;
+    const kept = [];
     for (const event of result.value.data?.events ?? []) {
       const body = event.announcement_body ?? {};
-      items.push({
+      const title = cleanTitle(body.headline || event.event_name || '');
+      if (!title || isMinorNotice(title)) continue;
+      kept.push({
         id: event.gid,
         appid: Number(ids[i]),
-        title: body.headline || event.event_name,
+        title,
         url: `https://store.steampowered.com/news/app/${ids[i]}/view/${event.gid}`,
-        contents: (body.body ?? '').slice(0, 600),
+        contents: decodeEntities(body.body ?? '').slice(0, 4000),
         korean: body.language === 4,
         date: body.posttime ?? event.rtime32_start_time,
       });
     }
+    items.push(...kept.slice(0, size));
   });
   return items.sort((a, b) => b.date - a.date);
 }
@@ -125,6 +132,12 @@ const tag = (xml, name) => {
   return m ? m[1].replace(/^<!\[CDATA\[|\]\]>$/g, '').trim() : '';
 };
 
+// 사진 설명 "▲ 게임 화면 (사진: 게임사)" 은 요약에서 뺀다
+const PHOTO_CAPTION = /▲[^)]*\)/g;
+
+// 게임메카 기사 주소의 번호 (예: view.php?gid=1712345 → 1712345)
+const articleId = (link) => link.match(/gid=(\d+)/)?.[1] ?? link.match(/(\d{5,})/)?.[1] ?? '';
+
 export async function getGameNews(count = 20) {
   const res = await fetch(GAME_NEWS_RSS, {
     headers: { 'User-Agent': 'GamePick/1.0' },
@@ -133,25 +146,51 @@ export async function getGameNews(count = 20) {
   if (!res.ok) throw new Error(`upstream ${res.status}`);
   const xml = await res.text();
   const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
-  return items.slice(0, Math.min(Number(count) || 20, 30)).map((item) => {
-    const link = tag(item, 'link');
-    return {
-      id: link,
-      title: tag(item, 'title'),
+  const list = [];
+  for (const item of items) {
+    const link = decodeEntities(tag(item, 'link'));
+    const title = cleanTitle(tag(item, 'title'));
+    const id = articleId(link);
+    if (!id || !title || isOffTopic(title)) continue;
+    const html = decodeEntities(tag(item, 'description'));
+    const text = squash(decodeEntities(html.replace(/<[^>]+>/g, ' ')).replace(PHOTO_CAPTION, ''));
+    const photos = [...html.matchAll(/<img[^>]+src=["']([^"']+)["']/gi)].map((m) => m[1]);
+    list.push({
+      id,
+      title,
       url: link,
-      image: tag(tag(item, 'image'), 'url'),
-      summary: tag(item, 'description')
-        .replace(/&lt;/g, '<')
-        .replace(/&gt;/g, '>')
-        .replace(/&quot;/g, '"')
-        .replace(/&amp;/g, '&')
-        .replace(/<[^>]+>/g, ' ')
-        .replace(/▲[^)]*\)/g, '')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .slice(0, 160),
+      image: tag(tag(item, 'image'), 'url') || photos[0] || '',
+      photos: [...new Set(photos)].slice(0, 3),
+      summary: cut(text, 160),
+      lead: cut(text, 320),
       source: tag(item, 'source') || '게임메카',
       date: Math.floor(new Date(tag(item, 'pubDate')).getTime() / 1000),
+    });
+    if (list.length >= Math.min(Number(count) || 20, 30)) break;
+  }
+  return list;
+}
+
+// 앱스토어 한국 게임 순위 (매출·무료). 구글 플레이는 공개된 순위 API가 없다.
+const CHARTS = { grossing: 'topgrossingapplications', free: 'topfreeapplications' };
+
+export async function getMobileChart(kind = 'grossing', count = 10) {
+  const feed = CHARTS[kind] ?? CHARTS.grossing;
+  const size = Math.min(Math.max(Number(count) || 10, 1), 25);
+  const { data } = await getJson(`https://itunes.apple.com/kr/rss/${feed}/limit=${size}/genre=6014/json`);
+  return (data?.feed?.entry ?? []).map((entry, i) => {
+    const icons = entry['im:image'] ?? [];
+    const icon = icons[icons.length - 1]?.label ?? '';
+    const link = [entry.link].flat()[0];
+    return {
+      rank: i + 1,
+      id: entry.id?.attributes?.['im:id'],
+      name: decodeEntities(entry['im:name']?.label ?? ''),
+      developer: decodeEntities(entry['im:artist']?.label ?? ''),
+      genre: entry.category?.attributes?.label ?? '',
+      // 100px 아이콘 주소의 크기 부분을 바꾸면 더 큰 그림을 준다
+      icon: icon.replace(/\/\d+x\d+bb\./, '/200x200bb.'),
+      url: link?.attributes?.href ?? entry.id?.label ?? '',
     };
   });
 }

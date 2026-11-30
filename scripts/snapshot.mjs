@@ -6,6 +6,7 @@ import {
   getFeatured,
   getGameNews,
   getImages,
+  getMobileChart,
   getNews,
   getPrices,
 } from '../api/_lib/upstream.js';
@@ -31,4 +32,8 @@ await save('prices', () => getPrices(ids.join(',')));
 await save('news', () => getNews(ids.join(','), 4));
 await save('images', () => getImages(ids.join(',')));
 await save('gamenews', () => getGameNews(20));
+await save('mobile', async () => ({
+  grossing: await getMobileChart('grossing', 10),
+  free: await getMobileChart('free', 10),
+}));
 await save('deals', () => getDeals(new URLSearchParams({ pageSize: '60' })));

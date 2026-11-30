@@ -5,7 +5,11 @@
     "titleEn": "Genshin Impact",
     "developer": "HoYoverse",
     "released": "2020-09",
-    "platforms": ["PC", "모바일", "콘솔"],
+    "platforms": [
+      "PC",
+      "모바일",
+      "콘솔"
+    ],
     "genre": "오픈월드 액션 RPG",
     "steamAppId": null,
     "site": "https://genshin.hoyoverse.com/ko/",
@@ -17,9 +21,16 @@
     "id": "starrail",
     "title": "붕괴: 스타레일",
     "titleEn": "Honkai: Star Rail",
+    "aliases": [
+      "스타레일"
+    ],
     "developer": "HoYoverse",
     "released": "2023-04",
-    "platforms": ["PC", "모바일", "콘솔"],
+    "platforms": [
+      "PC",
+      "모바일",
+      "콘솔"
+    ],
     "genre": "턴제 RPG",
     "steamAppId": null,
     "site": "https://hsr.hoyoverse.com/ko-kr/",
@@ -31,9 +42,16 @@
     "id": "zzz",
     "title": "젠레스 존 제로",
     "titleEn": "Zenless Zone Zero",
+    "aliases": [
+      "젠존제"
+    ],
     "developer": "HoYoverse",
     "released": "2024-07",
-    "platforms": ["PC", "모바일", "콘솔"],
+    "platforms": [
+      "PC",
+      "모바일",
+      "콘솔"
+    ],
     "genre": "액션",
     "steamAppId": null,
     "site": "https://zenless.hoyoverse.com/ko-kr/",
@@ -45,9 +63,16 @@
     "id": "wuwa",
     "title": "명조: 워더링 웨이브",
     "titleEn": "Wuthering Waves",
+    "aliases": [
+      "명조"
+    ],
     "developer": "Kuro Games",
     "released": "2024-05",
-    "platforms": ["PC", "모바일", "콘솔"],
+    "platforms": [
+      "PC",
+      "모바일",
+      "콘솔"
+    ],
     "genre": "오픈월드 액션 RPG",
     "steamAppId": 3513350,
     "site": "https://wutheringwaves.kurogames.com/ko/",
@@ -61,7 +86,10 @@
     "titleEn": "Blue Archive",
     "developer": "NEXON Games",
     "released": "2021-11",
-    "platforms": ["PC", "모바일"],
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
     "genre": "수집형 RPG",
     "steamAppId": 3557620,
     "site": "https://bluearchive.nexon.com/",
@@ -73,9 +101,15 @@
     "id": "nikke",
     "title": "승리의 여신: 니케",
     "titleEn": "GODDESS OF VICTORY: NIKKE",
+    "aliases": [
+      "니케"
+    ],
     "developer": "SHIFT UP",
     "released": "2022-11",
-    "platforms": ["PC", "모바일"],
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
     "genre": "슈팅 RPG",
     "steamAppId": null,
     "site": "https://nikke-kr.com/",
@@ -87,9 +121,15 @@
     "id": "umamusume",
     "title": "우마무스메 프리티 더비",
     "titleEn": "Umamusume: Pretty Derby",
+    "aliases": [
+      "우마무스메"
+    ],
     "developer": "Cygames",
     "released": "2021-02",
-    "platforms": ["PC", "모바일"],
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
     "genre": "육성 시뮬레이션",
     "steamAppId": 3224770,
     "site": "https://umamusume.com/",
@@ -103,7 +143,9 @@
     "titleEn": "Arknights",
     "developer": "Hypergryph",
     "released": "2020-01",
-    "platforms": ["모바일"],
+    "platforms": [
+      "모바일"
+    ],
     "genre": "타워 디펜스",
     "steamAppId": null,
     "site": "https://www.arknights.global/",
@@ -115,9 +157,16 @@
     "id": "endfield",
     "title": "명일방주: 엔드필드",
     "titleEn": "Arknights: Endfield",
+    "aliases": [
+      "엔드필드"
+    ],
     "developer": "GRYPHLINE",
     "released": "2026-01",
-    "platforms": ["PC", "모바일", "콘솔"],
+    "platforms": [
+      "PC",
+      "모바일",
+      "콘솔"
+    ],
     "genre": "전략 RPG",
     "steamAppId": null,
     "site": "https://endfield.gryphline.com/",
@@ -129,9 +178,15 @@
     "id": "limbus",
     "title": "림버스 컴퍼니",
     "titleEn": "Limbus Company",
+    "aliases": [
+      "림버스"
+    ],
     "developer": "Project Moon",
     "released": "2023-02",
-    "platforms": ["PC", "모바일"],
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
     "genre": "턴제 RPG",
     "steamAppId": 1973530,
     "site": "https://limbuscompany.com/",
@@ -145,7 +200,10 @@
     "titleEn": "Persona 3 Reload",
     "developer": "ATLUS",
     "released": "2024-02",
-    "platforms": ["PC", "콘솔"],
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
     "genre": "턴제 RPG",
     "steamAppId": 2161700,
     "site": "https://store.steampowered.com/app/2161700/",
@@ -154,59 +212,23 @@
     "featured": false
   },
   {
-    "id": "gbfr",
-    "title": "그랑블루 판타지 리링크",
-    "titleEn": "Granblue Fantasy: Relink",
-    "developer": "Cygames",
-    "released": "2024-02",
-    "platforms": ["PC", "콘솔"],
-    "genre": "액션 RPG",
-    "steamAppId": 881020,
-    "site": "https://store.steampowered.com/app/881020/",
-    "color": "#2b8fd6",
-    "summary": "하늘에 떠 있는 섬들을 무대로 한 액션 RPG. 최대 4인 협동 퀘스트를 지원한다.",
-    "featured": false
-  },
-  {
-    "id": "snowbreak",
-    "title": "스노우브레이크: 금지구역",
-    "titleEn": "Snowbreak: Containment Zone",
-    "developer": "Amazing Seasun Games",
-    "released": "2023-07",
-    "platforms": ["PC", "모바일"],
-    "genre": "슈팅 RPG",
-    "steamAppId": 2668080,
-    "site": "https://store.steampowered.com/app/2668080/",
-    "color": "#5d7a99",
-    "summary": "정체불명의 존재 '타이탄'에 맞서는 3인칭 슈팅 RPG. 캐릭터마다 총기와 전투 방식이 다르다.",
-    "featured": false
-  },
-  {
     "id": "yumia",
     "title": "유미아의 아틀리에",
     "titleEn": "Atelier Yumia",
+    "aliases": [
+      "유미아"
+    ],
     "developer": "KOEI TECMO / Gust",
     "released": "2025-03",
-    "platforms": ["PC", "콘솔"],
+    "platforms": [
+      "PC",
+      "콘솔"
+    ],
     "genre": "액션 RPG",
     "steamAppId": 3123410,
     "site": "https://store.steampowered.com/app/3123410/",
     "color": "#c98a3e",
     "summary": "연금술이 금기가 된 세계에서 연금술사 유미아가 진실을 찾아 여행하는 RPG. 채집과 조합이 중심이다.",
-    "featured": false
-  },
-  {
-    "id": "gfl2",
-    "title": "소녀전선2: 망명",
-    "titleEn": "Girls' Frontline 2: Exilium",
-    "developer": "MICA Team",
-    "released": "2024-12",
-    "platforms": ["PC", "모바일"],
-    "genre": "턴제 전략 RPG",
-    "steamAppId": 3347400,
-    "site": "https://gf2exilium.sunborngame.com/",
-    "color": "#7a8a4a",
-    "summary": "엄폐와 지형을 활용하는 턴제 전술 전투 RPG. 소녀전선 이후의 이야기를 그린다.",
     "featured": false
   }
 ]

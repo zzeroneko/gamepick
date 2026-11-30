@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { LABELS } from '../lib/classify';
 import { cleanNewsText, formatDollar, formatWon, steamHeader, steamStore, timeAgo } from '../lib/format';
 
 export function Price({ price, isFree }) {
@@ -88,7 +89,7 @@ export function DealRow({ deal, highlight }) {
   );
 }
 
-// 게임사 공지 (Steam)
+// 게임사 공지 (Steam). 누르면 GamePick 안의 공지 페이지로 간다.
 export function NewsCard({ item, gameName }) {
   const text = cleanNewsText(item.contents);
   return (
@@ -99,37 +100,49 @@ export function NewsCard({ item, gameName }) {
         {item.korean === false && <span className="tag tag-lang">영문</span>}
       </p>
       <h3>
-        <a href={item.url} target="_blank" rel="noreferrer">
-          {item.title}
-          <span className="sr-only">(Steam 공지, 새 창)</span>
-        </a>
+        <Link to={`/news/notice/${item.appid}/${item.id}`}>{item.title}</Link>
       </h3>
       {text && <p className="news-text">{text}</p>}
     </article>
   );
 }
 
-// 게임 뉴스 기사 (썸네일 포함)
-export function ArticleCard({ item }) {
+// 게임 뉴스 기사 (썸네일 포함). category 는 분류기가 고른 분류.
+export function ArticleCard({ item, category }) {
   return (
     <article className="article-card">
-      <a href={item.url} target="_blank" rel="noreferrer" className="article-link">
-        {item.image && (
-          <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
-        )}
+      <Link to={`/news/${item.id}`} className="article-link">
+        {item.image && <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer" />}
         <div>
-          <h3>
-            {item.title}
-            <span className="sr-only">({item.source} 기사, 새 창)</span>
-          </h3>
+          <h3>{item.title}</h3>
           {item.summary && <p className="news-text">{item.summary}</p>}
           <p className="meta">
+            {category && LABELS[category] && <span className="tag">{LABELS[category]}</span>}
             {item.source} ·{' '}
             <time dateTime={new Date(item.date * 1000).toISOString()}>{timeAgo(item.date)}</time>
           </p>
         </div>
-      </a>
+      </Link>
     </article>
+  );
+}
+
+// 모바일 게임 순위 한 줄 (앱스토어)
+export function MobileRow({ app }) {
+  return (
+    <li className="mobile-row">
+      <span className="mobile-rank" aria-hidden="true">
+        {app.rank}
+      </span>
+      <img src={app.icon} alt="" loading="lazy" width="48" height="48" />
+      <div>
+        <a href={app.url} target="_blank" rel="noreferrer">
+          {app.name}
+          <span className="sr-only">(앱스토어, 새 창)</span>
+        </a>
+        <p className="meta">{app.developer}</p>
+      </div>
+    </li>
   );
 }
 

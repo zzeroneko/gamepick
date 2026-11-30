@@ -1,10 +1,15 @@
+import textSrc from '../../api/_lib/text.js?raw';
 import upstreamSrc from '../../api/_lib/upstream.js?raw';
 import steamSrc from '../../api/steam.js?raw';
+import trainSrc from '../../scripts/train.mjs?raw';
 import cardsSrc from '../components/Cards.jsx?raw';
 import layoutSrc from '../components/Layout.jsx?raw';
 import apiSrc from '../lib/api.js?raw';
+import { LABELS, modelInfo } from '../lib/classify';
 import formatSrc from '../lib/format.js?raw';
 import gamesSrc from '../lib/games.js?raw';
+import naiveBayesSrc from '../lib/naiveBayes.js?raw';
+import newsSrc from '../lib/news.js?raw';
 import { snippet } from '../lib/snippet';
 import useAsyncSrc from '../lib/useAsync.js?raw';
 import { usePageTitle } from '../lib/usePageTitle';
@@ -44,7 +49,7 @@ const FUNCTIONS = [
         code: snippet(upstreamSrc, 'export async function getNews'),
         role: '추천 게임들이 Steam에 올린 공식 공지를 한 번에 모아 최신순으로 정리한다.',
         when: '소식 페이지의 "추천 게임 공지" 탭과 게임 상세 페이지가 공지를 요청할 때.',
-        how: '게임마다 Steam 이벤트 목록을 동시에 부른다(Promise.allSettled). lang_list=4_0으로 한국어 공지가 있으면 한국어를, 없으면 영어를 받는다. 한 게임이 실패해도 나머지 공지는 살린다.',
+        how: '게임마다 Steam 이벤트 목록을 동시에 부른다(Promise.allSettled). lang_list=4_0으로 한국어 공지가 있으면 한국어를, 없으면 영어를 받는다. 핫픽스·점검 연장 같은 짧은 알림(isMinorNotice)은 빼고 게임마다 count개만 남긴다. 한 게임이 실패해도 나머지 공지는 살린다.',
         result: '날짜가 최신인 것부터 정렬한 공지 배열. 영어 공지에는 korean: false가 붙어 화면에 "영문" 표시가 나온다.',
       },
       {
@@ -53,8 +58,26 @@ const FUNCTIONS = [
         code: snippet(upstreamSrc, 'export async function getGameNews'),
         role: '국내 게임 뉴스 사이트(게임메카)의 RSS를 읽어 기사 목록으로 바꾼다.',
         when: '홈의 "게임 뉴스"와 소식 페이지의 "게임 뉴스" 탭이 /api/news를 요청할 때.',
-        how: 'RSS(XML) 글에서 정규식으로 item마다 제목, 링크, 썸네일, 날짜를 꺼낸다. 본문은 태그와 사진 설명(▲ …)을 지우고 160자까지만 남긴다.',
-        result: '{ title, url, image, summary, source, date } 배열.',
+        how: 'RSS(XML) 글에서 정규식으로 item마다 제목, 링크, 썸네일, 날짜를 꺼낸다. 제목의 &amp;#039; 같은 문자는 decodeEntities로 풀고, 실적·채용·굿즈 같은 기사(isOffTopic)는 뺀다. 본문은 태그와 사진 설명(▲ …)을 지운 뒤 문장 끝에서 잘라 카드용 요약(160자)과 상세 페이지용 앞부분(320자)을 만든다.',
+        result: '{ id, title, url, image, photos, summary, lead, source, date } 배열. id는 기사 번호라 /news/기사번호 주소로 상세 페이지를 연다.',
+      },
+      {
+        name: 'decodeEntities(text)',
+        file: 'api/_lib/text.js',
+        code: snippet(textSrc, 'export function decodeEntities'),
+        role: '&amp;, &#039; 같은 HTML 문자 표기를 원래 글자로 되돌린다.',
+        when: 'getGameNews, getNews, getMobileChart가 제목과 본문을 정리할 때.',
+        how: 'RSS 제목은 "&amp;#039;"처럼 두 번 감싸여 오는 경우가 있어, 글이 더 바뀌지 않을 때까지(최대 3번) 되풀이해 푼다. 숫자 표기(&#39;, &#x27;)와 이름 표기(&amp;, &quot;)를 모두 처리한다.',
+        result: "'키마' 처럼 사람이 읽는 글자.",
+      },
+      {
+        name: 'getMobileChart(kind, count)',
+        file: 'api/_lib/upstream.js',
+        code: snippet(upstreamSrc, 'export async function getMobileChart'),
+        role: '앱스토어 한국 게임 매출·무료 순위를 받는다.',
+        when: '홈의 "모바일 인기 게임"이 /api/mobile?chart=grossing|free 를 요청할 때.',
+        how: '애플이 공개한 순위 RSS(JSON)를 부르고, 항목마다 이름, 개발사, 아이콘, 앱스토어 주소를 꺼낸다. 아이콘 주소의 크기 부분을 200x200으로 바꿔 선명한 그림을 받는다. 구글 플레이는 공개된 순위 API가 없어 쓰지 않았다.',
+        result: '{ rank, id, name, developer, genre, icon, url } 배열.',
       },
       {
         name: 'GET(request)',
@@ -62,7 +85,7 @@ const FUNCTIONS = [
         code: snippet(steamSrc, 'export async function GET'),
         role: 'Vercel 서버 함수의 입구. 브라우저 요청을 받아 알맞은 함수로 넘긴다.',
         when: '브라우저가 /api/steam?type=... 주소를 부를 때.',
-        how: 'type 값에 따라 getFeatured·getPrices·getApp·getNews 중 하나를 고른다. 성공하면 Vercel이 10분~1시간 동안 결과를 저장하도록 Cache-Control을 붙이고, 실패하면 502를 돌려준다.',
+        how: 'type 값에 따라 getFeatured·getPrices·getImages·getApp·getNews 중 하나를 고른다. 성공하면 Vercel이 10분~1시간 동안 결과를 저장하도록 Cache-Control을 붙이고, 실패하면 502를 돌려준다.',
         result: 'JSON 응답. 같은 요청이 다시 오면 외부 API를 부르지 않고 저장된 응답이 나간다.',
       },
     ],
@@ -125,7 +148,7 @@ const FUNCTIONS = [
         file: 'src/lib/format.js',
         code: snippet(formatSrc, 'export function cleanNewsText'),
         role: 'Steam 공지 본문에서 꾸밈 기호를 지워 읽을 수 있는 글로 만든다.',
-        when: '소식 카드(NewsCard)를 그릴 때.',
+        when: '소식 카드(NewsCard)를 그릴 때와 newsParagraphs가 문단을 정리할 때.',
         how: '정규식으로 이미지 자리표시자({STEAM_CLAN_IMAGE}), [b] 같은 BBCode, HTML 태그, 주소를 지우고 &amp; 같은 문자를 되돌린 뒤 공백을 하나로 줄인다.',
         result: '두 줄까지만 보이는 요약 글.',
       },
@@ -178,6 +201,56 @@ const FUNCTIONS = [
         when: '주소의 경로(pathname)가 바뀔 때마다. 처음 열 때는 초점을 옮기지 않는다.',
         how: '맨 위로 스크롤하고, 본문(main)에 초점을 준다.',
         result: '키보드 사용자가 메뉴를 다시 지나가지 않고 바로 새 페이지 내용을 읽을 수 있다.',
+      },
+    ],
+  },
+  {
+    group: '뉴스 분류 모델',
+    items: [
+      {
+        name: 'features(title)',
+        file: 'src/lib/naiveBayes.js',
+        code: snippet(naiveBayesSrc, 'export function features'),
+        role: '기사 제목을 모델이 셀 수 있는 조각(특징)으로 나눈다.',
+        when: '학습할 때(scripts/train.mjs)와 화면에서 분류할 때(predict) 똑같이 쓴다.',
+        how: '대괄호 머리말([지스타 26] 등)과 기호를 지우고 띄어쓰기로 낱말을 나눈다. 한국어는 "출시", "출시한다", "출시된다"처럼 끝이 바뀌므로 낱말 안의 두 글자 조각(출시, 시한…)도 함께 특징으로 쓴다.',
+        result: "['w:신작', '신작', ...] 같은 특징 배열.",
+      },
+      {
+        name: 'train(data)',
+        file: 'scripts/train.mjs',
+        code: snippet(trainSrc, 'function train'),
+        role: '분류가 붙은 기사 제목으로 다항 나이브 베이즈 모델을 학습한다.',
+        when: '개발자가 npm run train 을 실행할 때. 결과는 src/data/classifier.json 에 저장되어 사이트와 함께 배포된다.',
+        how: '분류마다 특징이 몇 번 나왔는지 센다. 한 번도 안 나온 특징의 확률이 0이 되지 않도록 1을 더하고(라플라스 스무딩), 확률을 로그로 바꿔 저장한다. 두 번 이상 나온 특징만 남겨 파일을 줄인다.',
+        result: '{ classes, prior, weights } 모델. 5겹 교차 검증 정확도도 함께 저장한다.',
+      },
+      {
+        name: 'predict(title, m)',
+        file: 'src/lib/naiveBayes.js',
+        code: snippet(naiveBayesSrc, 'export function predict'),
+        role: '학습한 모델로 기사 제목의 분류를 고른다.',
+        when: '홈과 소식 페이지, 기사 상세 페이지가 뉴스 목록을 받은 뒤(withCategory).',
+        how: '분류마다 사전 확률에서 시작해, 제목의 특징마다 그 분류에서의 로그 확률을 더한다. 점수가 가장 높은 분류를 고른다. 서버를 부르지 않고 브라우저에서 바로 계산한다.',
+        result: "'R'(신작), 'U'(업데이트), 'S'(할인), 'E'(e스포츠), 'I'(업계), 'X'(기타) 중 하나. X는 기본으로 숨긴다.",
+      },
+      {
+        name: 'relatedGames(title)',
+        file: 'src/lib/news.js',
+        code: snippet(newsSrc, 'export function relatedGames'),
+        role: '기사 제목에 나오는 추천 게임을 찾는다.',
+        when: '기사 상세 페이지의 "관련 게임"을 그릴 때.',
+        how: '게임마다 한국어 제목, 영어 제목, 줄임말(aliases)이 제목에 들어 있는지 본다. "명일방주: 엔드필드"처럼 다른 게임 이름을 품은 제목이 함께 걸리면 짧은 쪽을 뺀다.',
+        result: '게임 배열. 누르면 그 게임의 상세 페이지로 간다.',
+      },
+      {
+        name: 'newsParagraphs(text)',
+        file: 'src/lib/format.js',
+        code: snippet(formatSrc, 'export function newsParagraphs'),
+        role: 'Steam 공지 본문을 문단·소제목·목록으로 나눈다.',
+        when: '공지 상세 페이지(NoticeDetail)를 그릴 때.',
+        how: '그림 태그를 지우고 [h2]는 "## ", [*]는 "• "로 표시한 뒤 [p], [br] 같은 줄바꿈 태그에서 나눈다. 문단마다 cleanNewsText로 남은 기호를 지운다.',
+        result: '문자열 배열. "## "로 시작하면 소제목, "• "로 시작하면 목록으로 그린다.',
       },
     ],
   },
@@ -275,13 +348,54 @@ function FunctionDocs() {
   );
 }
 
+function ModelDocs() {
+  return (
+    <section className="section" aria-labelledby="doc-model">
+      <h2 id="doc-model">4. 뉴스 분류 모델</h2>
+      <p>
+        게임 뉴스를 신작·업데이트·할인 같은 분류로 나누고, 게임과 거리가 먼 기사를 숨기기 위해 작은 분류
+        모델을 직접 학습시켰습니다. 큰 언어 모델 대신 나이브 베이즈를 고른 이유는 모델 파일이 작아 사이트와
+        함께 배포할 수 있고, 서버나 유료 API 없이 브라우저에서 바로 계산되기 때문입니다.
+      </p>
+      <dl className="model-facts">
+        <div>
+          <dt>학습 데이터</dt>
+          <dd>게임메카 기사 제목 {modelInfo.samples}개에 분류를 직접 붙였습니다(data/headlines.tsv).</dd>
+        </div>
+        <div>
+          <dt>분류</dt>
+          <dd>{Object.values(LABELS).join(', ')}</dd>
+        </div>
+        <div>
+          <dt>정확도</dt>
+          <dd>
+            5겹 교차 검증 {Math.round(modelInfo.accuracy * 1000) / 10}% (가장 많은 분류 하나만 고를 때는 약
+            31%)
+          </dd>
+        </div>
+        <div>
+          <dt>다시 학습</dt>
+          <dd>
+            제목을 더 모아 data/headlines.tsv에 넣고 <code>npm run train</code>을 실행합니다(마지막 학습{' '}
+            {modelInfo.trainedAt}).
+          </dd>
+        </div>
+      </dl>
+      <p className="hint">
+        업데이트와 신작, 업계와 기타처럼 경계가 애매한 분류에서 틀리는 일이 있습니다. 그래서 숨긴 기사도 소식
+        페이지에서 다시 볼 수 있게 했습니다.
+      </p>
+    </section>
+  );
+}
+
 export default function Docs() {
   usePageTitle('프로젝트 문서');
   return (
     <div className="docs">
       <div className="page-head">
         <h1>프로젝트 문서</h1>
-        <p>GamePick의 웹 접근성 점검, 사용 흐름, 주요 함수를 정리했습니다.</p>
+        <p>GamePick의 웹 접근성 점검, 사용 흐름, 주요 함수, 직접 학습한 뉴스 분류 모델을 정리했습니다.</p>
       </div>
       <nav aria-label="문서 목차" className="toc">
         <ol>
@@ -293,6 +407,9 @@ export default function Docs() {
           </li>
           <li>
             <a href="#doc-fn">기능별 함수 설명</a>
+          </li>
+          <li>
+            <a href="#doc-model">뉴스 분류 모델</a>
           </li>
         </ol>
       </nav>
@@ -324,6 +441,7 @@ export default function Docs() {
       </section>
 
       <FunctionDocs />
+      <ModelDocs />
     </div>
   );
 }

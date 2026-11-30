@@ -6,18 +6,21 @@
 
 | 주소 | 내용 |
 | --- | --- |
-| `/` | Steam 최고 판매 배너, 최고 판매·특별 할인·신작, 게임 뉴스, 추천 게임 |
+| `/` | Steam 최고 판매 배너, 최고 판매, 모바일 인기 게임, 특별 할인, 게임 뉴스, 신작, 추천 게임 |
 | `/games` | 추천 게임 목록 (검색, 장르·플랫폼 필터, 정렬) |
 | `/games/:id` | 게임 소개, Steam 가격·스크린샷·소식 |
 | `/deals` | 추천 게임 할인 + 전체 Steam 할인 (검색, 정렬, 가격 필터) |
 | `/releases` | Steam 신작, 최고 판매, 출시 예정 |
-| `/news` | 국내 게임 뉴스, 추천 게임의 Steam 공식 공지 |
+| `/news` | 국내 게임 뉴스(분류별), 추천 게임의 Steam 공식 공지 |
+| `/news/:id` | 게임 뉴스 상세 (요약, 사진, 관련 게임, 원문 링크) |
+| `/news/notice/:appid/:gid` | Steam 공지 상세 |
 | `/docs` | 프로젝트 문서 |
 
 ## 기술
 
 - React 19, React Router, Vite
-- Vercel Functions (`api/`): Steam·CheapShark·게임메카 RSS를 서버에서 대신 호출 (브라우저 CORS 문제 해결, 캐시)
+- Vercel Functions (`api/`): Steam·CheapShark·게임메카 RSS·앱스토어 순위를 서버에서 대신 호출 (브라우저 CORS 문제 해결, 캐시)
+- 뉴스 분류: 기사 제목으로 직접 학습한 나이브 베이즈 모델 (`scripts/train.mjs`, 브라우저에서 실행)
 - API 키가 필요 없는 공개 API만 사용
 
 | 데이터 | 출처 |
@@ -26,6 +29,7 @@
 | 추천 게임 공지 (한국어 우선) | Steam 이벤트 (`events/ajaxgetadjacentpartnerevents`) |
 | 게임 뉴스 | [게임메카](https://www.gamemeca.com/) RSS |
 | 게임 헤더 이미지 | Steam Store API (`appdetails`) |
+| 모바일 게임 순위 | App Store 한국 순위 RSS (매출·무료) |
 | 전체 할인 목록 | [CheapShark API](https://apidocs.cheapshark.com/) |
 | 추천 게임 목록·소개 | `src/data/games.json` (직접 작성) |
 
@@ -38,18 +42,21 @@ npm install
 npm run dev        # http://localhost:5173 (개발 서버가 /api 도 같이 처리)
 npm run build
 npm run snapshot   # API 데이터를 받아 src/data/fallback 갱신
+npm run train      # data/headlines.tsv 로 뉴스 분류 모델 학습 → src/data/classifier.json
 ```
 
 ## 폴더 구조
 
 ```
-api/                Vercel 함수 (steam.js, deals.js, news.js)
+api/                Vercel 함수 (steam.js, deals.js, news.js, mobile.js)
   _lib/upstream.js  외부 API 호출
-scripts/snapshot.mjs
+  _lib/text.js      글자 정리, 불필요한 기사·공지 거르기
+data/headlines.tsv  분류 모델 학습 데이터 (분류<Tab>기사 제목)
+scripts/            snapshot.mjs, train.mjs
 src/
   components/       Layout, 카드, 로딩·오류 표시
   pages/            페이지별 컴포넌트
   lib/              API 호출, 포맷, 게임 목록 필터
-  data/             games.json, fallback/
+  data/             games.json, classifier.json, fallback/
   styles/
 ```
