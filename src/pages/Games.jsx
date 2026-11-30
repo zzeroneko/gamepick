@@ -4,6 +4,7 @@ import { Empty } from '../components/Status';
 import { fetchPrices } from '../lib/api';
 import { allGames, filterGames, genres, platforms, steamIds } from '../lib/games';
 import { useAsync } from '../lib/useAsync';
+import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 
 export default function Games() {
@@ -17,6 +18,7 @@ export default function Games() {
     sort: params.get('sort') ?? 'new',
   };
   const prices = useAsync(() => fetchPrices(steamIds), []);
+  const images = useImages();
   const list = filterGames(allGames, filters);
 
   const update = (key, value) => {
@@ -85,7 +87,12 @@ export default function Games() {
       ) : (
         <div className="grid grid-games">
           {list.map((g) => (
-            <GameCard key={g.id} game={g} price={prices.result?.data?.[g.steamAppId]} />
+            <GameCard
+              key={g.id}
+              game={g}
+              price={prices.result?.data?.[g.steamAppId]}
+              image={images[g.steamAppId]}
+            />
           ))}
         </div>
       )}

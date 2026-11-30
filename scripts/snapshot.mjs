@@ -1,7 +1,14 @@
 // API가 안 될 때 쓸 데이터를 미리 받아 src/data/fallback 에 저장한다.
 // 사용법: npm run snapshot (발표 전에 한 번 돌려 두면 된다)
 import { readFile, writeFile } from 'node:fs/promises';
-import { getDeals, getFeatured, getNews, getPrices } from '../api/_lib/upstream.js';
+import {
+  getDeals,
+  getFeatured,
+  getGameNews,
+  getImages,
+  getNews,
+  getPrices,
+} from '../api/_lib/upstream.js';
 
 const games = JSON.parse(await readFile(new URL('../src/data/games.json', import.meta.url), 'utf8'));
 const ids = games.filter((g) => g.steamAppId).map((g) => g.steamAppId);
@@ -22,4 +29,6 @@ async function save(name, load) {
 await save('featured', getFeatured);
 await save('prices', () => getPrices(ids.join(',')));
 await save('news', () => getNews(ids.join(','), 4));
+await save('images', () => getImages(ids.join(',')));
+await save('gamenews', () => getGameNews(20));
 await save('deals', () => getDeals(new URLSearchParams({ pageSize: '60' })));

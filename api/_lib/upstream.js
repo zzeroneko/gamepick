@@ -1,6 +1,6 @@
 // Steam·CheapShark 요청을 모아 둔 곳. 브라우저에서 바로 부르면 CORS에 막혀서 서버에서 대신 받는다.
-const STEAM_STORE = 'https://store.steampowered.com/api';
-const STEAM_API = 'https://api.steampowered.com';
+const STEAM_SITE = 'https://store.steampowered.com';
+const STEAM_STORE = `${STEAM_SITE}/api`;
 const CHEAPSHARK = 'https://www.cheapshark.com/api/1.0';
 
 async function getJson(url) {
@@ -21,7 +21,8 @@ const toIds = (value) =>
 
 export async function getFeatured() {
   const { data } = await getJson(`${STEAM_STORE}/featuredcategories?cc=kr&l=koreana`);
-  const pick = (key) => data?.[key]?.items ?? [];
+  // type 0 이 게임이고, 나머지는 묶음 상품이라 뺀다
+  const pick = (key) => (data?.[key]?.items ?? []).filter((item) => item.type === 0);
   return {
     specials: pick('specials'),
     newReleases: pick('new_releases'),
@@ -72,32 +73,87 @@ export async function getApp(appid) {
   };
 }
 
+// 게임사가 Steam에 올린 공지. lang_list=4_0 은 한국어(4)가 있으면 한국어, 없으면 영어(0)로 받는다.
 export async function getNews(appids, count = 5) {
   const ids = toIds(appids).slice(0, 12);
   const size = Math.min(Math.max(Number(count) || 5, 1), 10);
   const results = await Promise.allSettled(
     ids.map((id) =>
       getJson(
-        `${STEAM_API}/ISteamNews/GetNewsForApp/v2/?appid=${id}&count=${size}&maxlength=400&format=json`,
+        `${STEAM_SITE}/events/ajaxgetadjacentpartnerevents/?appid=${id}&count_before=0&count_after=${size}&lang_list=4_0`,
       ),
     ),
   );
   const items = [];
   results.forEach((result, i) => {
     if (result.status !== 'fulfilled') return;
-    for (const item of result.value.data?.appnews?.newsitems ?? []) {
+    for (const event of result.value.data?.events ?? []) {
+      const body = event.announcement_body ?? {};
       items.push({
-        id: item.gid,
+        id: event.gid,
         appid: Number(ids[i]),
-        title: item.title,
-        url: item.url,
-        contents: item.contents,
-        feed: item.feedlabel,
-        date: item.date,
+        title: body.headline || event.event_name,
+        url: `https://store.steampowered.com/news/app/${ids[i]}/view/${event.gid}`,
+        contents: (body.body ?? '').slice(0, 600),
+        korean: body.language === 4,
+        date: body.posttime ?? event.rtime32_start_time,
       });
     }
   });
   return items.sort((a, b) => b.date - a.date);
+}
+
+// 게임 헤더 이미지. 최근 게임은 주소에 해시가 들어가서 appdetails로 받아야 한다.
+export async function getImages(appids) {
+  const ids = toIds(appids);
+  const results = await Promise.allSettled(
+    ids.map((id) => getJson(`${STEAM_STORE}/appdetails?appids=${id}&filters=basic`)),
+  );
+  const images = {};
+  results.forEach((result, i) => {
+    const app = result.status === 'fulfilled' ? result.value.data?.[ids[i]] : null;
+    if (app?.success && app.data?.header_image) images[ids[i]] = app.data.header_image;
+  });
+  return images;
+}
+
+// 국내 게임 뉴스 (게임메카 RSS)
+const GAME_NEWS_RSS = 'https://www.gamemeca.com/rss.php';
+
+const tag = (xml, name) => {
+  const m = xml.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
+  return m ? m[1].replace(/^<!\[CDATA\[|\]\]>$/g, '').trim() : '';
+};
+
+export async function getGameNews(count = 20) {
+  const res = await fetch(GAME_NEWS_RSS, {
+    headers: { 'User-Agent': 'GamePick/1.0' },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error(`upstream ${res.status}`);
+  const xml = await res.text();
+  const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
+  return items.slice(0, Math.min(Number(count) || 20, 30)).map((item) => {
+    const link = tag(item, 'link');
+    return {
+      id: link,
+      title: tag(item, 'title'),
+      url: link,
+      image: tag(tag(item, 'image'), 'url'),
+      summary: tag(item, 'description')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, '&')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/▲[^)]*\)/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .slice(0, 160),
+      source: tag(item, 'source') || '게임메카',
+      date: Math.floor(new Date(tag(item, 'pubDate')).getTime() / 1000),
+    };
+  });
 }
 
 const SORTS = new Set(['Savings', 'Price', 'Deal Rating', 'Reviews', 'Recent', 'Title']);

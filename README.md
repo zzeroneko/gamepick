@@ -6,24 +6,26 @@
 
 | 주소 | 내용 |
 | --- | --- |
-| `/` | 주목할 게임, 추천 게임, 할인, 최신 소식 |
+| `/` | Steam 최고 판매 배너, 최고 판매·특별 할인·신작, 게임 뉴스, 추천 게임 |
 | `/games` | 추천 게임 목록 (검색, 장르·플랫폼 필터, 정렬) |
 | `/games/:id` | 게임 소개, Steam 가격·스크린샷·소식 |
 | `/deals` | 추천 게임 할인 + 전체 Steam 할인 (검색, 정렬, 가격 필터) |
 | `/releases` | Steam 신작, 최고 판매, 출시 예정 |
-| `/news` | 추천 게임의 Steam 공지 |
+| `/news` | 국내 게임 뉴스, 추천 게임의 Steam 공식 공지 |
 | `/docs` | 프로젝트 문서 |
 
 ## 기술
 
 - React 19, React Router, Vite
-- Vercel Functions (`api/`): Steam·CheapShark API를 서버에서 대신 호출 (브라우저 CORS 문제 해결, 캐시)
+- Vercel Functions (`api/`): Steam·CheapShark·게임메카 RSS를 서버에서 대신 호출 (브라우저 CORS 문제 해결, 캐시)
 - API 키가 필요 없는 공개 API만 사용
 
 | 데이터 | 출처 |
 | --- | --- |
 | 신작·인기·특별 할인, 원화 가격, 게임 상세 | Steam Store API |
-| 게임 소식 | Steam News API (`ISteamNews/GetNewsForApp`) |
+| 추천 게임 공지 (한국어 우선) | Steam 이벤트 (`events/ajaxgetadjacentpartnerevents`) |
+| 게임 뉴스 | [게임메카](https://www.gamemeca.com/) RSS |
+| 게임 헤더 이미지 | Steam Store API (`appdetails`) |
 | 전체 할인 목록 | [CheapShark API](https://apidocs.cheapshark.com/) |
 | 추천 게임 목록·소개 | `src/data/games.json` (직접 작성) |
 
@@ -41,7 +43,7 @@ npm run snapshot   # API 데이터를 받아 src/data/fallback 갱신
 ## 폴더 구조
 
 ```
-api/                Vercel 함수 (steam.js, deals.js)
+api/                Vercel 함수 (steam.js, deals.js, news.js)
   _lib/upstream.js  외부 API 호출
 scripts/snapshot.mjs
 src/

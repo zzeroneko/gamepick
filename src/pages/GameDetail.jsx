@@ -5,6 +5,7 @@ import { fetchApp, fetchNews } from '../lib/api';
 import { formatMonth, steamStore } from '../lib/format';
 import { findGame } from '../lib/games';
 import { useAsync } from '../lib/useAsync';
+import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 import NotFound from './NotFound';
 
@@ -62,7 +63,7 @@ function SteamInfo({ appid }) {
       </section>
 
       <section className="section" aria-labelledby="news-title">
-        <h2 id="news-title">최근 소식</h2>
+        <h2 id="news-title">공식 공지</h2>
         {news.loading && <Loading rows={2} />}
         {news.error && <ErrorBox onRetry={news.reload} />}
         {news.result &&
@@ -83,6 +84,7 @@ function SteamInfo({ appid }) {
 export default function GameDetail() {
   const { id } = useParams();
   const game = findGame(id);
+  const images = useImages();
   usePageTitle(game?.title);
   if (!game) return <NotFound />;
 
@@ -104,7 +106,9 @@ export default function GameDetail() {
             <span className="sr-only">(새 창)</span>
           </a>
         </div>
-        <dl className="info-list">
+        <div className="detail-side">
+          {images[game.steamAppId] && <img src={images[game.steamAppId]} alt="" className="detail-img" />}
+          <dl className="info-list">
           <div>
             <dt>개발</dt>
             <dd>{game.developer}</dd>
@@ -121,7 +125,8 @@ export default function GameDetail() {
             <dt>플랫폼</dt>
             <dd>{game.platforms.join(', ')}</dd>
           </div>
-        </dl>
+          </dl>
+        </div>
       </header>
 
       {game.steamAppId ? (

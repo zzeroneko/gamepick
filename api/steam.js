@@ -1,4 +1,4 @@
-import { getApp, getFeatured, getNews, getPrices } from './_lib/upstream.js';
+import { getApp, getFeatured, getImages, getNews, getPrices } from './_lib/upstream.js';
 
 const json = (body, status = 200, maxAge = 600) =>
   new Response(JSON.stringify(body), {
@@ -9,7 +9,7 @@ const json = (body, status = 200, maxAge = 600) =>
     },
   });
 
-// /api/steam?type=featured | prices&appids=1,2 | app&appid=1 | news&appids=1,2&count=5
+// /api/steam?type=featured | prices&appids=1,2 | images&appids=1,2 | app&appid=1 | news&appids=1,2&count=5
 export async function GET(request) {
   const params = new URL(request.url).searchParams;
   try {
@@ -18,6 +18,8 @@ export async function GET(request) {
         return json(await getFeatured());
       case 'prices':
         return json(await getPrices(params.get('appids')));
+      case 'images':
+        return json(await getImages(params.get('appids')), 200, 86400);
       case 'app':
         return json(await getApp(params.get('appid')), 200, 3600);
       case 'news':

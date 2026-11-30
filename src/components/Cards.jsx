@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import { cleanNewsText, formatDollar, formatWon, steamHeader, steamStore, timeAgo } from '../lib/format';
 
@@ -20,13 +21,15 @@ export function Price({ price, isFree }) {
   );
 }
 
-// 직접 고른 게임 카드. Steam에 없는 게임은 색 배경에 제목을 넣는다.
-export function GameCard({ game, price }) {
+// 직접 고른 게임 카드. 이미지가 없거나 못 불러오면 색 배경에 영어 제목을 넣는다.
+export function GameCard({ game, price, image }) {
+  const [broken, setBroken] = useState(false);
+  const src = image || (game.steamAppId ? steamHeader(game.steamAppId) : null);
   return (
     <Link to={`/games/${game.id}`} className="card game-card">
       <div className="thumb" style={{ '--tile': game.color }}>
-        {game.steamAppId ? (
-          <img src={steamHeader(game.steamAppId)} alt="" loading="lazy" />
+        {src && !broken ? (
+          <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} />
         ) : (
           <span className="thumb-title" aria-hidden="true">
             {game.titleEn}
@@ -85,6 +88,7 @@ export function DealRow({ deal, highlight }) {
   );
 }
 
+// 게임사 공지 (Steam)
 export function NewsCard({ item, gameName }) {
   const text = cleanNewsText(item.contents);
   return (
@@ -92,15 +96,39 @@ export function NewsCard({ item, gameName }) {
       <p className="meta">
         {gameName && <span className="tag">{gameName}</span>}
         <time dateTime={new Date(item.date * 1000).toISOString()}>{timeAgo(item.date)}</time>
-        {item.feed && <span> · {item.feed}</span>}
+        {item.korean === false && <span className="tag tag-lang">영문</span>}
       </p>
       <h3>
         <a href={item.url} target="_blank" rel="noreferrer">
           {item.title}
-          <span className="sr-only">(원문, 새 창)</span>
+          <span className="sr-only">(Steam 공지, 새 창)</span>
         </a>
       </h3>
       {text && <p className="news-text">{text}</p>}
+    </article>
+  );
+}
+
+// 게임 뉴스 기사 (썸네일 포함)
+export function ArticleCard({ item }) {
+  return (
+    <article className="article-card">
+      <a href={item.url} target="_blank" rel="noreferrer" className="article-link">
+        {item.image && (
+          <img src={item.image} alt="" loading="lazy" referrerPolicy="no-referrer" />
+        )}
+        <div>
+          <h3>
+            {item.title}
+            <span className="sr-only">({item.source} 기사, 새 창)</span>
+          </h3>
+          {item.summary && <p className="news-text">{item.summary}</p>}
+          <p className="meta">
+            {item.source} ·{' '}
+            <time dateTime={new Date(item.date * 1000).toISOString()}>{timeAgo(item.date)}</time>
+          </p>
+        </div>
+      </a>
     </article>
   );
 }

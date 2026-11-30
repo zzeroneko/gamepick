@@ -4,6 +4,7 @@ import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchDeals, fetchPrices } from '../lib/api';
 import { allGames, steamIds } from '../lib/games';
 import { useAsync } from '../lib/useAsync';
+import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 
 const SORTS = [
@@ -30,6 +31,7 @@ export default function Deals() {
   const [page, setPage] = useState(0);
 
   const picked = useAsync(() => fetchPrices(steamIds), []);
+  const images = useImages();
   const deals = useAsync(() => fetchDeals({ sort, upper, title, page }), [sort, upper, title, page]);
 
   const pickedOnSale = allGames.filter(
@@ -60,7 +62,12 @@ export default function Deals() {
           ) : (
             <div className="grid grid-games">
               {pickedOnSale.map((g) => (
-                <GameCard key={g.id} game={g} price={picked.result.data[g.steamAppId]} />
+                <GameCard
+                  key={g.id}
+                  game={g}
+                  price={picked.result.data[g.steamAppId]}
+                  image={images[g.steamAppId]}
+                />
               ))}
             </div>
           ))}

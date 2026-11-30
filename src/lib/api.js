@@ -1,5 +1,7 @@
 import fallbackDeals from '../data/fallback/deals.json';
 import fallbackFeatured from '../data/fallback/featured.json';
+import fallbackGameNews from '../data/fallback/gamenews.json';
+import fallbackImages from '../data/fallback/images.json';
 import fallbackNews from '../data/fallback/news.json';
 import fallbackPrices from '../data/fallback/prices.json';
 
@@ -9,6 +11,8 @@ const fallbacks = {
   prices: fallbackPrices,
   news: fallbackNews,
   deals: fallbackDeals,
+  images: fallbackImages,
+  gamenews: fallbackGameNews,
 };
 
 const cache = new Map();
@@ -37,6 +41,11 @@ export const fetchFeatured = () => withFallback('/api/steam?type=featured', 'fea
 
 export const fetchPrices = (appids) =>
   withFallback(`/api/steam?type=prices&appids=${appids.join(',')}`, 'prices');
+
+export const fetchImages = (appids) =>
+  withFallback(`/api/steam?type=images&appids=${appids.join(',')}`, 'images');
+
+export const fetchGameNews = () => withFallback('/api/news', 'gamenews');
 
 export async function fetchNews(appids, count = 5) {
   const result = await withFallback(
