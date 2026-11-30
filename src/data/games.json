@@ -491,8 +491,11 @@
   },
   {
     "id": "ananta",
-    "title": "아난타",
+    "title": "무한대",
     "titleEn": "Ananta",
+    "aliases": [
+      "아난타"
+    ],
     "developer": "Naked Rain / NetEase",
     "released": "2027-01",
     "platforms": [
