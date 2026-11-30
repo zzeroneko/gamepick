@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
-import { NewsCard, Price } from '../components/Cards';
+import { ArticleCard, NewsCard, Price } from '../components/Cards';
 import { Empty, ErrorBox, Loading } from '../components/Status';
-import { fetchApp, fetchNews } from '../lib/api';
-import { formatMonth, steamStore } from '../lib/format';
+import { fetchApp, fetchDigest, fetchGameNews, fetchNews } from '../lib/api';
+import { formatMonth, steamHeader, steamStore } from '../lib/format';
 import { findGame } from '../lib/games';
+import { articlesAbout, withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
-import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 import NotFound from './NotFound';
 
@@ -61,21 +61,45 @@ function SteamInfo({ appid }) {
   );
 }
 
+// Steam에 없는 게임은 공지 대신 게임 뉴스에서 이 게임이 나온 기사를 보여 준다
+function RelatedNews({ game }) {
+  const news = useAsync(fetchGameNews, []);
+  const digest = useAsync(fetchDigest, []);
+  const articles = articlesAbout(game, withCategory(news.result?.data ?? [], digest.result));
+
+  return (
+    <section className="section" aria-labelledby="related-news-title">
+      <h2 id="related-news-title">관련 뉴스</h2>
+      {news.loading && <Loading rows={2} variant="rows" />}
+      {news.error && <ErrorBox onRetry={news.reload} />}
+      {news.result &&
+        (articles.length === 0 ? (
+          <Empty>최근 뉴스에 이 게임 소식이 없습니다.</Empty>
+        ) : (
+          <div className="article-list">
+            {articles.map((item) => (
+              <ArticleCard key={item.id} item={item} category={item.category} />
+            ))}
+          </div>
+        ))}
+    </section>
+  );
+}
+
 const storeLabel = (url) => {
   if (url.includes('steampowered')) return 'Steam 상점';
   if (url.includes('play.google')) return 'Google Play';
-  if (url.includes('epicgames')) return 'Epic 상점';
+  if (url.includes('epicgames')) return '에픽게임즈 상점';
   return '공식 사이트';
 };
 
 export default function GameDetail() {
   const { id } = useParams();
   const game = findGame(id);
-  const images = useImages();
-  const [broken, setBroken] = useState(false);
+  const [brokenSrc, setBrokenSrc] = useState(null);
   usePageTitle(game?.title);
   if (!game) return <NotFound />;
-  const image = images[game.steamAppId] || game.image;
+  const image = game.image || (game.steamAppId ? steamHeader(game.steamAppId) : null);
 
   return (
     <article className="detail">
@@ -85,8 +109,8 @@ export default function GameDetail() {
 
       <header className="detail-head">
         <div className="detail-media">
-          {image && !broken ? (
-            <img src={image} alt="" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+          {image && image !== brokenSrc ? (
+            <img src={image} alt="" referrerPolicy="no-referrer" onError={() => setBrokenSrc(image)} />
           ) : (
             <span className="thumb-title" aria-hidden="true">
               {game.titleEn}
@@ -130,13 +154,28 @@ export default function GameDetail() {
           <dt>플랫폼</dt>
           <dd>{game.platforms.join(', ')}</dd>
         </div>
+        {game.pricing && (
+          <div className="info-wide">
+            <dt>요금</dt>
+            <dd>{game.pricing}</dd>
+          </div>
+        )}
+        {game.stores && (
+          <div className="info-stores">
+            <dt>상점</dt>
+            <dd>
+              {game.stores.map((url) => (
+                <a key={url} className="btn" href={url} target="_blank" rel="noreferrer">
+                  {storeLabel(url)}
+                  <span className="sr-only">(새 창)</span>
+                </a>
+              ))}
+            </dd>
+          </div>
+        )}
       </dl>
 
-      {game.steamAppId ? (
-        <SteamInfo appid={game.steamAppId} />
-      ) : (
-        <p className="notice">Steam에서 팔지 않는 게임입니다.</p>
-      )}
+      {game.steamAppId ? <SteamInfo appid={game.steamAppId} /> : <RelatedNews game={game} />}
     </article>
   );
 }

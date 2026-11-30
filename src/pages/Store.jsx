@@ -7,7 +7,6 @@ import Tabs from '../components/Tabs';
 import { fetchDeals, fetchFeatured, fetchPrices } from '../lib/api';
 import { allGames, steamIds } from '../lib/games';
 import { useAsync } from '../lib/useAsync';
-import { useImages } from '../lib/useImages';
 import { usePageTitle } from '../lib/usePageTitle';
 
 const SORTS = [
@@ -32,7 +31,6 @@ function Deals() {
   const [page, setPage] = useState(0);
 
   const picked = useAsync(() => fetchPrices(steamIds), []);
-  const images = useImages();
   const deals = useAsync(() => fetchDeals({ sort, upper, title, page }), [sort, upper, title, page]);
 
   const pickedOnSale = allGames.filter(
@@ -57,7 +55,6 @@ function Deals() {
                 key={g.id}
                 game={g}
                 price={picked.result.data[g.steamAppId]}
-                image={images[g.steamAppId]}
               />
             ))}
           </Shelf>

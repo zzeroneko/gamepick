@@ -2,7 +2,6 @@ import fallbackDeals from '../data/fallback/deals.json';
 import fallbackDigest from '../data/fallback/digest.json';
 import fallbackFeatured from '../data/fallback/featured.json';
 import fallbackGameNews from '../data/fallback/gamenews.json';
-import fallbackImages from '../data/fallback/images.json';
 import fallbackNews from '../data/fallback/news.json';
 import fallbackPrices from '../data/fallback/prices.json';
 
@@ -12,7 +11,6 @@ const fallbacks = {
   prices: fallbackPrices,
   news: fallbackNews,
   deals: fallbackDeals,
-  images: fallbackImages,
   gamenews: fallbackGameNews,
   digest: fallbackDigest,
 };
@@ -31,13 +29,17 @@ function decodeText(text) {
   return out;
 }
 
-async function request(path) {
-  if (cache.has(path)) return cache.get(path);
-  const res = await fetch(path);
-  if (!res.ok) throw new Error(`요청 실패 (${res.status})`);
-  const data = await res.json();
-  cache.set(path, data);
-  return data;
+// 같은 주소는 한 번만 받는다. 받는 중에 또 부르면 같은 요청을 함께 기다린다
+function request(path) {
+  if (!cache.has(path)) {
+    const pending = fetch(path).then((res) => {
+      if (!res.ok) throw new Error(`요청 실패 (${res.status})`);
+      return res.json();
+    });
+    pending.catch(() => cache.delete(path));
+    cache.set(path, pending);
+  }
+  return cache.get(path);
 }
 
 // 실패하면 저장된 데이터로 바꾸고 offline 표시를 붙인다
@@ -55,9 +57,6 @@ export const fetchFeatured = () => withFallback('/api/steam?type=featured', 'fea
 
 export const fetchPrices = (appids) =>
   withFallback(`/api/steam?type=prices&appids=${appids.join(',')}`, 'prices');
-
-export const fetchImages = (appids) =>
-  withFallback(`/api/steam?type=images&appids=${appids.join(',')}`, 'images');
 
 // 저장해 둔 기사도 id와 제목 형식을 맞춘다
 const toArticle = (item) => ({

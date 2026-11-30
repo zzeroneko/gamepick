@@ -41,8 +41,8 @@ const FUNCTIONS = [
         file: 'api/_lib/digest.js',
         code: snippet(digestSrc, 'export async function getDigest'),
         role: 'Gemini에게 오늘의 게임 뉴스와 추천 게임 공지를 읽혀 이슈 3줄, 기사 분류·요약, 공지 요약을 받는다.',
-        when: '/api/digest 가 불릴 때. 응답을 CDN이 하루(s-maxage=86400) 저장하므로 Gemini는 하루 1번 정도만 불린다.',
-        how: '뉴스 20개(본문 앞 1200자)와 홈 인기 게임의 최근 Steam 공지 4개씩을 받아 한 번의 요청(프롬프트)으로 묶는다. JSON으로만 답하게 하고, 받은 결과에서 실제로 있는 기사·공지 id와 정해진 분류 기호만 남긴다(sanitize). 글자가 300자보다 적은 공지(대부분 이미지인 공지 포함)는 요약할 필요가 없어 보내지 않는다. API 키(GEMINI_API_KEY)는 Vercel 환경 변수에만 둔다.',
+        when: '/api/digest 가 불릴 때. 같은 날에는 처음 만든 결과를 다시 쓰고, 응답도 CDN이 하루(s-maxage=86400) 저장하므로 Gemini는 하루 1번 정도만 불린다.',
+        how: '실제로 만드는 일은 makeDigest가 한다. 뉴스 20개(본문 앞 1200자)와 홈 인기 게임의 최근 Steam 공지 4개씩을 받아 한 번의 요청(프롬프트)으로 묶는다. JSON으로만 답하게 하고, 받은 결과에서 실제로 있는 기사·공지 id와 정해진 분류 기호만 남긴다(sanitize). 글자가 300자보다 적은 공지(대부분 이미지인 공지 포함)는 요약할 필요가 없어 보내지 않는다. API 키(GEMINI_API_KEY)는 Vercel 환경 변수에만 둔다.',
         result: '{ date, issues, categories, summaries(기사 요약 1~3줄), notices(공지 요약 1~3줄) }. 키가 없거나 실패하면 503을 돌려주고, 화면은 요약 없이 학습한 모델의 분류만 쓴다.',
       },
     ],
@@ -55,7 +55,7 @@ const FUNCTIONS = [
         file: 'src/lib/api.js',
         code: snippet(apiSrc, 'async function withFallback'),
         role: '실시간 데이터를 받다가 실패하면 미리 저장해 둔 데이터로 바꿔 준다.',
-        when: 'fetchFeatured, fetchPrices, fetchImages, fetchGameNews, fetchNews가 부를 때.',
+        when: 'fetchFeatured, fetchPrices, fetchGameNews, fetchNews가 부를 때.',
         how: 'request로 요청하고, 오류가 나면 src/data/fallback에 저장된 데이터가 있는지 본다.',
         result: '{ data, offline } 객체. 저장 데이터를 쓰면 offline이 true이고 저장한 시각(savedAt)이 함께 온다. 둘 다 없으면 오류를 그대로 던진다.',
       },
@@ -258,7 +258,7 @@ function ModelDocs() {
       </p>
       <h3>Gemini가 하는 일</h3>
       <ul>
-        <li>홈 맨 위의 오늘의 이슈 3줄</li>
+        <li>홈 맨 위의 오늘의 이슈 3줄. 신작 출시, 대형 업데이트, e스포츠 대회를 먼저 고르고 회사 실적 같은 기사는 뺀다</li>
         <li>기사 분류와 기사 상세의 1~3줄 요약</li>
         <li>인기 게임 Steam 공지의 1~3줄 요약 (글이 300자보다 짧은 공지는 요약하지 않음)</li>
       </ul>

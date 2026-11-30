@@ -23,7 +23,7 @@ const plain = (text = '') =>
 function buildPrompt(articles, notices) {
   return `너는 한국어 게임 정보 사이트의 편집자다. 아래 자료를 읽고 JSON 하나만 답한다.
 
-1. issues: 오늘 게임 뉴스에서 눈에 띄는 이슈 3개를 한 문장씩(40자 안팎) 쓴다.
+1. issues: 오늘 게임 뉴스에서 눈에 띄는 이슈 3개를 한 문장씩(40자 안팎) 쓴다. 신작 출시, 대형 업데이트, e스포츠 대회 소식을 먼저 고르고, 공지에 나온 게임의 소식이면 더 앞에 둔다. 회사 실적·사회공헌·굿즈·하드웨어 기사는 고르지 않는다. 같은 게임은 한 번만 고른다.
 2. articles: 기사마다 분류 하나를 고른다. R=신작·출시, U=기존 게임 업데이트·이벤트·협업, S=할인·무료 배포, E=e스포츠·대회, I=업계·순위·수상·정책, X=그 밖(회사 실적, 사회공헌, 굿즈, 하드웨어 등).
 3. summaries: 기사마다 본문을 읽고 핵심을 한국어로 요약한다. 내용에 맞게 1~3줄(줄마다 50자 안팎)로 쓰고, 짧은 기사는 1줄이면 된다. 제목을 되풀이하지 않는다.
 4. notices: 공지마다 핵심을 1~3줄(줄마다 50자 안팎)의 한국어로 요약한다. 내용이 적으면 줄 수도 줄인다. 영어 공지도 한국어로 쓴다. 본문이 이미 짧거나, 내용이 대부분 이미지·상점 링크라서 글로 요약할 것이 없는 공지는 넣지 않는다.
@@ -40,15 +40,16 @@ ${notices.map((n) => `${n.id}\t${n.game}\t${n.title}\t${plain(n.contents).slice(
 async function askGemini(prompt) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new Error('no key');
-  const model = process.env.GEMINI_MODEL || 'gemini-flash-latest';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
   const res = await fetch(`${GEMINI}/${model}:generateContent`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+      // 생각 단계를 낮춰야 요약 수십 개를 제한 시간 안에 받는다. Gemini 3 계열은 temperature를 기본값으로 둔다
+      generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } },
     }),
-    signal: AbortSignal.timeout(50000),
+    signal: AbortSignal.timeout(110000),
   });
   if (!res.ok) throw new Error(`gemini ${res.status}`);
   const data = await res.json();
@@ -83,9 +84,24 @@ function sanitize(raw, articles, notices) {
   };
 }
 
+// 같은 날에는 처음 만든 결과를 다시 쓴다. 볼 때마다 Gemini를 부르면 이슈가 매번 달라진다
+let saved = null;
+
 export async function getDigest() {
   // 키가 없으면 뉴스·공지를 받으러 가지도 않는다
   if (!process.env.GEMINI_API_KEY) throw new Error('no key');
+  const day = new Date().toLocaleDateString('sv', { timeZone: 'Asia/Seoul' });
+  if (saved?.day !== day) {
+    const made = { day, result: makeDigest() };
+    saved = made;
+    made.result.catch(() => {
+      if (saved === made) saved = null;
+    });
+  }
+  return saved.result;
+}
+
+async function makeDigest() {
   // 공지는 인기 게임(featured) 중 Steam에 있는 것만 요약한다
   const steamGames = games.filter((g) => g.steamAppId && g.featured);
   const [articles, notices] = await Promise.all([
