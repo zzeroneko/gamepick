@@ -66,16 +66,23 @@ export default function ArticleDetail() {
       {/* 기사 전문은 옮기지 않고, 게임메카 모바일 기사 페이지를 그대로 띄운다 (게임메카가 다른 사이트에 띄우는 것을 허용함) */}
       <section className="section" aria-labelledby="source-title">
         <h2 id="source-title">원문 기사</h2>
-        {/* 게임메카 모바일 페이지의 머리(로고·메뉴)를 잘라 내고 기사 제목부터 보여 준다 */}
+        {/* 게임메카 페이지의 머리(로고·메뉴)는 위로 밀어 가리고, 창 안 스크롤을 막아 기사 아래의 댓글·커뮤니티·광고가 보이지 않게 한다.
+            다른 사이트 페이지라 기사가 어디서 끝나는지 알 수 없으므로 앞부분만 보여 주고 나머지는 원문에서 읽게 한다 */}
         <div className="article-frame">
           <iframe
             src={`https://m.gamemeca.com/view.php?gid=${item.id}`}
-            title={`${item.source} 원문 기사: ${item.title}`}
+            title={`${item.source} 원문 기사 앞부분: ${item.title}`}
             loading="lazy"
             referrerPolicy="no-referrer"
+            scrolling="no"
+            tabIndex={-1}
           />
+          <div className="article-frame-more">
+            <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
+              {item.source}에서 이어 읽기<span className="sr-only">(새 창)</span>
+            </a>
+          </div>
         </div>
-        <p className="hint">{item.source} 기사 페이지를 그대로 보여 줍니다. 잘 보이지 않으면 위의 "원문 기사 보기"를 눌러 주세요.</p>
       </section>
 
       {games.length > 0 && (

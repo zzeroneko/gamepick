@@ -1431,10 +1431,12 @@ main:focus {
   margin-top: 16px;
 }
 
-/* 게임메카 페이지 머리 높이만큼 iframe을 위로 올려 가린다 */
+/* 게임메카 페이지 머리 높이만큼 iframe을 위로 올려 가리고, 기사 앞부분 높이에서 자른다.
+   높이는 짧은 기사(760px 폭에서 본문 끝이 약 1330px)에서도 댓글이 나오지 않게 잡았다 */
 .article-frame {
   --frame-crop: 164px;
-  height: min(1200px, 80vh);
+  position: relative;
+  height: 1100px;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1447,6 +1449,24 @@ main:focus {
   height: calc(100% + var(--frame-crop));
   margin-top: calc(-1 * var(--frame-crop));
   border: 0;
+}
+
+/* 잘린 아래쪽을 흐리게 덮고 이어 읽기 버튼을 둔다 */
+.article-frame-more {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 180px;
+  padding-bottom: 24px;
+  background: linear-gradient(to bottom, rgb(255 255 255 / 0), #fff 70%);
+}
+
+@media (max-width: 640px) {
+  .article-frame {
+    height: 900px;
+  }
 }
 
 /* Gemini 요약 */
