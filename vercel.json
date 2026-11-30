@@ -1,4 +1,4 @@
 {
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }],
-  "functions": { "api/digest.js": { "maxDuration": 60 } }
+  "functions": { "api/digest.js": { "maxDuration": 120 } }
 }

@@ -46,9 +46,10 @@ async function askGemini(prompt) {
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: { responseMimeType: 'application/json', temperature: 0.2 },
+      // 생각 단계를 낮춰야 요약 수십 개를 제한 시간 안에 받는다. Gemini 3 계열은 temperature를 기본값으로 둔다
+      generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } },
     }),
-    signal: AbortSignal.timeout(50000),
+    signal: AbortSignal.timeout(110000),
   });
   if (!res.ok) throw new Error(`gemini ${res.status}`);
   const data = await res.json();
