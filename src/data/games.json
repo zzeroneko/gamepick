@@ -7,7 +7,8 @@
       "롤",
       "롤드컵",
       "LoL",
-      "LCK"
+      "LCK",
+      "리그오브레전드"
     ],
     "developer": "Riot Games",
     "released": "2009-10",
@@ -31,7 +32,9 @@
     "titleEn": "EA SPORTS FC Online",
     "aliases": [
       "피온",
-      "FC온라인"
+      "FC온라인",
+      "피파온라인",
+      "FC Online"
     ],
     "developer": "넥슨 / EA",
     "released": "2018-05",
@@ -115,7 +118,8 @@
     "title": "로스트아크",
     "titleEn": "LOST ARK",
     "aliases": [
-      "로아"
+      "로아",
+      "로스트 아크"
     ],
     "developer": "스마일게이트 RPG",
     "released": "2019-11",
@@ -136,7 +140,8 @@
     "titleEn": "World of Warcraft",
     "aliases": [
       "와우",
-      "WoW"
+      "WoW",
+      "월드오브워크래프트"
     ],
     "developer": "Blizzard",
     "released": "2004-11",
@@ -157,7 +162,8 @@
     "titleEn": "Grand Theft Auto VI",
     "aliases": [
       "GTA6",
-      "GTA VI"
+      "GTA VI",
+      "그타6"
     ],
     "developer": "Rockstar Games",
     "released": "2026-11",
@@ -200,7 +206,9 @@
     "title": "붕괴: 스타레일",
     "titleEn": "Honkai: Star Rail",
     "aliases": [
-      "스타레일"
+      "스타레일",
+      "붕스",
+      "붕괴 스타레일"
     ],
     "developer": "HoYoverse",
     "released": "2023-04",
@@ -226,7 +234,9 @@
     "title": "젠레스 존 제로",
     "titleEn": "Zenless Zone Zero",
     "aliases": [
-      "젠존제"
+      "젠존제",
+      "젠레스",
+      "ZZZ"
     ],
     "developer": "HoYoverse",
     "released": "2024-07",
@@ -250,7 +260,9 @@
     "title": "명조: 워더링 웨이브",
     "titleEn": "Wuthering Waves",
     "aliases": [
-      "명조"
+      "명조",
+      "워더링 웨이브",
+      "WuWa"
     ],
     "developer": "Kuro Games",
     "released": "2024-05",
@@ -274,7 +286,8 @@
     "title": "림버스 컴퍼니",
     "titleEn": "Limbus Company",
     "aliases": [
-      "림버스"
+      "림버스",
+      "림버스컴퍼니"
     ],
     "developer": "Project Moon",
     "released": "2023-02",
@@ -320,6 +333,11 @@
     "id": "bluearchive",
     "title": "블루 아카이브",
     "titleEn": "Blue Archive",
+    "aliases": [
+      "블루아카이브",
+      "블루아카",
+      "블아"
+    ],
     "developer": "NEXON Games",
     "released": "2021-11",
     "platforms": [
@@ -341,7 +359,8 @@
     "title": "우마무스메 프리티 더비",
     "titleEn": "Umamusume: Pretty Derby",
     "aliases": [
-      "우마무스메"
+      "우마무스메",
+      "말딸"
     ],
     "developer": "Cygames / 카카오게임즈",
     "released": "2021-02",
@@ -389,7 +408,8 @@
     "title": "승리의 여신: 니케",
     "titleEn": "GODDESS OF VICTORY: NIKKE",
     "aliases": [
-      "니케"
+      "니케",
+      "NIKKE"
     ],
     "developer": "SHIFT UP",
     "released": "2022-11",
@@ -412,6 +432,9 @@
     "id": "arknights",
     "title": "명일방주",
     "titleEn": "Arknights",
+    "aliases": [
+      "명방"
+    ],
     "developer": "Hypergryph",
     "released": "2020-01",
     "platforms": [
@@ -429,6 +452,11 @@
     "id": "p3r",
     "title": "페르소나 3 리로드",
     "titleEn": "Persona 3 Reload",
+    "aliases": [
+      "페르소나3",
+      "페르소나 3",
+      "P3R"
+    ],
     "developer": "ATLUS",
     "released": "2024-02",
     "platforms": [
@@ -470,6 +498,9 @@
     "id": "silverpalace",
     "title": "실버 팰리스",
     "titleEn": "Silver Palace",
+    "aliases": [
+      "실버팰리스"
+    ],
     "developer": "Silver Studio / Elementa",
     "released": "2026-12",
     "platforms": [
@@ -536,6 +567,9 @@
     "id": "metro2039",
     "title": "메트로 2039",
     "titleEn": "Metro 2039",
+    "aliases": [
+      "메트로2039"
+    ],
     "developer": "4A Games",
     "released": "2027-02",
     "platforms": [
@@ -568,7 +602,8 @@
     "upcoming": true,
     "aliases": [
       "페르소나4",
-      "P4R"
+      "P4R",
+      "페르소나 4"
     ],
     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2963950/d14b324cb0a9c42fde6f63f5c954fc501cff6fb1/header_2x.jpg?t=1795750339"
   },
@@ -608,7 +643,9 @@
     "upcoming": true,
     "aliases": [
       "파판7",
-      "FF7"
+      "FF7",
+      "파이널 판타지 7",
+      "파이널판타지7"
     ],
     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4354570/e1750093047ef96e99879977810c9b4c774bab68/header_2x.jpg?t=1793980510"
   },
@@ -629,7 +666,9 @@
     "featured": false,
     "upcoming": true,
     "aliases": [
-      "킹덤하츠"
+      "킹덤하츠",
+      "킹덤 하츠",
+      "KH4"
     ],
     "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3216600/cb9efcc0c932cb31f32d4f89c0709bcc805798eb/header_2x.jpg?t=1788158325"
   },
@@ -638,7 +677,8 @@
     "title": "에픽세븐",
     "titleEn": "Epic Seven",
     "aliases": [
-      "에픽7"
+      "에픽7",
+      "에픽 세븐"
     ],
     "developer": "스마일게이트",
     "released": "2018-08",
