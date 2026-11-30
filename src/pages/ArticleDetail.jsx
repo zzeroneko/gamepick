@@ -60,7 +60,7 @@ export default function ArticleDetail() {
         <img className="article-hero" src={item.image} alt="" referrerPolicy="no-referrer" />
       )}
 
-      {/* Gemini가 오늘 요약한 기사는 3줄 요약을, 그 뒤에 올라온 기사는 기사 첫머리를 보여 준다 */}
+      {/* Gemini가 오늘 요약한 기사는 요약을, 그 뒤에 올라온 기사는 기사 첫머리를 보여 준다 */}
       {aiSummary ? (
         <SummaryBox lines={aiSummary} source="기사" />
       ) : (

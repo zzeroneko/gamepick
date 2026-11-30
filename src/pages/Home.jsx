@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArticleCard, GameCard, Price, SectionHead, SteamCard } from '../components/Cards';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchDigest, fetchFeatured, fetchGameNews } from '../lib/api';
@@ -20,7 +20,36 @@ function Hero({ items }) {
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
   const [hovered, setHovered] = useState(false);
+  const dragStart = useRef(null);
+  const dragged = useRef(false);
   const item = items[index];
+
+  // 화살표·드래그로 옮기면 사용자가 보고 있는 것이므로 자동 넘김을 멈춘다
+  const go = (step) => {
+    setIndex((i) => (i + step + items.length) % items.length);
+    setPaused(true);
+  };
+
+  // 마우스·손가락으로 좌우로 50px 넘게 끌면 이전·다음 게임으로 넘긴다
+  const onPointerDown = (e) => {
+    dragStart.current = e.clientX;
+    dragged.current = false;
+  };
+  const onPointerUp = (e) => {
+    if (dragStart.current == null) return;
+    const dx = e.clientX - dragStart.current;
+    dragStart.current = null;
+    if (Math.abs(dx) < 50) return;
+    dragged.current = true;
+    go(dx < 0 ? 1 : -1);
+  };
+  // 끌고 난 직후의 클릭(링크 열림)은 막는다
+  const onClickCapture = (e) => {
+    if (!dragged.current) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dragged.current = false;
+  };
 
   // 6초마다 다음 게임으로 넘긴다. 마우스를 올리거나 멈춤을 누르면 멈춘다.
   useEffect(() => {
@@ -36,6 +65,10 @@ function Hero({ items }) {
       aria-label="지금 많이 팔리는 게임"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      onPointerDown={onPointerDown}
+      onPointerUp={onPointerUp}
+      onClickCapture={onClickCapture}
+      onDragStart={(e) => e.preventDefault()}
     >
       <img className="hero-bg" src={item.header_image} alt="" />
       <div className="hero-content">
@@ -49,6 +82,12 @@ function Hero({ items }) {
         </a>
       </div>
       <img className="hero-art" src={item.header_image} alt="" />
+      <button type="button" className="hero-nav hero-prev" onClick={() => go(-1)} aria-label="이전 게임">
+        ‹
+      </button>
+      <button type="button" className="hero-nav hero-next" onClick={() => go(1)} aria-label="다음 게임">
+        ›
+      </button>
       <div className="hero-controls">
         <button
           type="button"

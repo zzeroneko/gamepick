@@ -28,7 +28,6 @@ export async function getFeatured() {
     specials: pick('specials'),
     newReleases: pick('new_releases'),
     topSellers: pick('top_sellers'),
-    comingSoon: pick('coming_soon'),
   };
 }
 

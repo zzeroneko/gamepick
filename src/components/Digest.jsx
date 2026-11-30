@@ -16,7 +16,7 @@ export function IssueBox({ digest }) {
   );
 }
 
-// 기사·공지 상세 맨 위의 Gemini 3줄 요약
+// 기사·공지 상세 맨 위의 Gemini 짧은 요약
 export function SummaryBox({ lines, source = '공지' }) {
   if (!lines?.length) return null;
   return (

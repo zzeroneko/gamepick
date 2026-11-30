@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router';
-import { GameCard, SectionHead, SteamCard } from '../components/Cards';
+import { GameCard, SteamCard } from '../components/Cards';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
 import Tabs from '../components/Tabs';
 import { fetchFeatured } from '../lib/api';
@@ -11,7 +11,7 @@ import { usePageTitle } from '../lib/usePageTitle';
 const TABS = [
   { key: 'newReleases', label: '신작' },
   { key: 'topSellers', label: '최고 판매' },
-  { key: 'comingSoon', label: '출시 예정' },
+  { key: 'comingSoon', label: '출시 예정 기대작' },
 ];
 
 function SteamList({ featured, tab }) {
@@ -47,26 +47,17 @@ export default function Releases() {
     <>
       <div className="page-head">
         <h1>신작·인기</h1>
-        <p>Steam 한국 상점 기준</p>
+        <p>신작·최고 판매는 Steam 한국 상점 기준</p>
       </div>
 
       <Tabs tabs={TABS} value={tab} onChange={setTab} label="목록 종류" id="releases">
+        {/* 출시 예정은 Steam 목록(작은 게임 위주) 대신 GamePick이 고른 기대작만 보여 준다 */}
         {tab === 'comingSoon' ? (
-          <>
-            {/* GamePick이 고른 기대작을 먼저, 그 아래에 Steam이 보여 주는 출시 예정 목록을 둔다 */}
-            <section className="section">
-              <SectionHead title="기대작" />
-              <div className="grid grid-games">
-                {upcomingGames.map((g) => (
-                  <GameCard key={g.id} game={g} image={images[g.steamAppId]} />
-                ))}
-              </div>
-            </section>
-            <section className="section">
-              <SectionHead title="Steam 출시 예정" />
-              <SteamList featured={featured} tab={tab} />
-            </section>
-          </>
+          <div className="grid grid-games">
+            {upcomingGames.map((g) => (
+              <GameCard key={g.id} game={g} image={images[g.steamAppId]} />
+            ))}
+          </div>
         ) : (
           <SteamList featured={featured} tab={tab} />
         )}

@@ -467,10 +467,44 @@ main:focus {
   align-items: center;
   gap: 32px;
   min-height: 340px;
-  padding: 32px 40px 56px;
+  padding: 32px 72px 56px;
   overflow: hidden;
   border-radius: 20px;
   background: var(--surface);
+  touch-action: pan-y; /* 세로 스크롤은 그대로, 가로로 끄는 건 배너 넘기기 */
+  user-select: none;
+}
+
+/* 배너 좌우 끝의 이전·다음 버튼 */
+.hero-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0 0 4px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.hero-nav:hover {
+  background: rgb(0 0 0 / 0.7);
+}
+
+.hero-prev {
+  left: 14px;
+}
+
+.hero-next {
+  right: 14px;
 }
 
 .hero-loading {
@@ -897,6 +931,14 @@ main:focus {
     grid-template-columns: 1fr;
     gap: 16px;
     padding: 20px 20px 64px;
+  }
+
+  /* 좁은 화면에서는 그림 위에 겹쳐 둔다 */
+  .hero-nav {
+    top: 30%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.6rem;
   }
 
   .hero-art {

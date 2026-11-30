@@ -142,7 +142,8 @@
     "site": "https://worldofwarcraft.blizzard.com/ko-kr/",
     "color": "#1f5fa8",
     "summary": "아제로스를 무대로 한 MMORPG. 확장팩마다 새 대륙과 이야기가 열린다.",
-    "featured": true
+    "featured": true,
+    "image": "https://blz-contentstack-images.akamaized.net/v3/assets/blt9c12f249ac15c7ec/bltb5a24e5ab1e2cfb0/6a88e3589b942efdb6f74110/wow-thumbnail-homepage.jpg"
   },
   {
     "id": "gta6",
@@ -162,7 +163,8 @@
     "site": "https://www.rockstargames.com/ko/VI",
     "color": "#e0457b",
     "summary": "가상의 마이애미 '바이스 시티'를 무대로 한 GTA 시리즈 신작. PC판은 아직 발표되지 않았다.",
-    "featured": true
+    "featured": true,
+    "image": "https://cms-assets.xboxservices.com/assets/06/5c/065c5688-4401-43da-9d75-d64c505cc408.jpg"
   },
   {
     "id": "genshin",
@@ -343,7 +345,8 @@
     "site": "https://www.trickcal.com/",
     "color": "#e8789e",
     "summary": "동글동글한 2D 캐릭터 '사도'들을 모아 키우는 수집형 RPG. 국내 개발사 에피드게임즈가 만들었고, 2026년 11월 PC 버전이 나왔다.",
-    "featured": false
+    "featured": false,
+    "image": "https://www.trickcal.com/og/og_skinskin_renewa.png"
   },
   {
     "id": "nikke",
@@ -363,7 +366,8 @@
     "site": "https://nikke-kr.com/",
     "color": "#c2414b",
     "summary": "지상을 빼앗긴 인류를 위해 싸우는 니케 부대를 지휘하는 3인칭 슈팅 RPG. 엄폐와 조준 사격으로 진행한다.",
-    "featured": false
+    "featured": false,
+    "image": "https://nikke-kr.com/pc/ossweb-img/og_image.jpg"
   },
   {
     "id": "arknights",
@@ -416,7 +420,8 @@
     "site": "https://azurpromilia.nexon.com/",
     "color": "#5aa7c9",
     "summary": "벽람항로 제작사 만쥬게임즈의 오픈월드 RPG. 신비한 생명체 '키보'와 함께 판타지 대륙을 탐험한다. 국내 서비스는 넥슨이 맡았다.",
-    "featured": false
+    "featured": false,
+    "image": "https://azurpromilia-web.dn.nexoncdn.co.kr/events/2026/1120_milestone_91D8ED1060E8B2DC/meta.jpg"
   },
   {
     "id": "silverpalace",
