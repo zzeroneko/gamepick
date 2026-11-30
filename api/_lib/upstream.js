@@ -77,7 +77,8 @@ export async function getApp(appid) {
 
 // 게임사가 Steam에 올린 공지. lang_list=4_0 은 한국어(4)가 있으면 한국어, 없으면 영어(0)로 받는다.
 // 핫픽스·점검 연장 같은 짧은 알림은 빼므로, 조금 넉넉하게 받아서 count개만 남긴다.
-export async function getNews(appids, count = 5) {
+// 목록에는 본문 앞부분만 보내고, 공지 상세(full)일 때만 본문 전체를 보낸다.
+export async function getNews(appids, count = 5, full = false) {
   const ids = toIds(appids).slice(0, 12);
   const size = Math.min(Math.max(Number(count) || 5, 1), 10);
   const results = await Promise.allSettled(
@@ -100,7 +101,7 @@ export async function getNews(appids, count = 5) {
         appid: Number(ids[i]),
         title,
         url: `https://store.steampowered.com/news/app/${ids[i]}/view/${event.gid}`,
-        contents: decodeEntities(body.body ?? '').slice(0, 4000),
+        contents: full ? (body.body ?? '') : decodeEntities(body.body ?? '').slice(0, 800),
         korean: body.language === 4,
         date: body.posttime ?? event.rtime32_start_time,
       });
@@ -169,30 +170,6 @@ export async function getGameNews(count = 20) {
     if (list.length >= Math.min(Number(count) || 20, 30)) break;
   }
   return list;
-}
-
-// 앱스토어 한국 게임 순위 (매출·무료). 구글 플레이는 공개된 순위 API가 없다.
-const CHARTS = { grossing: 'topgrossingapplications', free: 'topfreeapplications' };
-
-export async function getMobileChart(kind = 'grossing', count = 10) {
-  const feed = CHARTS[kind] ?? CHARTS.grossing;
-  const size = Math.min(Math.max(Number(count) || 10, 1), 25);
-  const { data } = await getJson(`https://itunes.apple.com/kr/rss/${feed}/limit=${size}/genre=6014/json`);
-  return (data?.feed?.entry ?? []).map((entry, i) => {
-    const icons = entry['im:image'] ?? [];
-    const icon = icons[icons.length - 1]?.label ?? '';
-    const link = [entry.link].flat()[0];
-    return {
-      rank: i + 1,
-      id: entry.id?.attributes?.['im:id'],
-      name: decodeEntities(entry['im:name']?.label ?? ''),
-      developer: decodeEntities(entry['im:artist']?.label ?? ''),
-      genre: entry.category?.attributes?.label ?? '',
-      // 100px 아이콘 주소의 크기 부분을 바꾸면 더 큰 그림을 준다
-      icon: icon.replace(/\/\d+x\d+bb\./, '/200x200bb.'),
-      url: link?.attributes?.href ?? entry.id?.label ?? '',
-    };
-  });
 }
 
 const SORTS = new Set(['Savings', 'Price', 'Deal Rating', 'Reviews', 'Recent', 'Title']);

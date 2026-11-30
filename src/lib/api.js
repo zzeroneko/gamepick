@@ -2,7 +2,6 @@ import fallbackDeals from '../data/fallback/deals.json';
 import fallbackFeatured from '../data/fallback/featured.json';
 import fallbackGameNews from '../data/fallback/gamenews.json';
 import fallbackImages from '../data/fallback/images.json';
-import fallbackMobile from '../data/fallback/mobile.json';
 import fallbackNews from '../data/fallback/news.json';
 import fallbackPrices from '../data/fallback/prices.json';
 
@@ -14,7 +13,6 @@ const fallbacks = {
   deals: fallbackDeals,
   images: fallbackImages,
   gamenews: fallbackGameNews,
-  mobile: fallbackMobile,
 };
 
 const cache = new Map();
@@ -72,24 +70,9 @@ export async function fetchGameNews() {
   return { ...result, data: result.data.map(toArticle) };
 }
 
-// 매출·무료 순위를 함께 받는다. 저장본은 두 순위를 한 파일에 담았다.
-export async function fetchMobile() {
-  try {
-    const [grossing, free] = await Promise.all([
-      request('/api/mobile?chart=grossing&count=10'),
-      request('/api/mobile?chart=free&count=10'),
-    ]);
-    return { data: { grossing, free }, offline: false };
-  } catch (err) {
-    const saved = fallbacks.mobile;
-    if (saved?.data) return { data: saved.data, offline: true, savedAt: saved.savedAt };
-    throw err;
-  }
-}
-
-export async function fetchNews(appids, count = 5) {
+export async function fetchNews(appids, count = 5, full = false) {
   const result = await withFallback(
-    `/api/steam?type=news&appids=${appids.join(',')}&count=${count}`,
+    `/api/steam?type=news&appids=${appids.join(',')}&count=${count}${full ? '&full=1' : ''}`,
     'news',
   );
   if (result.offline) {

@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
-import { ArticleCard, GameCard, MobileRow, Price, SectionHead, SteamCard } from '../components/Cards';
+import { ArticleCard, GameCard, Price, SectionHead, SteamCard } from '../components/Cards';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
-import { fetchFeatured, fetchGameNews, fetchMobile } from '../lib/api';
+import { fetchFeatured, fetchGameNews } from '../lib/api';
 import { steamStore } from '../lib/format';
 import { allGames } from '../lib/games';
+
+// 홈 위쪽에 보여 줄 게임 (games.json 의 featured)
+const popular = allGames.filter((g) => g.featured);
 import { isHidden, withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { useImages } from '../lib/useImages';
@@ -79,19 +82,27 @@ export default function Home() {
   usePageTitle();
   const featured = useAsync(fetchFeatured, []);
   const news = useAsync(fetchGameNews, []);
-  const mobile = useAsync(fetchMobile, []);
   const images = useImages();
   const articles = withCategory(news.result?.data ?? []).filter((a) => !isHidden(a));
 
   const data = featured.result?.data;
-  const offline = featured.result?.offline || news.result?.offline || mobile.result?.offline;
-  const savedAt = featured.result?.savedAt || news.result?.savedAt || mobile.result?.savedAt;
+  const offline = featured.result?.offline || news.result?.offline;
+  const savedAt = featured.result?.savedAt || news.result?.savedAt;
 
   return (
     <>
       {featured.loading && <div className="hero hero-loading" aria-hidden="true" />}
       {data?.topSellers.length > 0 && <Hero items={data.topSellers.slice(0, 5)} />}
       {offline && <OfflineNote savedAt={savedAt} />}
+
+      <section className="section">
+        <SectionHead title="인기 게임" to="/games" more="전체 게임" />
+        <div className="grid grid-games">
+          {popular.map((g) => (
+            <GameCard key={g.id} game={g} image={images[g.steamAppId]} />
+          ))}
+        </div>
+      </section>
 
       <section className="section">
         <SectionHead title="최고 판매" to="/releases" />
@@ -103,37 +114,6 @@ export default function Home() {
               <SteamCard key={item.id} item={item} rank={i + 1} />
             ))}
           </div>
-        )}
-      </section>
-
-      <section className="section" aria-labelledby="mobile-title">
-        <div className="section-head">
-          <h2 id="mobile-title">모바일 인기 게임</h2>
-        </div>
-        {mobile.loading && <Loading rows={2} />}
-        {mobile.error && <ErrorBox onRetry={mobile.reload} />}
-        {mobile.result && (
-          <>
-            <div className="mobile-charts">
-              <div>
-                <h3>매출 순위</h3>
-                <ol className="mobile-list">
-                  {mobile.result.data.grossing.slice(0, 5).map((app) => (
-                    <MobileRow key={app.id} app={app} />
-                  ))}
-                </ol>
-              </div>
-              <div>
-                <h3>무료 순위</h3>
-                <ol className="mobile-list">
-                  {mobile.result.data.free.slice(0, 5).map((app) => (
-                    <MobileRow key={app.id} app={app} />
-                  ))}
-                </ol>
-              </div>
-            </div>
-            <p className="hint">앱스토어 한국 게임 순위입니다. 구글 플레이는 공개된 순위 정보가 없어 싣지 않았습니다.</p>
-          </>
         )}
       </section>
 
@@ -174,14 +154,6 @@ export default function Home() {
         )}
       </section>
 
-      <section className="section">
-        <SectionHead title="GamePick 추천" to="/games" more="전체 게임" />
-        <div className="grid grid-games">
-          {allGames.slice(0, 4).map((g) => (
-            <GameCard key={g.id} game={g} image={images[g.steamAppId]} />
-          ))}
-        </div>
-      </section>
     </>
   );
 }

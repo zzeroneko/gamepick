@@ -127,25 +127,6 @@ export function ArticleCard({ item, category }) {
   );
 }
 
-// 모바일 게임 순위 한 줄 (앱스토어)
-export function MobileRow({ app }) {
-  return (
-    <li className="mobile-row">
-      <span className="mobile-rank" aria-hidden="true">
-        {app.rank}
-      </span>
-      <img src={app.icon} alt="" loading="lazy" width="48" height="48" />
-      <div>
-        <a href={app.url} target="_blank" rel="noreferrer">
-          {app.name}
-          <span className="sr-only">(앱스토어, 새 창)</span>
-        </a>
-        <p className="meta">{app.developer}</p>
-      </div>
-    </li>
-  );
-}
-
 export function SectionHead({ title, to, more = '더 보기' }) {
   return (
     <div className="section-head">

@@ -1,17 +1,52 @@
 import { Link, useParams } from 'react-router';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchNews } from '../lib/api';
-import { formatDate, newsImages, newsParagraphs } from '../lib/format';
+import { formatDate } from '../lib/format';
 import { gameByAppId } from '../lib/games';
+import { parseNotice } from '../lib/notice';
 import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 
-// 추천 게임의 Steam 공지 한 건. 게임 상세와 같은 요청을 써서 캐시를 함께 쓴다.
+// 추천 게임의 Steam 공지 한 건. 본문 전체(full)를 받아 문단·그림·영상·상점 칸으로 나눠 그린다.
+// 공지 본문 블록 하나. 그림·영상·Steam 상점 칸은 공지에 넣은 자리에 그대로 보여 준다.
+function NoticeBlock({ block }) {
+  switch (block.type) {
+    case 'h':
+      return <h2>{block.text}</h2>;
+    case 'li':
+      return <p className="bullet">{block.text}</p>;
+    case 'img':
+      return <img className="notice-img" src={block.src} alt="" loading="lazy" />;
+    case 'youtube':
+      return (
+        <div className="notice-video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${block.id}`}
+            title="공지 영상 (YouTube)"
+            loading="lazy"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+          />
+        </div>
+      );
+    case 'steam':
+      return (
+        <iframe
+          className="notice-store"
+          src={`https://store.steampowered.com/widget/${block.id}/`}
+          title="Steam 상점 상품"
+          loading="lazy"
+        />
+      );
+    default:
+      return <p>{block.text}</p>;
+  }
+}
+
 export default function NoticeDetail() {
   const { appid, gid } = useParams();
   const id = Number(appid);
   const game = gameByAppId(id);
-  const news = useAsync(() => fetchNews([id], 5), [id]);
+  const news = useAsync(() => fetchNews([id], 5, true), [id]);
   const item = news.result?.data.find((n) => n.id === gid);
   usePageTitle(item?.title ?? '공지');
 
@@ -29,8 +64,7 @@ export default function NoticeDetail() {
     );
   }
 
-  const paragraphs = newsParagraphs(item.contents);
-  const [image] = newsImages(item.contents, 1);
+  const blocks = parseNotice(item.contents);
 
   return (
     <article className="detail article-detail">
@@ -47,28 +81,17 @@ export default function NoticeDetail() {
           {item.korean === false && <span className="tag tag-lang">영문</span>}
         </p>
         <h1 lang={item.korean === false ? 'en' : undefined}>{item.title}</h1>
+        <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
+          Steam에서 원문 보기<span className="sr-only">(새 창)</span>
+        </a>
       </header>
 
-      {image && <img className="article-hero" src={image} alt="" />}
-
       <section className="article-body" lang={item.korean === false ? 'en' : undefined}>
-        {paragraphs.map((line, i) => {
-          // 문단 앞 기호로 소제목(##)과 목록(•)을 나눈다
-          if (line.startsWith('## ')) return <h2 key={i}>{line.slice(3)}</h2>;
-          if (line.startsWith('• ')) {
-            return (
-              <p key={i} className="bullet">
-                {line.slice(2)}
-              </p>
-            );
-          }
-          return <p key={i}>{line}</p>;
-        })}
+        {blocks.map((block, i) => (
+          <NoticeBlock key={i} block={block} />
+        ))}
       </section>
       <p className="hint">게임사가 Steam에 올린 공지를 읽기 쉽게 정리했습니다. 긴 공지는 앞부분만 보입니다.</p>
-      <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
-        Steam에서 원문 보기<span className="sr-only">(새 창)</span>
-      </a>
     </article>
   );
 }

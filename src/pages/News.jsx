@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { ArticleCard, NewsCard } from '../components/Cards';
 import { Empty, ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { fetchGameNews, fetchNews } from '../lib/api';
@@ -6,13 +7,17 @@ import { LABELS, modelInfo } from '../lib/classify';
 import { gameByAppId, steamGames, steamIds } from '../lib/games';
 import { isHidden, withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
+import { useStoredState } from '../lib/useStoredState';
 import { usePageTitle } from '../lib/usePageTitle';
 
 const KINDS = ['R', 'U', 'S', 'E', 'I'];
 
 function GameNews() {
   const news = useAsync(fetchGameNews, []);
-  const [kind, setKind] = useState('');
+  // 분류도 주소에 담아 기사에서 돌아왔을 때 그대로 둔다
+  const [params, setParams] = useSearchParams();
+  const kind = KINDS.includes(params.get('kind')) ? params.get('kind') : '';
+  const setKind = (k) => setParams(k ? { kind: k } : {}, { replace: true });
   const [showAll, setShowAll] = useState(false);
   const list = withCategory(news.result?.data ?? []);
   const hidden = list.filter(isHidden).length;
@@ -65,37 +70,34 @@ function GameNews() {
   );
 }
 
+// 공지를 받을 게임은 사용자가 고르고 브라우저에 저장한다 (처음에는 전부)
 function Announcements() {
-  const [selected, setSelected] = useState(null);
-  const news = useAsync(() => fetchNews(steamIds, 4), []);
-  const items = (news.result?.data ?? []).filter((item) => !selected || item.appid === selected);
+  const [picked, setPicked] = useStoredState('gamepick:notice-games', steamIds);
+  const ids = steamIds.filter((id) => picked.includes(id));
+  const key = ids.join(',');
+  const news = useAsync(() => (ids.length ? fetchNews(ids, 4) : Promise.resolve(null)), [key]);
+  const items = news.result?.data ?? [];
+
+  const toggle = (id) =>
+    setPicked((list) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]));
 
   return (
     <>
       <fieldset className="chips chips-wrap">
-        <legend className="sr-only">게임 고르기</legend>
-        <label className="chip">
-          <input
-            type="radio"
-            name="news-game"
-            checked={selected === null}
-            onChange={() => setSelected(null)}
-          />
-          <span>전체</span>
-        </label>
+        <legend>공지를 받을 게임</legend>
         {steamGames.map((g) => (
           <label key={g.id} className="chip">
             <input
-              type="radio"
-              name="news-game"
-              checked={selected === g.steamAppId}
-              onChange={() => setSelected(g.steamAppId)}
+              type="checkbox"
+              checked={picked.includes(g.steamAppId)}
+              onChange={() => toggle(g.steamAppId)}
             />
             <span>{g.title}</span>
           </label>
         ))}
       </fieldset>
 
+      {ids.length === 0 && <Empty>공지를 받을 게임을 하나 이상 골라 주세요.</Empty>}
       {news.loading && <Loading rows={4} />}
       {news.error && <ErrorBox onRetry={news.reload} />}
       {news.result && (
@@ -113,7 +115,10 @@ function Announcements() {
               ))}
             </div>
           )}
-          <p className="hint">게임사가 Steam에 올린 공지입니다. 한국어 공지가 있으면 한국어로, 없으면 영문으로 보여 주고, 핫픽스·점검 연장 같은 짧은 알림은 뺐습니다.</p>
+          <p className="hint">
+            게임사가 Steam에 올린 공지입니다. 고른 게임은 이 브라우저에 저장됩니다. 한국어 공지가 없으면 영문으로
+            보여 주고, 핫픽스·점검 연장 같은 짧은 알림은 뺐습니다.
+          </p>
         </>
       )}
     </>
@@ -127,7 +132,10 @@ const TABS = [
 
 export default function News() {
   usePageTitle('소식');
-  const [tab, setTab] = useState('news');
+  // 탭을 주소(?tab=notice)에 담아, 공지를 보고 뒤로 가도 같은 탭으로 돌아오게 한다
+  const [params, setParams] = useSearchParams();
+  const tab = params.get('tab') === 'notice' ? 'notice' : 'news';
+  const setTab = (next) => setParams(next === 'news' ? {} : { tab: next }, { replace: true });
 
   // 좌우 방향키로 탭을 옮긴다
   const onKeyDown = (e) => {

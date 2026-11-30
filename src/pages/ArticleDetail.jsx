@@ -49,6 +49,9 @@ export default function ArticleDetail() {
           {item.source} · <time dateTime={new Date(item.date * 1000).toISOString()}>{formatDate(item.date)}</time>
         </p>
         <h1>{item.title}</h1>
+        <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
+          원문 기사 보기<span className="sr-only">({item.source}, 새 창)</span>
+        </a>
       </header>
 
       {item.image && (
@@ -68,9 +71,6 @@ export default function ArticleDetail() {
           </ul>
         )}
         <p className="hint">기사 앞부분만 옮겼습니다. 전체 기사는 원문에서 읽어 주세요.</p>
-        <a className="btn btn-primary" href={item.url} target="_blank" rel="noreferrer">
-          원문 기사 보기<span className="sr-only">({item.source}, 새 창)</span>
-        </a>
       </section>
 
       {games.length > 0 && (

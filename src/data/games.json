@@ -57,7 +57,7 @@
     "site": "https://zenless.hoyoverse.com/ko-kr/",
     "color": "#d9a71a",
     "summary": "재난 이후의 도시 뉴에리두에서 프록시가 되어 공동(Hollow)을 탐사하는 도시 판타지 액션 게임.",
-    "featured": false
+    "featured": true
   },
   {
     "id": "wuwa",
@@ -81,77 +81,24 @@
     "featured": true
   },
   {
-    "id": "bluearchive",
-    "title": "블루 아카이브",
-    "titleEn": "Blue Archive",
-    "developer": "NEXON Games",
-    "released": "2021-11",
+    "id": "limbus",
+    "title": "림버스 컴퍼니",
+    "titleEn": "Limbus Company",
+    "aliases": [
+      "림버스"
+    ],
+    "developer": "Project Moon",
+    "released": "2023-02",
     "platforms": [
       "PC",
       "모바일"
     ],
-    "genre": "수집형 RPG",
-    "steamAppId": 3557620,
-    "site": "https://bluearchive.nexon.com/",
-    "color": "#2f9bf0",
-    "summary": "학원도시 키보토스의 선생님이 되어 학생들과 사건을 해결하는 수집형 RPG. 학교별 이야기와 실시간 전술 전투로 구성된다.",
+    "genre": "턴제 RPG",
+    "steamAppId": 1973530,
+    "site": "https://limbuscompany.com/",
+    "color": "#a3302a",
+    "summary": "12명의 수감자를 이끌고 황금가지를 찾아 도시를 떠도는 턴제 RPG. 합 겨루기 방식의 전투가 특징이다.",
     "featured": true
-  },
-  {
-    "id": "nikke",
-    "title": "승리의 여신: 니케",
-    "titleEn": "GODDESS OF VICTORY: NIKKE",
-    "aliases": [
-      "니케"
-    ],
-    "developer": "SHIFT UP",
-    "released": "2022-11",
-    "platforms": [
-      "PC",
-      "모바일"
-    ],
-    "genre": "슈팅 RPG",
-    "steamAppId": null,
-    "site": "https://nikke-kr.com/",
-    "color": "#c2414b",
-    "summary": "지상을 빼앗긴 인류를 위해 싸우는 니케 부대를 지휘하는 3인칭 슈팅 RPG. 엄폐와 조준 사격으로 진행한다.",
-    "featured": false
-  },
-  {
-    "id": "umamusume",
-    "title": "우마무스메 프리티 더비",
-    "titleEn": "Umamusume: Pretty Derby",
-    "aliases": [
-      "우마무스메"
-    ],
-    "developer": "Cygames",
-    "released": "2021-02",
-    "platforms": [
-      "PC",
-      "모바일"
-    ],
-    "genre": "육성 시뮬레이션",
-    "steamAppId": 3224770,
-    "site": "https://umamusume.com/",
-    "color": "#3bb36b",
-    "summary": "트레이너가 되어 우마무스메를 육성하고 레이스 우승을 노리는 육성 시뮬레이션. Steam판은 글로벌(영어) 버전이다.",
-    "featured": false
-  },
-  {
-    "id": "arknights",
-    "title": "명일방주",
-    "titleEn": "Arknights",
-    "developer": "Hypergryph",
-    "released": "2020-01",
-    "platforms": [
-      "모바일"
-    ],
-    "genre": "타워 디펜스",
-    "steamAppId": null,
-    "site": "https://www.arknights.global/",
-    "color": "#4b5563",
-    "summary": "광석병이 퍼진 세계에서 제약회사 로도스 아일랜드의 박사가 되어 오퍼레이터를 배치하는 전략 타워 디펜스.",
-    "featured": false
   },
   {
     "id": "endfield",
@@ -175,23 +122,96 @@
     "featured": true
   },
   {
-    "id": "limbus",
-    "title": "림버스 컴퍼니",
-    "titleEn": "Limbus Company",
-    "aliases": [
-      "림버스"
-    ],
-    "developer": "Project Moon",
-    "released": "2023-02",
+    "id": "bluearchive",
+    "title": "블루 아카이브",
+    "titleEn": "Blue Archive",
+    "developer": "NEXON Games",
+    "released": "2021-11",
     "platforms": [
       "PC",
       "모바일"
     ],
-    "genre": "턴제 RPG",
-    "steamAppId": 1973530,
-    "site": "https://limbuscompany.com/",
-    "color": "#a3302a",
-    "summary": "12명의 수감자를 이끌고 황금가지를 찾아 도시를 떠도는 턴제 RPG. 합 겨루기 방식의 전투가 특징이다.",
+    "genre": "수집형 RPG",
+    "steamAppId": 3557620,
+    "site": "https://bluearchive.nexon.com/",
+    "color": "#2f9bf0",
+    "summary": "학원도시 키보토스의 선생님이 되어 학생들과 사건을 해결하는 수집형 RPG. 학교별 이야기와 실시간 전술 전투로 구성된다.",
+    "featured": true
+  },
+  {
+    "id": "umamusume",
+    "title": "우마무스메 프리티 더비",
+    "titleEn": "Umamusume: Pretty Derby",
+    "aliases": [
+      "우마무스메"
+    ],
+    "developer": "Cygames",
+    "released": "2021-02",
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
+    "genre": "육성 시뮬레이션",
+    "steamAppId": 3224770,
+    "site": "https://umamusume.com/",
+    "color": "#3bb36b",
+    "summary": "트레이너가 되어 우마무스메를 육성하고 레이스 우승을 노리는 육성 시뮬레이션. Steam판은 글로벌(영어) 버전이다.",
+    "featured": true
+  },
+  {
+    "id": "trickcal",
+    "title": "트릭컬 리바이브",
+    "titleEn": "Trickcal Re:VIVE",
+    "aliases": [
+      "트릭컬"
+    ],
+    "developer": "에피드게임즈",
+    "released": "2023-09",
+    "platforms": [
+      "모바일",
+      "PC"
+    ],
+    "genre": "수집형 RPG",
+    "steamAppId": null,
+    "site": "https://www.trickcal.com/",
+    "color": "#e8789e",
+    "summary": "동글동글한 2D 캐릭터 '사도'들을 모아 키우는 수집형 RPG. 국내 개발사 에피드게임즈가 만들었고, 2026년 11월 PC 버전이 나왔다.",
+    "featured": true
+  },
+  {
+    "id": "nikke",
+    "title": "승리의 여신: 니케",
+    "titleEn": "GODDESS OF VICTORY: NIKKE",
+    "aliases": [
+      "니케"
+    ],
+    "developer": "SHIFT UP",
+    "released": "2022-11",
+    "platforms": [
+      "PC",
+      "모바일"
+    ],
+    "genre": "슈팅 RPG",
+    "steamAppId": null,
+    "site": "https://nikke-kr.com/",
+    "color": "#c2414b",
+    "summary": "지상을 빼앗긴 인류를 위해 싸우는 니케 부대를 지휘하는 3인칭 슈팅 RPG. 엄폐와 조준 사격으로 진행한다.",
+    "featured": false
+  },
+  {
+    "id": "arknights",
+    "title": "명일방주",
+    "titleEn": "Arknights",
+    "developer": "Hypergryph",
+    "released": "2020-01",
+    "platforms": [
+      "모바일"
+    ],
+    "genre": "타워 디펜스",
+    "steamAppId": null,
+    "site": "https://www.arknights.global/",
+    "color": "#4b5563",
+    "summary": "광석병이 퍼진 세계에서 제약회사 로도스 아일랜드의 박사가 되어 오퍼레이터를 배치하는 전략 타워 디펜스.",
     "featured": false
   },
   {

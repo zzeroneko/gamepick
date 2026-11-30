@@ -9,7 +9,7 @@ const json = (body, status = 200, maxAge = 600) =>
     },
   });
 
-// /api/steam?type=featured | prices&appids=1,2 | images&appids=1,2 | app&appid=1 | news&appids=1,2&count=5
+// /api/steam?type=featured | prices&appids=1,2 | images&appids=1,2 | app&appid=1 | news&appids=1,2&count=5[&full=1]
 export async function GET(request) {
   const params = new URL(request.url).searchParams;
   try {
@@ -23,7 +23,11 @@ export async function GET(request) {
       case 'app':
         return json(await getApp(params.get('appid')), 200, 3600);
       case 'news':
-        return json(await getNews(params.get('appids'), params.get('count')), 200, 1800);
+        return json(
+          await getNews(params.get('appids'), params.get('count'), params.get('full') === '1'),
+          200,
+          1800,
+        );
       default:
         return json({ error: 'unknown type' }, 400);
     }

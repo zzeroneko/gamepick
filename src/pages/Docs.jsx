@@ -10,8 +10,10 @@ import formatSrc from '../lib/format.js?raw';
 import gamesSrc from '../lib/games.js?raw';
 import naiveBayesSrc from '../lib/naiveBayes.js?raw';
 import newsSrc from '../lib/news.js?raw';
+import noticeSrc from '../lib/notice.js?raw';
 import { snippet } from '../lib/snippet';
 import useAsyncSrc from '../lib/useAsync.js?raw';
+import storedSrc from '../lib/useStoredState.js?raw';
 import { usePageTitle } from '../lib/usePageTitle';
 import dealsSrc from './Deals.jsx?raw';
 import { CHECKLIST, NA, NO, OK } from './docs/checklist';
@@ -66,18 +68,9 @@ const FUNCTIONS = [
         file: 'api/_lib/text.js',
         code: snippet(textSrc, 'export function decodeEntities'),
         role: '&amp;, &#039; 같은 HTML 문자 표기를 원래 글자로 되돌린다.',
-        when: 'getGameNews, getNews, getMobileChart가 제목과 본문을 정리할 때.',
+        when: 'getGameNews와 getNews가 제목과 본문을 정리할 때.',
         how: 'RSS 제목은 "&amp;#039;"처럼 두 번 감싸여 오는 경우가 있어, 글이 더 바뀌지 않을 때까지(최대 3번) 되풀이해 푼다. 숫자 표기(&#39;, &#x27;)와 이름 표기(&amp;, &quot;)를 모두 처리한다.',
         result: "'키마' 처럼 사람이 읽는 글자.",
-      },
-      {
-        name: 'getMobileChart(kind, count)',
-        file: 'api/_lib/upstream.js',
-        code: snippet(upstreamSrc, 'export async function getMobileChart'),
-        role: '앱스토어 한국 게임 매출·무료 순위를 받는다.',
-        when: '홈의 "모바일 인기 게임"이 /api/mobile?chart=grossing|free 를 요청할 때.',
-        how: '애플이 공개한 순위 RSS(JSON)를 부르고, 항목마다 이름, 개발사, 아이콘, 앱스토어 주소를 꺼낸다. 아이콘 주소의 크기 부분을 200x200으로 바꿔 선명한 그림을 받는다. 구글 플레이는 공개된 순위 API가 없어 쓰지 않았다.',
-        result: '{ rank, id, name, developer, genre, icon, url } 배열.',
       },
       {
         name: 'GET(request)',
@@ -148,8 +141,8 @@ const FUNCTIONS = [
         file: 'src/lib/format.js',
         code: snippet(formatSrc, 'export function cleanNewsText'),
         role: 'Steam 공지 본문에서 꾸밈 기호를 지워 읽을 수 있는 글로 만든다.',
-        when: '소식 카드(NewsCard)를 그릴 때와 newsParagraphs가 문단을 정리할 때.',
-        how: '정규식으로 이미지 자리표시자({STEAM_CLAN_IMAGE}), [b] 같은 BBCode, HTML 태그, 주소를 지우고 &amp; 같은 문자를 되돌린 뒤 공백을 하나로 줄인다.',
+        when: '소식 카드(NewsCard)에 공지 앞부분을 보여 줄 때.',
+        how: '역슬래시가 붙은 대괄호(\\[)는 글자로 남기고, 이미지 자리표시자({STEAM_CLAN_IMAGE}), [b] 같은 BBCode, HTML 태그, 주소를 지운다. &amp; 같은 문자를 되돌린 뒤 공백을 하나로 줄인다.',
         result: '두 줄까지만 보이는 요약 글.',
       },
       {
@@ -244,13 +237,22 @@ const FUNCTIONS = [
         result: '게임 배열. 누르면 그 게임의 상세 페이지로 간다.',
       },
       {
-        name: 'newsParagraphs(text)',
-        file: 'src/lib/format.js',
-        code: snippet(formatSrc, 'export function newsParagraphs'),
-        role: 'Steam 공지 본문을 문단·소제목·목록으로 나눈다.',
+        name: 'parseNotice(body)',
+        file: 'src/lib/notice.js',
+        code: snippet(noticeSrc, 'export function parseNotice'),
+        role: 'Steam 공지 본문을 문단·소제목·목록·그림·영상·상점 칸 블록으로 나눈다.',
         when: '공지 상세 페이지(NoticeDetail)를 그릴 때.',
-        how: '그림 태그를 지우고 [h2]는 "## ", [*]는 "• "로 표시한 뒤 [p], [br] 같은 줄바꿈 태그에서 나눈다. 문단마다 cleanNewsText로 남은 기호를 지운다.',
-        result: '문자열 배열. "## "로 시작하면 소제목, "• "로 시작하면 목록으로 그린다.',
+        how: '\\[ 처럼 역슬래시가 붙은 대괄호는 글자라서 먼저 다른 문자로 바꿔 둔다. [previewyoutube]는 영상, [dynamiclink]의 상점 주소는 Steam 상점 칸, [img]는 그림 표시로 바꾸고, [p]·[br] 같은 줄바꿈 기호에서 나눈 뒤 남은 꾸밈 기호를 지운다. "[신규 캐릭터]"처럼 대괄호만 있는 줄은 소제목으로 쓴다.',
+        result: "{ type: 'p' | 'h' | 'li' | 'img' | 'youtube' | 'steam' } 배열. 영상은 YouTube, 상점 칸은 Steam 위젯으로 공지 안의 같은 자리에 보여 준다.",
+      },
+      {
+        name: 'useStoredState(key, initial)',
+        file: 'src/lib/useStoredState.js',
+        code: snippet(storedSrc, 'export function useStoredState'),
+        role: '값을 브라우저(localStorage)에 저장해 다음 방문에도 유지한다.',
+        when: '소식 페이지에서 "공지를 받을 게임"을 고를 때.',
+        how: '처음에 저장된 값을 읽고, 값이 바뀔 때마다 JSON으로 저장한다. 사생활 보호 모드처럼 저장소를 못 쓰면 오류 없이 기본값으로 동작한다.',
+        result: '[값, 값을 바꾸는 함수]. useState와 같은 모양으로 쓴다.',
       },
     ],
   },

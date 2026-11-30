@@ -31,9 +31,12 @@ export function formatMonth(yyyyMm) {
   return `${y}년 ${Number(m)}월`;
 }
 
-// Steam 뉴스 본문에는 BBCode, HTML, 이미지 자리표시자가 섞여 있다
+// Steam 뉴스 본문에는 BBCode, HTML, 이미지 자리표시자가 섞여 있다.
+// \[ 처럼 역슬래시가 붙은 대괄호는 글자이므로 지우지 않는다.
 export function cleanNewsText(text = '') {
   return text
+    .replace(/\\\[/g, '\u0001')
+    .replace(/\\\]/g, '\u0002')
     .replace(/\{STEAM_CLAN_IMAGE\}\S*/g, '')
     .replace(/\[\/?[^\]]+\]/g, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -44,6 +47,8 @@ export function cleanNewsText(text = '') {
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&amp;/g, '&')
+    .replace(/\u0001/g, '[')
+    .replace(/\u0002/g, ']')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -52,29 +57,3 @@ export const steamHeader = (appid) =>
   `https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/${appid}/header.jpg`;
 
 export const steamStore = (appid) => `https://store.steampowered.com/app/${appid}/`;
-
-const CLAN_IMAGES = 'https://clan.akamai.steamstatic.com/images/';
-
-// Steam 공지 본문을 문단 배열로 바꾼다. 줄바꿈 역할을 하는 태그는 문단 경계로 쓴다.
-export function newsParagraphs(text = '', max = 30) {
-  return text
-    .replace(/\[img[^\]]*\]([^[]*\[\/img\])?|<img[^>]*>/gi, '')
-    .replace(/\[h\d\]|<h\d[^>]*>/gi, '\n## ')
-    .replace(/\[\*\]/g, '\n• ')
-    .replace(/\[\/?(p|h\d|list|olist|br|hr)[^\]]*\]|<\/?(p|h\d|ul|ol|li|br|hr)[^>]*>/gi, '\n')
-    .split(/\n+/)
-    .map(cleanNewsText)
-    .filter((line) => line && line !== '•' && line !== '##')
-    .slice(0, max);
-}
-
-// 본문에 들어 있는 그림 주소. {STEAM_CLAN_IMAGE} 는 Steam 그림 서버 주소의 자리표시자다.
-export function newsImages(text = '', max = 2) {
-  const found = [
-    ...text.matchAll(/\[img(?:\s+src=["']?([^"'\]\s]+)["']?)?[^\]]*\](?:([^[]*)\[\/img\])?/gi),
-  ].map((m) => (m[1] || m[2] || '').trim());
-  return [...new Set(found)]
-    .map((src) => src.replace('{STEAM_CLAN_IMAGE}/', CLAN_IMAGES).replace('{STEAM_CLAN_IMAGE}', CLAN_IMAGES))
-    .filter((src) => /^https:\/\//.test(src))
-    .slice(0, max);
-}
