@@ -25,12 +25,13 @@ export function Price({ price, isFree }) {
 // 직접 고른 게임 카드. 이미지가 없거나 못 불러오면 색 배경에 영어 제목을 넣는다.
 export function GameCard({ game, price, image }) {
   const [broken, setBroken] = useState(false);
-  const src = image || (game.steamAppId ? steamHeader(game.steamAppId) : null);
+  // Steam 헤더 → games.json 의 image(Steam에 없는 게임은 Epic 등 상점 이미지) → 색 배경 순
+  const src = image || game.image || (game.steamAppId ? steamHeader(game.steamAppId) : null);
   return (
     <Link to={`/games/${game.id}`} className="card game-card">
       <div className="thumb" style={{ '--tile': game.color }}>
         {src && !broken ? (
-          <img src={src} alt="" loading="lazy" onError={() => setBroken(true)} />
+          <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
         ) : (
           <span className="thumb-title" aria-hidden="true">
             {game.titleEn}

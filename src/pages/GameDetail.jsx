@@ -107,7 +107,9 @@ export default function GameDetail() {
           </a>
         </div>
         <div className="detail-side">
-          {images[game.steamAppId] && <img src={images[game.steamAppId]} alt="" className="detail-img" />}
+          {(images[game.steamAppId] || game.image) && (
+            <img src={images[game.steamAppId] || game.image} alt="" className="detail-img" referrerPolicy="no-referrer" />
+          )}
           <dl className="info-list">
           <div>
             <dt>개발</dt>

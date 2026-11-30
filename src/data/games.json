@@ -19,7 +19,8 @@
     "site": "https://www.leagueoflegends.com/ko-kr/",
     "color": "#c8a95a",
     "summary": "다섯 명씩 두 팀이 상대 본진을 부수는 AOS 게임. 국내 PC방 점유율 1위를 오래 지켜 왔다.",
-    "featured": true
+    "featured": true,
+    "image": "https://cdn1.epicgames.com/offer/24b9b5e323bc40eea252a10cdd3b2f10/EGS_LeagueofLegends_RiotGames_S1_2560x1440-47eb328eac5ddd63ebd096ded7d0d5ab?resize=1&w=640&h=360&quality=medium"
   },
   {
     "id": "fconline",
@@ -59,7 +60,8 @@
     "site": "https://playvalorant.com/ko-kr/",
     "color": "#ff4655",
     "summary": "요원마다 다른 스킬을 쓰는 5대5 전술 FPS.",
-    "featured": true
+    "featured": true,
+    "image": "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-3f7a97d6442c4dd8bab8544872738fc0?resize=1&w=640&h=360&quality=medium"
   },
   {
     "id": "pubg",
@@ -99,7 +101,8 @@
     "site": "https://maplestory.nexon.com/",
     "color": "#f08a24",
     "summary": "횡스크롤 MMORPG. 20년 넘게 서비스하며 대규모 업데이트를 이어 오고 있다.",
-    "featured": true
+    "featured": true,
+    "image": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/216150/header.jpg"
   },
   {
     "id": "lostark",
@@ -118,7 +121,8 @@
     "site": "https://lostark.game.onstove.com/",
     "color": "#3b4a6b",
     "summary": "쿼터뷰 액션 MMORPG. 국내는 스마일게이트의 STOVE에서 서비스한다.",
-    "featured": true
+    "featured": true,
+    "image": "https://shared.cloudflare.steamstatic.com/store_item_assets/steam/apps/1599340/header.jpg"
   },
   {
     "id": "wow",
@@ -176,7 +180,8 @@
     "site": "https://genshin.hoyoverse.com/ko/",
     "color": "#4f7cc9",
     "summary": "일곱 원소가 흐르는 대륙 티바트를 여행하며 사라진 혈육을 찾는 오픈월드 액션 RPG. 원소 반응을 조합하는 전투가 핵심이다.",
-    "featured": true
+    "featured": true,
+    "image": "https://cdn1.epicgames.com/spt-assets/99dc46c68ea14324964a856d18dcac5b/genshin-impact-7eimy.jpg?resize=1&w=640&h=360&quality=medium"
   },
   {
     "id": "starrail",
@@ -197,7 +202,8 @@
     "site": "https://hsr.hoyoverse.com/ko-kr/",
     "color": "#6b5bd6",
     "summary": "은하열차를 타고 여러 행성을 오가는 우주 판타지 턴제 RPG. 약점 격파와 행동 순서를 노리는 전투가 특징이다.",
-    "featured": true
+    "featured": true,
+    "image": "https://cdn1.epicgames.com/spt-assets/6f3979ff608f42e286c83507a69b27f5/honkai-star-rail-lcif7.jpg?resize=1&w=640&h=360&quality=medium"
   },
   {
     "id": "zzz",
@@ -214,7 +220,7 @@
       "콘솔"
     ],
     "genre": "액션",
-    "steamAppId": null,
+    "steamAppId": 4162040,
     "site": "https://zenless.hoyoverse.com/ko-kr/",
     "color": "#d9a71a",
     "summary": "재난 이후의 도시 뉴에리두에서 프록시가 되어 공동(Hollow)을 탐사하는 도시 판타지 액션 게임.",
@@ -393,26 +399,6 @@
     "featured": false
   },
   {
-    "id": "yumia",
-    "title": "유미아의 아틀리에",
-    "titleEn": "Atelier Yumia",
-    "aliases": [
-      "유미아"
-    ],
-    "developer": "KOEI TECMO / Gust",
-    "released": "2025-03",
-    "platforms": [
-      "PC",
-      "콘솔"
-    ],
-    "genre": "액션 RPG",
-    "steamAppId": 3123410,
-    "site": "https://store.steampowered.com/app/3123410/",
-    "color": "#c98a3e",
-    "summary": "연금술이 금기가 된 세계에서 연금술사 유미아가 진실을 찾아 여행하는 RPG. 채집과 조합이 중심이다.",
-    "featured": false
-  },
-  {
     "id": "promilia",
     "title": "아주르 프로밀리아",
     "titleEn": "Azur Promilia",
@@ -431,6 +417,26 @@
     "color": "#5aa7c9",
     "summary": "벽람항로 제작사 만쥬게임즈의 오픈월드 RPG. 신비한 생명체 '키보'와 함께 판타지 대륙을 탐험한다. 국내 서비스는 넥슨이 맡았다.",
     "featured": false
+  },
+  {
+    "id": "silverpalace",
+    "title": "실버 팰리스",
+    "titleEn": "Silver Palace",
+    "developer": "Silver Studio / Elementa",
+    "released": "2026-12",
+    "platforms": [
+      "PC",
+      "모바일",
+      "콘솔"
+    ],
+    "genre": "오픈월드 액션 RPG",
+    "steamAppId": null,
+    "site": "https://store.epicgames.com/p/silver-palace-9c18fb",
+    "image": "https://cdn1.epicgames.com/spt-assets/d57a5df9ceed49b8ba36109ae58ba760/silver-palace-1l8fq.jpg?resize=1&w=640&h=360&quality=medium",
+    "color": "#8f9bb3",
+    "summary": "탐정이 되어 도시의 사건을 쫓는 무료 오픈월드 액션 RPG. 12월 14일 전 세계 동시 출시 예정이다.",
+    "featured": false,
+    "upcoming": true
   },
   {
     "id": "ananta",

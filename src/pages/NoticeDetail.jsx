@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router';
 import { ErrorBox, Loading, OfflineNote } from '../components/Status';
 import { NoticeSummary } from '../components/Digest';
-import { fetchDigest, fetchNews } from '../lib/api';
+import { fetchApp, fetchDigest, fetchNews } from '../lib/api';
 import { formatDate } from '../lib/format';
 import { gameByAppId } from '../lib/games';
 import { noticeTextLength, parseNotice, SUMMARY_MIN_TEXT } from '../lib/notice';
@@ -30,17 +30,25 @@ function NoticeBlock({ block }) {
         </div>
       );
     case 'steam':
-      return (
-        <iframe
-          className="notice-store"
-          src={`https://store.steampowered.com/widget/${block.id}/`}
-          title="Steam 상점 상품"
-          loading="lazy"
-        />
-      );
+      return <StoreWidget appid={block.id} />;
     default:
       return <p>{block.text}</p>;
   }
+}
+
+// Steam 상점 위젯. 한국 상점에서 팔지 않는 상품(예: 우마무스메 글로벌판)은 위젯이 "오류"만 보여 주므로,
+// 먼저 한국 상점 정보를 받아 보고 있을 때만 띄운다
+function StoreWidget({ appid }) {
+  const app = useAsync(() => fetchApp(appid), [appid]);
+  if (!app.result) return null;
+  return (
+    <iframe
+      className="notice-store"
+      src={`https://store.steampowered.com/widget/${appid}/`}
+      title={`Steam 상점: ${app.result.data.name}`}
+      loading="lazy"
+    />
+  );
 }
 
 export default function NoticeDetail() {
