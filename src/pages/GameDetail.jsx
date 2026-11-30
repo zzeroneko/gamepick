@@ -89,7 +89,7 @@ function RelatedNews({ game }) {
 const storeLabel = (url) => {
   if (url.includes('steampowered')) return 'Steam 상점';
   if (url.includes('play.google')) return 'Google Play';
-  if (url.includes('epicgames')) return 'Epic 상점';
+  if (url.includes('epicgames')) return '에픽게임즈 상점';
   return '공식 사이트';
 };
 
