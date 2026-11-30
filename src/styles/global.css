@@ -1431,13 +1431,22 @@ main:focus {
   margin-top: 16px;
 }
 
+/* 게임메카 페이지 머리 높이만큼 iframe을 위로 올려 가린다 */
 .article-frame {
-  display: block;
-  width: 100%;
+  --frame-crop: 164px;
   height: min(1200px, 80vh);
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: #fff;
+}
+
+.article-frame iframe {
+  display: block;
+  width: 100%;
+  height: calc(100% + var(--frame-crop));
+  margin-top: calc(-1 * var(--frame-crop));
+  border: 0;
 }
 
 /* Gemini 요약 */
