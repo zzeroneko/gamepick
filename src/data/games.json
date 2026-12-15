@@ -386,6 +386,31 @@
     "image": "https://umamusume.kakaogames.com/assets/umamusume-v2.jpg"
   },
   {
+    "id": "silverpalace",
+    "title": "실버 팰리스",
+    "titleEn": "Silver Palace",
+    "aliases": [
+      "실버팰리스"
+    ],
+    "developer": "Silver Studio / Elementa",
+    "released": "2026-12",
+    "platforms": [
+      "PC",
+      "모바일",
+      "콘솔"
+    ],
+    "genre": "오픈월드 액션 RPG",
+    "steamAppId": null,
+    "site": "https://store.epicgames.com/ko/p/silver-palace-9c18fb",
+    "stores": [
+      "https://play.google.com/store/apps/details?id=com.elementagames.silverpalace.google&hl=ko&gl=KR"
+    ],
+    "pricing": "기본 무료 (인앱 결제)",
+    "image": "https://cdn1.epicgames.com/spt-assets/d57a5df9ceed49b8ba36109ae58ba760/silver-palace-1l8fq.jpg?resize=1&w=1280&h=720&quality=high",
+    "summary": "탐정이 되어 도시의 사건을 쫓는 무료 오픈월드 액션 RPG. 2026년 12월 14일 전 세계에 동시 출시됐다.",
+    "featured": true
+  },
+  {
     "id": "trickcal",
     "title": "트릭컬 리바이브",
     "titleEn": "Trickcal Re:VIVE",
@@ -502,32 +527,6 @@
     "summary": "벽람항로 제작사 만쥬게임즈의 오픈월드 RPG. 신비한 생명체 '키보'와 함께 판타지 대륙을 탐험한다. 국내 서비스는 넥슨이 맡았다.",
     "featured": false,
     "image": "https://azurpromilia-web.dn.nexoncdn.co.kr/events/2026/1120_milestone_91D8ED1060E8B2DC/meta.jpg"
-  },
-  {
-    "id": "silverpalace",
-    "title": "실버 팰리스",
-    "titleEn": "Silver Palace",
-    "aliases": [
-      "실버팰리스"
-    ],
-    "developer": "Silver Studio / Elementa",
-    "released": "2026-12",
-    "platforms": [
-      "PC",
-      "모바일",
-      "콘솔"
-    ],
-    "genre": "오픈월드 액션 RPG",
-    "steamAppId": null,
-    "site": "https://store.epicgames.com/ko/p/silver-palace-9c18fb",
-    "stores": [
-      "https://play.google.com/store/apps/details?id=com.elementagames.silverpalace.google&hl=ko&gl=KR"
-    ],
-    "pricing": "기본 무료 예정",
-    "image": "https://cdn1.epicgames.com/spt-assets/d57a5df9ceed49b8ba36109ae58ba760/silver-palace-1l8fq.jpg?resize=1&w=1280&h=720&quality=high",
-    "summary": "탐정이 되어 도시의 사건을 쫓는 무료 오픈월드 액션 RPG. 12월 14일 전 세계 동시 출시 예정이다.",
-    "featured": false,
-    "upcoming": true
   },
   {
     "id": "ananta",
