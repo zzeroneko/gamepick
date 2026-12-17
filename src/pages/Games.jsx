@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { GameCard } from '../components/Cards';
 import { Empty } from '../components/Status';
@@ -10,8 +11,15 @@ export default function Games() {
   usePageTitle('게임');
   // 필터 값은 주소(?q=...)에 둔다
   const [params, setParams] = useSearchParams();
+  // 검색어는 따로 들고 있어야 한글 조합이 깨지지 않는다
+  const urlQuery = params.get('q') ?? '';
+  const [query, setQuery] = useState(urlQuery);
+  const inputRef = useRef(null);
+  useEffect(() => {
+    if (document.activeElement !== inputRef.current) setQuery(urlQuery);
+  }, [urlQuery]);
   const filters = {
-    query: params.get('q') ?? '',
+    query,
     platform: params.get('platform') ?? '',
     genre: params.get('genre') ?? '',
     status: params.get('status') ?? '',
@@ -40,8 +48,12 @@ export default function Games() {
           <input
             id="game-q"
             type="search"
-            value={filters.query}
-            onChange={(e) => update('q', e.target.value)}
+            ref={inputRef}
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              update('q', e.target.value);
+            }}
           />
         </div>
         <div className="field">
