@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router';
 import { searchGames } from '../lib/games';
 import Icon from './Icons';
 
-// 머리글의 게임 찾기. 글자를 치면 맞는 게임이 아래에 뜨고, 고르면 그 게임 페이지로 간다.
+// 머리글의 게임 찾기
 export default function SearchBox() {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
@@ -33,7 +33,7 @@ export default function SearchBox() {
     setActive((i) => (e.key === 'ArrowDown' ? (i >= last ? 0 : i + 1) : i <= 0 ? last : i - 1));
   };
 
-  // Enter: 고른 게임이 있으면 그 게임으로, 없으면 게임 목록에서 검색한다
+  // 고른 게임이 없으면 게임 목록에서 검색
   const onSubmit = (e) => {
     e.preventDefault();
     const text = query.trim();

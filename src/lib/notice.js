@@ -1,4 +1,4 @@
-// Steam 공지 본문(BBCode 비슷한 형식)을 화면에 그릴 블록 배열로 바꾼다.
+// Steam 공지 본문을 블록 배열로 바꾼다
 // 블록: { type: 'p' | 'h' | 'li' | 'img' | 'youtube' | 'steam', text?, src?, id? }
 
 const CLAN_IMAGES = 'https://clan.akamai.steamstatic.com/images/';
@@ -23,7 +23,7 @@ function decode(text) {
 
 export function parseNotice(body = '', max = 200) {
   const text = body
-    // \[신규 캐릭터] 처럼 역슬래시가 붙은 대괄호는 꾸밈 기호가 아니라 글자다
+    // \[ 는 꾸밈 기호가 아니라 글자
     .replace(/\\\[/g, '\u0001')
     .replace(/\\\]/g, '\u0002')
     .replace(/\[previewyoutube=["']?([\w-]{6,})[^\]]*\](\[\/previewyoutube\])?/gi, `\n${MARK}youtube:$1\n`)
@@ -39,7 +39,7 @@ export function parseNotice(body = '', max = 200) {
     .replace(/\[h\d\]|<h\d[^>]*>/gi, '\n## ')
     .replace(/\[\*\]|<li[^>]*>/gi, '\n• ')
     .replace(/\[\/?(p|h\d|list|olist|br|hr|table|tr)[^\]]*\]|<\/?(p|h\d|ul|ol|li|br|hr|div)[^>]*>/gi, '\n')
-    // 나머지 꾸밈 기호([b], [url=...] 등)는 지우고 안의 글자만 남긴다
+    // 남은 꾸밈 기호는 지운다
     .replace(/\[\/?[a-z]+[^\]]*\]/gi, '')
     .replace(/<[^>]+>/g, '')
     .replace(/\u0001/g, '[')
@@ -55,7 +55,7 @@ export function parseNotice(body = '', max = 200) {
       if (type === 'img') blocks.push({ type, src: value });
       else blocks.push({ type, id: value });
     } else if (line.startsWith('## ')) blocks.push({ type: 'h', text: line.slice(3) });
-    // "[신규 캐릭터]" 처럼 대괄호만 있는 줄은 소제목으로 쓴다
+    // 대괄호만 있는 줄은 소제목
     else if (/^\[[^\]]+\]$/.test(line)) blocks.push({ type: 'h', text: line.slice(1, -1) });
     else if (line.startsWith('• ')) blocks.push({ type: 'li', text: line.slice(2) });
     else blocks.push({ type: 'p', text: line });
@@ -64,7 +64,7 @@ export function parseNotice(body = '', max = 200) {
   return blocks;
 }
 
-// 공지 글자 수 (이미지·영상·상점 칸은 빼고). 글이 짧으면 요약을 붙이지 않는다.
+// 공지 글자 수. 짧으면 요약을 붙이지 않는다
 export const SUMMARY_MIN_TEXT = 300;
 export const noticeTextLength = (blocks) =>
   blocks.reduce((sum, b) => sum + (b.text ? b.text.replace(/\s+/g, '').length : 0), 0);

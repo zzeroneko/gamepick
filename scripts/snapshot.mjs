@@ -1,5 +1,4 @@
-// API가 안 될 때 쓸 데이터를 미리 받아 src/data/fallback 에 저장하고,
-// 거의 바뀌지 않는 게임 이미지 주소는 src/data/games.json 에 적어 둔다.
+// API 데이터를 src/data/fallback 에 저장하고 게임 이미지 주소를 games.json 에 적는다
 // 사용법: npm run snapshot
 import { readFile, writeFile } from 'node:fs/promises';
 import { getDigest } from '../api/_lib/digest.js';
@@ -29,7 +28,7 @@ async function save(name, load) {
   }
 }
 
-// image 가 비어 있는 Steam 게임에만 헤더 이미지 주소를 적는다. 이미 적어 둔 주소는 건드리지 않는다.
+// image 가 비어 있는 Steam 게임만 채운다
 async function saveImages() {
   try {
     const images = await getImages(ids.join(','));

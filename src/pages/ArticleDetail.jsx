@@ -9,7 +9,7 @@ import { relatedGames, withCategory } from '../lib/news';
 import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 
-// 게임 뉴스 한 건. 요약 아래에 게임메카 기사 페이지를 그대로 띄운다.
+// 요약 아래에 게임메카 기사 페이지를 띄운다
 export default function ArticleDetail() {
   const { id } = useParams();
   const news = useAsync(fetchGameNews, []);
@@ -62,7 +62,7 @@ export default function ArticleDetail() {
         <img className="article-hero" src={item.image} alt="" referrerPolicy="no-referrer" />
       )}
 
-      {/* Gemini가 오늘 요약한 기사는 요약을, 그 뒤에 올라온 기사는 기사 첫머리를 보여 준다 */}
+      {/* 요약이 없는 기사는 첫머리를 보여 준다 */}
       {aiSummary ? (
         <SummaryBox lines={aiSummary} source="기사" />
       ) : (
@@ -72,10 +72,9 @@ export default function ArticleDetail() {
         </section>
       )}
 
-      {/* 기사 전문은 옮기지 않고 게임메카 모바일 기사 페이지를 띄운다 */}
       <section className="section" aria-labelledby="source-title">
         <h2 id="source-title">원문 기사</h2>
-        {/* 머리(로고·메뉴)는 위로 밀어 가리고, 스크롤을 막아 기사 앞부분만 보여 준다 */}
+        {/* 머리는 가리고 기사 앞부분만 보여 준다 */}
         <div className="article-frame">
           <iframe
             src={`https://m.gamemeca.com/view.php?gid=${item.id}`}

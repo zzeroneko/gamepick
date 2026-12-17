@@ -13,7 +13,6 @@ import { CHECKLIST, NA, NO, OK } from './docs/checklist';
 import { DataFlow, UserFlow } from './docs/Flowchart';
 import '../styles/docs.css';
 
-// 기능별 대표 함수 설명. 코드는 실제 소스 파일에서 잘라 온다.
 const FUNCTIONS = [
   {
     group: '외부 데이터 받기 (서버)',

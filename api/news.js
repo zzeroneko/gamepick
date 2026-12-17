@@ -1,6 +1,5 @@
 import { getGameNews } from './_lib/upstream.js';
 
-// /api/news : 국내 게임 뉴스 최신 20개
 export async function GET() {
   try {
     return new Response(JSON.stringify(await getGameNews(20)), {

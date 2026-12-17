@@ -1,4 +1,4 @@
-// Steam·게임메카 요청을 모아 둔 곳. 브라우저에서 바로 부르면 CORS에 막혀서 서버에서 대신 받는다.
+// Steam·게임메카 요청. CORS 때문에 서버에서 대신 받는다
 import { cleanTitle, cut, decodeEntities, isMinorNotice, squash } from './text.js';
 
 const STEAM_SITE = 'https://store.steampowered.com';
@@ -31,7 +31,7 @@ export async function getFeatured() {
   };
 }
 
-// 여러 게임의 가격만 한 번에 받는다 (Steam은 price_overview 필터일 때만 여러 개를 허용)
+// 가격만 한 번에 받는다 (price_overview 필터일 때만 여러 개 가능)
 export async function getPrices(appids) {
   const ids = toIds(appids);
   if (ids.length === 0) return {};
@@ -108,7 +108,7 @@ export async function getNews(appids, count = 5, full = false) {
   return items.sort((a, b) => b.date - a.date);
 }
 
-// 게임 헤더 이미지. 최근 게임은 주소에 해시가 들어가서 appdetails로 받아야 한다.
+// 최근 게임은 이미지 주소에 해시가 들어가서 appdetails로 받는다
 export async function getImages(appids) {
   const ids = toIds(appids);
   const results = await Promise.allSettled(
@@ -122,7 +122,6 @@ export async function getImages(appids) {
   return images;
 }
 
-// 국내 게임 뉴스 (게임메카 RSS)
 const GAME_NEWS_RSS = 'https://www.gamemeca.com/rss.php';
 
 const tag = (xml, name) => {
@@ -136,7 +135,7 @@ const PHOTO_CAPTION = /▲[^)]*\)/g;
 // 게임메카 기사 주소의 번호 (예: view.php?gid=1712345 → 1712345)
 const articleId = (link) => link.match(/gid=(\d+)/)?.[1] ?? link.match(/(\d{5,})/)?.[1] ?? '';
 
-// withBody: Gemini 요약용으로 본문 앞부분(1200자)도 담는다. 화면으로 보내는 응답에는 넣지 않는다.
+// withBody: Gemini 요약용 본문 앞부분도 담는다
 export async function getGameNews(count = 20, withBody = false) {
   const res = await fetch(GAME_NEWS_RSS, {
     headers: { 'User-Agent': 'GamePick/1.0' },
@@ -170,18 +169,18 @@ export async function getGameNews(count = 20, withBody = false) {
   return list;
 }
 
-// 할인 목록: Steam 한국 상점 검색(할인 중인 게임만). 원화 가격이고 검색어·정렬·최대 가격·페이지를 받는다.
+// Steam 한국 상점 검색 (할인 중인 게임만)
 const DEAL_SORTS = { relevance: '', price: 'Price_ASC', reviews: 'Reviews_DESC', released: 'Released_DESC' };
 const DEAL_PAGE_SIZE = 30;
 const won = (text = '') => Number(text.replace(/[^\d]/g, '')) || 0;
 const attr = (row, name) => row.match(new RegExp(`${name}="([^"]*)"`))?.[1] ?? '';
 const inner = (row, cls) => row.match(new RegExp(`class="${cls}"[^>]*>([^<]*)<`))?.[1]?.trim() ?? '';
 
-// 검색 결과 HTML의 한 줄(<a ...>...</a>)에서 필요한 값만 뽑는다
+// 검색 결과 HTML 한 줄에서 필요한 값만 뽑는다
 function parseDealRow(row) {
   const appid = attr(row, 'data-ds-appid');
   if (!/^\d+$/.test(appid)) return null; // 묶음 상품은 뺀다
-  // 가격은 Steam 다른 응답과 같이 원 × 100 단위로 둔다 (formatWon이 100으로 나눔)
+  // 가격은 원 × 100 단위 (formatWon이 100으로 나눔)
   const salePrice = Number(attr(row, 'data-price-final'));
   const review = decodeEntities(attr(row, 'data-tooltip-html'));
   return {

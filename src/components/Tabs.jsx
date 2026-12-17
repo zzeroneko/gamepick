@@ -1,4 +1,4 @@
-// 탭 목록과 내용 칸. 좌우 방향키로 탭을 옮기고(WAI-ARIA 탭 패턴), 고른 탭은 부모가 정한다.
+// 탭. 좌우 방향키로 옮긴다
 export default function Tabs({ tabs, value, onChange, label, id, children }) {
   const onKeyDown = (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;

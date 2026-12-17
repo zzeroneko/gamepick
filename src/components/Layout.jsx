@@ -17,7 +17,7 @@ export default function Layout() {
   const firstRender = useRef(true);
   const [theme, toggleTheme] = useTheme();
 
-  // 페이지를 옮기면 맨 위로 올리고, 키보드 초점을 본문 처음으로 옮긴다
+  // 페이지를 옮기면 맨 위로, 초점은 본문 처음으로
   useEffect(() => {
     window.scrollTo(0, 0);
     if (firstRender.current) {
@@ -37,7 +37,6 @@ export default function Layout() {
           <Link to="/" className="logo" aria-label="GamePick 홈">
             Game<b>Pick</b>
           </Link>
-          {/* 좁은 화면에서는 아래 탭 막대 */}
           <nav aria-label="주 메뉴" className="main-nav">
             <ul>
               {MENU.map((item) => (

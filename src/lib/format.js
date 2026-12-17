@@ -27,8 +27,7 @@ export function formatMonth(yyyyMm) {
   return m ? `${y}년 ${Number(m)}월` : `${y}년`;
 }
 
-// Steam 뉴스 본문에는 BBCode, HTML, 이미지 자리표시자가 섞여 있다.
-// \[ 처럼 역슬래시가 붙은 대괄호는 글자이므로 지우지 않는다.
+// BBCode·HTML을 지운다. \[ 는 글자라 남긴다
 export function cleanNewsText(text = '') {
   return text
     .replace(/\\\[/g, '\u0001')

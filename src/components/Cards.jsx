@@ -25,7 +25,6 @@ export function Price({ price, isFree }) {
 
 // 게임 카드. 이미지를 못 불러오면 영어 제목 표지를 쓴다
 export function GameCard({ game, price }) {
-  // 못 불러온 주소 (주소가 바뀌면 다시 시도)
   const [brokenSrc, setBrokenSrc] = useState(null);
   // games.json 의 image → Steam 기본 헤더 주소 → 영어 제목 표지 순
   const src = game.image || (game.steamAppId ? steamHeader(game.steamAppId) : null);
@@ -118,7 +117,7 @@ export function DealRow({ deal, highlight }) {
   );
 }
 
-// 게임사 공지 (Steam). 누르면 GamePick 안의 공지 페이지로 간다.
+// 게임사 공지 (Steam)
 export function NewsCard({ item, gameName }) {
   const text = cleanNewsText(item.contents);
   return (
@@ -136,7 +135,7 @@ export function NewsCard({ item, gameName }) {
   );
 }
 
-// 게임 뉴스 기사 (썸네일 포함). category 는 분류기가 고른 분류.
+// 게임 뉴스 기사
 export function ArticleCard({ item, category }) {
   return (
     <article className="article-card">

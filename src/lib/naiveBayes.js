@@ -1,7 +1,6 @@
-// 나이브 베이즈 분류에 쓰는 계산. 학습 스크립트(Node)와 화면(브라우저)이 함께 쓴다.
+// 학습 스크립트와 화면이 같이 쓴다
 
-// 제목을 특징으로 바꾼다: 낱말 + 낱말 안의 붙어 있는 두 글자.
-// 한국어는 조사가 붙어 낱말이 자주 바뀌므로 두 글자 조각이 더 잘 맞는다.
+// 낱말 + 두 글자 조각. 조사 때문에 두 글자 조각이 더 잘 맞는다
 export function features(title) {
   const text = title
     .toLowerCase()
@@ -13,7 +12,6 @@ export function features(title) {
   return [...words.map((w) => `w:${w}`), ...grams];
 }
 
-// 분류마다 점수(로그 확률)를 더해 가장 높은 것을 고른다
 export function predict(title, m) {
   if (!m?.classes) return null;
   const scores = [...m.prior];

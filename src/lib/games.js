@@ -12,8 +12,7 @@ export const gameByAppId = (appid) => games.find((g) => g.steamAppId === appid);
 
 export const genres = [...new Set(games.map((g) => g.genre))].sort((a, b) => a.localeCompare(b, 'ko'));
 
-// 출시 예정 기대작 (출시가 가까운 순)
-// 달이 정해지지 않은 "2027"은 그해 맨 뒤로 보낸다
+// 출시 예정작 (가까운 순). 달이 없는 "2027"은 그해 맨 뒤
 const releaseKey = (g) => (g.released.length === 4 ? `${g.released}-13` : g.released);
 export const upcomingGames = games
   .filter((g) => g.upcoming)
@@ -21,11 +20,10 @@ export const upcomingGames = games
 
 export const platforms = ['PC', '모바일', '콘솔'];
 
-// 검색에 쓰는 글: 한글·영어 제목, 줄임말, 개발사
 const searchText = (g) =>
   `${g.title} ${g.titleEn} ${(g.aliases ?? []).join(' ')} ${g.developer}`.toLowerCase();
 
-// 머리글 검색 칸에 보여 줄 게임. 이름이 검색어로 시작하는 게임을 앞에 둔다
+// 이름이 검색어로 시작하는 게임을 앞에 둔다
 export function searchGames(query, limit = 6) {
   const q = query.trim().toLowerCase();
   if (!q) return [];
@@ -37,7 +35,6 @@ export function searchGames(query, limit = 6) {
     .slice(0, limit);
 }
 
-// 검색어·플랫폼·장르로 목록을 거르고 정렬한다
 export function filterGames(list, { query = '', platform = '', genre = '', status = '', sort = 'new' }) {
   const q = query.trim().toLowerCase();
   const result = list.filter((g) => {

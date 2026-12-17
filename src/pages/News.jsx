@@ -14,7 +14,6 @@ const KINDS = ['R', 'U', 'S', 'E', 'I', 'X'];
 
 function GameNews() {
   const news = useAsync(fetchGameNews, []);
-  // 분류는 주소(?kind=)에 둔다
   const [params, setParams] = useSearchParams();
   const kind = KINDS.includes(params.get('kind')) ? params.get('kind') : '';
   const setKind = (k) => setParams(k ? { kind: k } : {}, { replace: true });
@@ -58,7 +57,7 @@ function GameNews() {
   );
 }
 
-// 공지를 받을 게임은 사용자가 고르고 브라우저에 저장한다 (처음에는 홈 인기 게임만)
+// 공지를 받을 게임 (처음에는 인기 게임만)
 const DEFAULT_NOTICE_IDS = steamGames.filter((g) => g.featured).map((g) => g.steamAppId);
 
 function Announcements() {
@@ -123,7 +122,6 @@ const TABS = [
 
 export default function News() {
   usePageTitle('소식');
-  // 탭은 주소(?tab=notice)에 둔다
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'notice' ? 'notice' : 'news';
   const setTab = (next) => setParams(next === 'news' ? {} : { tab: next }, { replace: true });

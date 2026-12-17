@@ -1,5 +1,4 @@
-// 소스 파일 글에서 startText로 시작하는 함수(또는 문장) 하나를 잘라 낸다.
-// 괄호 깊이를 세다가 바깥으로 돌아온 '}' 나 ';' 에서 끝낸다.
+// startText로 시작하는 함수 하나를 잘라 낸다
 export function snippet(source, startText) {
   const found = source.indexOf(startText);
   if (found < 0) return '';

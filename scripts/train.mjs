@@ -32,7 +32,7 @@ function train(data) {
   const classTotal = classes.map((_, c) => kept.reduce((sum, f) => sum + featCount.get(f)[c], 0));
   const weights = {};
   for (const f of kept) {
-    // 라플라스 스무딩: 한 번도 안 나온 특징도 확률이 0이 되지 않게 1을 더한다
+    // 라플라스 스무딩
     weights[f] = classes.map((_, c) =>
       Number(Math.log((featCount.get(f)[c] + 1) / (classTotal[c] + vocab)).toFixed(2)),
     );
@@ -41,7 +41,7 @@ function train(data) {
   return { classes, prior, weights };
 }
 
-// 5겹 교차 검증: 데이터를 다섯 묶음으로 나눠, 한 묶음을 빼고 학습한 모델로 그 묶음을 맞혀 본다
+// 5겹 교차 검증
 function crossValidate(data, folds = 5) {
   let correct = 0;
   for (let k = 0; k < folds; k++) {

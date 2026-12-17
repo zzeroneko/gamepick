@@ -5,7 +5,7 @@ import fallbackGameNews from '../data/fallback/gamenews.json';
 import fallbackNews from '../data/fallback/news.json';
 import fallbackPrices from '../data/fallback/prices.json';
 
-// 인터넷이나 API가 안 될 때 보여 줄, 미리 받아 둔 데이터 (npm run snapshot)
+// API가 안 될 때 쓰는 데이터 (npm run snapshot)
 const fallbacks = {
   featured: fallbackFeatured,
   prices: fallbackPrices,
@@ -29,7 +29,7 @@ function decodeText(text) {
   return out;
 }
 
-// 같은 주소는 한 번만 받는다. 받는 중에 또 부르면 같은 요청을 함께 기다린다
+// 같은 주소는 한 번만 받는다
 function request(path) {
   if (!cache.has(path)) {
     const pending = fetch(path).then((res) => {
@@ -42,7 +42,7 @@ function request(path) {
   return cache.get(path);
 }
 
-// 실패하면 저장된 데이터로 바꾸고 offline 표시를 붙인다
+// 실패하면 저장된 데이터를 쓴다
 async function withFallback(path, key) {
   try {
     return { data: await request(path), offline: false };
@@ -71,7 +71,7 @@ export async function fetchGameNews() {
   return { ...result, data: result.data.map(toArticle) };
 }
 
-// Gemini가 하루 한 번 만든 요약. 키가 없거나 실패하면 저장본, 그것도 없으면 null (요약 없이 보여 줌)
+// 실패하면 저장본, 그것도 없으면 null
 export async function fetchDigest() {
   try {
     return await request('/api/digest');

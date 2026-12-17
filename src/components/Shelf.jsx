@@ -1,7 +1,7 @@
 import { Children, useEffect, useRef, useState } from 'react';
 import Icon from './Icons';
 
-// 옆으로 넘기는 한 줄 목록. 손가락으로 밀거나 ‹ › 버튼으로 넘긴다.
+// 옆으로 넘기는 줄
 export default function Shelf({ label, children }) {
   const listRef = useRef(null);
   const [edge, setEdge] = useState({ start: true, end: false });
@@ -21,7 +21,7 @@ export default function Shelf({ label, children }) {
     return () => observer.disconnect();
   }, []);
 
-  // 보이는 너비의 80%만큼 넘겨서 끝에 걸친 카드가 다음 화면에 다시 보이게 한다
+  // 걸친 카드가 다시 보이게 80%만 넘긴다
   const scrollByPage = (direction) => {
     const el = listRef.current;
     el.scrollBy({ left: direction * el.clientWidth * 0.8 });

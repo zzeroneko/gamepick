@@ -8,7 +8,7 @@ import { noticeTextLength, parseNotice, SUMMARY_MIN_TEXT } from '../lib/notice';
 import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 
-// 공지 본문 블록 하나. 그림·영상·Steam 상점 칸은 공지에 넣은 자리에 그대로 보여 준다.
+// 공지 본문 블록 하나
 function NoticeBlock({ block }) {
   switch (block.type) {
     case 'h':
@@ -35,7 +35,7 @@ function NoticeBlock({ block }) {
   }
 }
 
-// Steam 상점 위젯. 한국 상점에 있는 상품일 때만 띄운다
+// 한국 상점에 있는 상품일 때만 띄운다
 function StoreWidget({ appid }) {
   const app = useAsync(() => fetchApp(appid), [appid]);
   if (!app.result) return null;
@@ -73,7 +73,7 @@ export default function NoticeDetail() {
   }
 
   const blocks = parseNotice(item.contents);
-  // 글이 짧거나 내용이 대부분 이미지인 공지는 본문만으로 충분하므로 요약을 보여 주지 않는다
+  // 짧은 공지는 요약을 보여 주지 않는다
   const needsSummary = noticeTextLength(blocks) >= SUMMARY_MIN_TEXT;
 
   return (

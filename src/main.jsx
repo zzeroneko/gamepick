@@ -19,7 +19,7 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/pages.css';
 
-// 문서 페이지는 소스 코드를 담고 있어 무거우므로 열 때 따로 받는다
+// 문서 페이지는 무거워서 열 때 따로 받는다
 const Docs = lazy(() => import('./pages/Docs'));
 
 createRoot(document.getElementById('root')).render(

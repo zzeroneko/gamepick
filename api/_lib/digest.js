@@ -4,10 +4,10 @@ import { getGameNews, getNews } from './upstream.js';
 
 const GEMINI = 'https://generativelanguage.googleapis.com/v1beta/models';
 const CATEGORIES = ['R', 'U', 'S', 'E', 'I', 'X'];
-// 이보다 글자(공백 제외)가 적은 공지는 요약하지 않는다 (화면의 src/lib/notice.js 와 같은 값)
+// 이보다 짧은 공지는 요약하지 않는다 (src/lib/notice.js 와 같은 값)
 const SUMMARY_MIN_TEXT = 300;
 
-// 공지 본문에서 꾸밈 기호를 지운다. \[ 처럼 역슬래시가 붙은 대괄호는 글자라 남긴다.
+// 꾸밈 기호를 지운다. \[ 는 글자라 남긴다
 const plain = (text = '') =>
   text
     .replace(/\\\[/g, '\u0001')
@@ -56,7 +56,7 @@ async function askGemini(prompt) {
   return JSON.parse(text);
 }
 
-// 모델이 형식을 어겨도 화면이 깨지지 않도록 알맞은 값만 남긴다
+// 형식에 맞는 값만 남긴다
 function sanitize(raw, articles, notices) {
   const strings = (list, max) =>
     (Array.isArray(list) ? list : []).filter((s) => typeof s === 'string' && s.trim()).slice(0, max);
@@ -83,11 +83,10 @@ function sanitize(raw, articles, notices) {
   };
 }
 
-// 같은 날에는 처음 만든 결과를 다시 쓴다. 볼 때마다 Gemini를 부르면 이슈가 매번 달라진다
+// 같은 날에는 처음 만든 결과를 다시 쓴다
 let saved = null;
 
 export async function getDigest() {
-  // 키가 없으면 뉴스·공지를 받으러 가지도 않는다
   if (!process.env.GEMINI_API_KEY) throw new Error('no key');
   const day = new Date().toLocaleDateString('sv', { timeZone: 'Asia/Seoul' });
   if (saved?.day !== day) {
@@ -108,7 +107,7 @@ async function makeDigest() {
     getNews(steamGames.map((g) => g.steamAppId).join(','), 4, true),
   ]);
   const named = notices.map((n) => ({ ...n, game: steamGames.find((g) => g.steamAppId === n.appid)?.title ?? '' }));
-  // 글이 짧은 공지(대부분 이미지인 공지 포함)는 요약할 필요가 없어 Gemini에 보내지 않는다
+  // 짧은 공지는 보내지 않는다
   const long = named.filter((n) => plain(n.contents).replace(/\s+/g, '').length >= SUMMARY_MIN_TEXT);
   const raw = await askGemini(buildPrompt(articles, long));
   return { date: Math.floor(Date.now() / 1000), ...sanitize(raw, articles, long) };

@@ -10,7 +10,6 @@ import { useAsync } from '../lib/useAsync';
 import { usePageTitle } from '../lib/usePageTitle';
 import NotFound from './NotFound';
 
-// Steam 가격·스크린샷·공지
 function SteamInfo({ appid }) {
   const app = useAsync(() => fetchApp(appid), [appid]);
   const news = useAsync(() => fetchNews([appid], 5), [appid]);
@@ -61,7 +60,7 @@ function SteamInfo({ appid }) {
   );
 }
 
-// Steam에 없는 게임은 공지 대신 게임 뉴스에서 이 게임이 나온 기사를 보여 준다
+// Steam에 없는 게임은 관련 기사를 보여 준다
 function RelatedNews({ game }) {
   const news = useAsync(fetchGameNews, []);
   const digest = useAsync(fetchDigest, []);
