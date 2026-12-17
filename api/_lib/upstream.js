@@ -73,9 +73,8 @@ export async function getApp(appid) {
   };
 }
 
-// 게임사가 Steam에 올린 공지. lang_list=4_0 은 한국어(4)가 있으면 한국어, 없으면 영어(0)로 받는다.
-// 핫픽스·점검 연장 같은 짧은 알림은 빼므로, 조금 넉넉하게 받아서 count개만 남긴다.
-// 목록에는 본문 앞부분만 보내고, 공지 상세(full)일 때만 본문 전체를 보낸다.
+// 게임사의 Steam 공지. lang_list=4_0: 한국어가 있으면 한국어, 없으면 영어
+// 짧은 알림을 빼고 count개를 남기려고 넉넉하게 받는다. 본문 전체는 full일 때만
 export async function getNews(appids, count = 5, full = false) {
   const ids = toIds(appids).slice(0, 20);
   const size = Math.min(Math.max(Number(count) || 5, 1), 10);

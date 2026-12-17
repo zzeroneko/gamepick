@@ -37,7 +37,7 @@ export default function Layout() {
           <Link to="/" className="logo" aria-label="GamePick 홈">
             Game<b>Pick</b>
           </Link>
-          {/* 좁은 화면에서는 화면 아래에 붙는 탭 막대가 된다 */}
+          {/* 좁은 화면에서는 아래 탭 막대 */}
           <nav aria-label="주 메뉴" className="main-nav">
             <ul>
               {MENU.map((item) => (

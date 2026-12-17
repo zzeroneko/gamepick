@@ -179,7 +179,7 @@ const TABS = [
 
 export default function Store() {
   usePageTitle('상점');
-  // 탭을 주소(?tab=)에 담아 새로고침하거나 링크를 보내도 같은 탭이 열리게 한다
+  // 탭은 주소(?tab=)에 둔다
   const [params, setParams] = useSearchParams();
   const tab = TABS.some((t) => t.key === params.get('tab')) ? params.get('tab') : 'deals';
   const setTab = (next) => setParams(next === 'deals' ? {} : { tab: next }, { replace: true });

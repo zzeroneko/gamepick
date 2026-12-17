@@ -1,5 +1,4 @@
-// 하루 한 번 Gemini로 게임 뉴스를 분류·요약하고 추천 게임의 Steam 공지를 요약한다.
-// 결과는 /api/digest 응답을 CDN이 하루 동안 저장하는 방식으로 하루 1번만 부른다.
+// Gemini로 게임 뉴스 분류·요약, 추천 게임 Steam 공지 요약 (CDN이 하루 저장)
 import games from '../../src/data/games.json' with { type: 'json' };
 import { getGameNews, getNews } from './upstream.js';
 
@@ -46,7 +45,7 @@ async function askGemini(prompt) {
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
     body: JSON.stringify({
       contents: [{ parts: [{ text: prompt }] }],
-      // 생각 단계를 낮춰야 요약 수십 개를 제한 시간 안에 받는다. Gemini 3 계열은 temperature를 기본값으로 둔다
+      // 요약이 많아 thinkingLevel을 낮춰야 제한 시간 안에 끝난다
       generationConfig: { responseMimeType: 'application/json', thinkingConfig: { thinkingLevel: 'low' } },
     }),
     signal: AbortSignal.timeout(110000),

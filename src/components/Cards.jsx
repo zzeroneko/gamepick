@@ -23,9 +23,9 @@ export function Price({ price, isFree }) {
   );
 }
 
-// 직접 고른 게임 카드. 이미지가 없거나 못 불러오면 영어 제목을 크게 쓴 표지를 넣는다.
+// 게임 카드. 이미지를 못 불러오면 영어 제목 표지를 쓴다
 export function GameCard({ game, price }) {
-  // 못 불러온 주소를 기억해 두고, 주소가 바뀌면 다시 불러온다
+  // 못 불러온 주소 (주소가 바뀌면 다시 시도)
   const [brokenSrc, setBrokenSrc] = useState(null);
   // games.json 의 image → Steam 기본 헤더 주소 → 영어 제목 표지 순
   const src = game.image || (game.steamAppId ? steamHeader(game.steamAppId) : null);

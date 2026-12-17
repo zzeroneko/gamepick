@@ -14,7 +14,7 @@ const KINDS = ['R', 'U', 'S', 'E', 'I', 'X'];
 
 function GameNews() {
   const news = useAsync(fetchGameNews, []);
-  // 분류도 주소에 담아 기사에서 돌아왔을 때 그대로 둔다
+  // 분류는 주소(?kind=)에 둔다
   const [params, setParams] = useSearchParams();
   const kind = KINDS.includes(params.get('kind')) ? params.get('kind') : '';
   const setKind = (k) => setParams(k ? { kind: k } : {}, { replace: true });
@@ -123,7 +123,7 @@ const TABS = [
 
 export default function News() {
   usePageTitle('소식');
-  // 탭을 주소(?tab=notice)에 담아, 공지를 보고 뒤로 가도 같은 탭으로 돌아오게 한다
+  // 탭은 주소(?tab=notice)에 둔다
   const [params, setParams] = useSearchParams();
   const tab = params.get('tab') === 'notice' ? 'notice' : 'news';
   const setTab = (next) => setParams(next === 'news' ? {} : { tab: next }, { replace: true });

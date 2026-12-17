@@ -8,7 +8,7 @@ import { usePageTitle } from '../lib/usePageTitle';
 
 export default function Games() {
   usePageTitle('게임');
-  // 필터 값을 주소에 넣어 두면 새로고침하거나 링크를 보내도 그대로 남는다
+  // 필터 값은 주소(?q=...)에 둔다
   const [params, setParams] = useSearchParams();
   const filters = {
     query: params.get('q') ?? '',
